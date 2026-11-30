@@ -6,6 +6,7 @@ description: Data inventory and privacy audit for a product — enumerate exactl
 # Privacy Audit
 
 ## Overview
+
 The rule is explicit: **a privacy policy is required if any user data is collected, and the team must know exactly where it's stored.** This skill produces that inventory and checks it against reality — not against what the privacy policy claims, but against what the code and infra actually do. Apply it first to anything public-facing that collects user data. Internal or proprietary services need the same discipline whenever they touch partner or customer data, even where no public policy is required.
 
 ## Workflow
@@ -38,6 +39,7 @@ The rule is explicit: **a privacy policy is required if any user data is collect
 6. **Report format:** data map table, policy-alignment gaps (list), GDPR path status (exists / partial / missing, per path), PII leak scan findings (file:line + what's exposed), and a prioritized fix list (leaks first, then policy gaps, then GDPR paths).
 
 ## Checklist
+
 - [ ] Every data collection point enumerated (forms, Zod schemas, Stripe metadata, PostHog events, file uploads, BYOK keys)
 - [ ] Data map built: field → source → storage → retention → third parties
 - [ ] Privacy policy checked line-by-line against the data map
@@ -48,9 +50,11 @@ The rule is explicit: **a privacy policy is required if any user data is collect
 - [ ] BYOK key handling verified (encrypted at rest, never logged, never returned) — BYOK products only
 
 ## Output
+
 A data-map table plus a findings list with file:line references for every leak found. Do not write this to a persistent `.md` file unless asked — return it in the response.
 
 ## Stop Conditions
+
 - A PII leak is found in a **production** log stream or a live API response → report it immediately as the top finding, don't bury it under lower-priority items; this may need an urgent fix and log scrubbing/rotation, not just a backlog ticket.
 - The audit surfaces a legal gap (no GDPR delete path, undisclosed data collection, BYOK keys stored in plaintext) → do not attempt to unilaterally draft policy language or push a schema migration to "fix" it; flag it and hand off to `legal-docs` (for policy text) or a scoped implementation task with the user's sign-off (for the encryption/migration fix), since these touch production data.
 - Any finding requires reading a recovery-code file or similar secret to verify → stop and confirm with the user first.

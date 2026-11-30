@@ -20,7 +20,7 @@ Part of the [go-to-market](../../README.md) pack.
 Example output, invented data (fictional product). Colors are exact values, and each pairing has a measured WCAG contrast ratio.
 
 | Role | Hex | Paired against | Contrast | Passes? |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Body text | #1F2A24 | background #F7F5EF | 13.61:1 | yes (4.5:1 normal text) |
 | Accent text, links | #2E6B4F | background #F7F5EF | 5.78:1 | yes |
 | Button label | #FFFFFF | button #2E6B4F | 6.30:1 | yes |

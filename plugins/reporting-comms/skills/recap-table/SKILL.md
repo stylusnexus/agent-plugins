@@ -22,7 +22,7 @@ A GitHub-flavored markdown table. Default columns:
 ## Pick the column set to the recap's shape
 
 | Recap is about… | Columns |
-|-----------------|---------|
+| ----------------- | --------- |
 | A change with a clear prior state (default) | `Area \| Before \| After` |
 | Work delivered, no meaningful "before" | `Item \| Status \| Notes` |
 | Impact framing | `Change \| What it does \| Why it matters` |
@@ -35,7 +35,7 @@ Default to `Area \| Before \| After`. Switch only when a "before" genuinely does
 > Recap of the checkout refactor:
 
 | Area | Before | After |
-|------|--------|-------|
+| ------ | -------- | ------- |
 | Payment retries | Fixed backoff, synchronized clients | Exponential backoff with jitter |
 | Guest checkout | Blocked behind login wall | One-tap, email captured post-purchase |
 | Error surface | Generic "something went wrong" | Field-level messages with recovery CTA |

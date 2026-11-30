@@ -444,6 +444,7 @@ colour. Leave it empty on purpose once per page at most.
 Short form. Numbers are from the study unless marked as house style.
 
 **Type**
+
 - Two or three sizes do the visible work: one very large, one small, nothing in between. Median
   headline-to-body ratio on the studied sites is 4.3; the best go far beyond (largest type: median
   8.4vw on the top sites against 5.0vw on the weak ones).
@@ -454,6 +455,7 @@ Short form. Numbers are from the study unless marked as house style.
 - Left-aligned by default. Centre at most one moment.
 
 **Space**
+
 - One grid, one pair of tight margins (16–32px), used everywhere; large things run to the edges. Text
   blocks share two or three left edges on the whole page.
 - Asymmetry inside the grid, never in the frame: the two outer margins are equal, and an off-centre
@@ -462,12 +464,14 @@ Short form. Numbers are from the study unless marked as house style.
 - Each section has a different composition from its neighbours; none is a card grid.
 
 **Colour**
+
 - One ground, one ink, one accent. The accent appears on the action and perhaps one other thing.
 - Running text in the full ink. A page set in soft grey reads unfinished.
 - Surfaces are separated by a small step in tone, never by a line or a shadow.
 - A section may change the whole field colour. Nothing fades into anything.
 
 **Imagery**
+
 - One dominant image beats six small ones. On the top-scored sites the hero media covers at least half
   the first screen 68% of the time.
 - Same crop ratios, same treatment, square corners unless the direction says otherwise (73% of the
@@ -480,6 +484,7 @@ Short form. Numbers are from the study unless marked as house style.
 - Nothing ever lies on top of a headline or a statement (the inspector fails it).
 
 **Components**
+
 - Buttons: flat, one fill colour, either square-cornered or fully round, decided once (top sites: 52%
   square, 23% pill; the 9–16px "soft" radius is the weak-site default). Most strong heroes have no
   button at all, or one.

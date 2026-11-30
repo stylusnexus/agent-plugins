@@ -7,7 +7,7 @@ Source names: Material Design 3 (Navigation bar, Navigation rail, Navigation dra
 Design by the size of the window, not the device type. A phone, an unfolded foldable, a tablet and a resized window on ChromeOS or in split screen can all land in any class.
 
 | Width class | Approximate width | Typical navigation |
-|---|---|---|
+| --- | --- | --- |
 | Compact | under 600dp | Navigation bar at the bottom; single pane |
 | Medium | 600dp to under 840dp | Navigation rail; one or two panes |
 | Expanded | 840dp to under 1200dp | Navigation rail or a standard drawer; two panes |
@@ -26,7 +26,7 @@ Rules:
 ## 2. Choosing navigation
 
 | Pattern | Good when | Cautions |
-|---|---|---|
+| --- | --- | --- |
 | Navigation bar | 3 to 5 equal top-level destinations on compact widths | Labels on every item; one clear active state; badges only for real counts; not for actions |
 | Navigation rail | Medium and larger windows, 3 to 7 destinations | Optional menu button and a FAB or primary action at the top. Do not keep a bottom bar next to a rail |
 | Navigation drawer | Many destinations or a deep top level; expanded windows can use a permanent drawer. Standard (permanent) and modal variants exist. Compose Material 3 also offers a wide navigation rail (`WideNavigationRail`) for large screens | On compact it is a modal drawer that hides options; use it for secondary destinations, not the only route to a core task |

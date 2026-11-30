@@ -20,7 +20,7 @@ Part of the [release-ops](../../README.md) pack.
 ## What it looks like
 
 | Level | Definition | Response time |
-|---|---|---|
+| --- | --- | --- |
 | S1 | Full outage, data loss risk, or payment/auth broken | Immediate, drop everything |
 | S2 | Major feature broken, some users affected, no data risk | Within the hour |
 | S3 | Minor bug, cosmetic, workaround exists | Next business day |

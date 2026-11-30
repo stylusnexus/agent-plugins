@@ -20,7 +20,7 @@ Part of the [product-strategy](../../README.md) pack.
 Example output, invented data (fictional product). Uses the `pm-visuals` outcome-roadmap layout. Later items stay tentative.
 
 | Now | Next | Later |
-|---|---|---|
+| --- | --- | --- |
 | O1 More collectors set up 2+ rooms; test a guided room setup; exit when 60% of new users reach 2 rooms | O2 Fewer missed waterings while traveling; depends on O1 finding | O3 Plant shops as a second segment (option); revisit if 5 shops ask |
 | Discovery: 5 interviews on why people skip room setup | Delivery: travel mode, first slice | Measurement: shop interest log |
 

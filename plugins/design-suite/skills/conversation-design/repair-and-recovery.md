@@ -7,7 +7,7 @@ A conversation is the happy path plus every way it can go wrong. Specify both. A
 For each input the bot collects, list how it can fail and write the reply for each. Every failure branch needs a reprompt and a way out.
 
 | Input type | Failure cases to list |
-|---|---|
+| --- | --- |
 | Date | in the past, too far ahead, a holiday or closed day, ambiguous order (03/04), words such as "next Friday", missing year |
 | Time | 12 hour versus 24 hour, no am/pm, outside opening hours, time zone unstated |
 | Email | missing @, typo in the domain, extra spaces, a name instead of an address |
@@ -40,7 +40,7 @@ Keep one explicit fallback for anything unmatched. Check: unmatched queries are 
 ## 5. Fast-fail versus multi-turn repair
 
 | Style | Use when | Rule |
-|---|---|---|
+| --- | --- | --- |
 | Fast-fail: one retry, then switch path | Short task, cheap to restart, or another route is available | After the retry, offer chips or hand off |
 | Multi-turn repair: guide step by step | Long or costly task, high stakes, much progress would be lost | Narrow the question each turn |
 

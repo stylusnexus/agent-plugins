@@ -30,6 +30,7 @@
 ## 3. Avoiding internal jargon
 
 Internal jargon includes team names, system names, ticket or project codenames, database table names, and acronyms.
+
 - Test: would a new user know it? If it came from inside the company and is not in the user's vocabulary, replace or define it.
 - Product names are fine when the user already knows them. Otherwise add a descriptor.
 - If a technical term is the right term for the audience (developers), keep it, but define on first use.

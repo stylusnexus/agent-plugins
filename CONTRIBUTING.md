@@ -18,11 +18,11 @@ repositories and are only referenced here. This guide covers the markdown skill 
    ---
    ```
 
-   The most common way to break this silently: an unquoted `: ` inside a frontmatter
+   The most common way to break this silently: an unquoted `:` inside a frontmatter
    value. YAML reads that colon-space as a nested mapping and the **whole** frontmatter
    block fails to parse — the skill loads with no name and no description, and a
    model-invoked skill with no description can never fire. Quote any value that
-   contains `: `.
+   contains `:`.
 3. The file must be named exactly `SKILL.md` (uppercase). `skill.md` resolves on
    case-insensitive macOS but is invisible on Linux and to anything that expects the
    documented filename.
@@ -119,7 +119,7 @@ PR titles are Conventional Commits — this repo squash-merges, so the PR title
 becomes the permanent commit message. Conventional titles keep `git log` and
 the changelog readable:
 
-```
+```text
 type(scope): summary
 ```
 

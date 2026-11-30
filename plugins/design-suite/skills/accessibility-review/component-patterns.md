@@ -80,4 +80,5 @@ Related criteria: 1.4.1, 1.4.13, 2.1.1, 2.4.3, 3.2.2, 4.1.2, 4.1.3. Use this fil
 Group findings by component and name one replacement, not one ticket per WCAG criterion. A single custom button can fail 1.1.1, 2.1.1 and 4.1.2; the fix is `<button>`, not three patches.
 
 Mini example:
+
 - ID A-07, component: "Filter" toggle (`FilterChip.tsx:41`). Observed: `div onClick`, label changes "Show"/"Hide". Criteria: 2.1.1, 4.1.2. Priority: Serious. Fix: native `<button type="button" aria-pressed>` with a fixed label. Evidence: VERIFIED (source); VoiceOver output NEEDS-TEST.

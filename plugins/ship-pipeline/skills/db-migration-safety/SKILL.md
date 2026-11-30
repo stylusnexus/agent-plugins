@@ -31,10 +31,12 @@ Each phase is its own migration and its own deploy. Collapsing steps 1 and 4 int
    - Start each DDL migration on an existing table with `SET lock_timeout = '5s';` (tune to the app). Without it, an `ALTER TABLE` queued behind a long-running transaction blocks every query that arrives after it. If it times out, retry at a quieter time; do not raise the timeout to force it through.
    - Prisma: `ALTER TABLE ... ADD COLUMN` with a default on Postgres 11+ is fast (no full rewrite) as long as the default isn't a volatile expression — safe by default in most Prisma migrations.
    - Indexes: always `CREATE INDEX CONCURRENTLY` for existing tables with real data — Prisma's default migration won't do this automatically, hand-edit the generated SQL:
+
      ```sql
      -- CreateIndex
      CREATE INDEX CONCURRENTLY IF NOT EXISTS "idx_subscription_customer_id" ON "Subscription"("customerId");
      ```
+
      Note: `CONCURRENTLY` cannot run inside a transaction block, and Prisma Migrate never generates it — you hand-edit it in:
      - **Prisma ORM 7.4.0 and later** (`migration.sql` files applied by `prisma migrate deploy`): Prisma sends `migration.sql` to Postgres one statement at a time instead of as one script, so `CREATE INDEX CONCURRENTLY` works inside the migration file ([prisma-engines#5767](https://github.com/prisma/prisma-engines/pull/5767), shipped in [Prisma 7.4.0](https://github.com/prisma/prisma/releases/tag/7.4.0)). The catch: the file is no longer all-or-nothing. A failure partway through leaves the earlier statements applied, so write every statement to be safe to re-run (`IF NOT EXISTS`, `IF EXISTS`, guarded `DO` blocks) before you retry.
      - **Prisma ORM before 7.4.0**: the file runs as one script, which Postgres wraps in a transaction, so `CONCURRENTLY` fails. Run the statement by hand (`psql`), then record the migration with `prisma migrate resolve --applied <migration_name>`.
@@ -47,6 +49,7 @@ Each phase is its own migration and its own deploy. Collapsing steps 1 and 4 int
      - Unique: `CREATE UNIQUE INDEX CONCURRENTLY`, then `ADD CONSTRAINT ... UNIQUE USING INDEX`.
 
 3. **Batch backfills** — never a single `UPDATE` touching the whole table:
+
    ```sql
    -- Backfill in batches of 1000, sleeping isn't needed on Neon/Supabase managed Postgres
    -- but keep batch size small enough that each statement is sub-second.
@@ -56,15 +59,18 @@ Each phase is its own migration and its own deploy. Collapsing steps 1 and 4 int
    );
    -- repeat until 0 rows affected
    ```
+
    For large tables, drive this from a script (Node/Prisma or a `uv`-run Python script) with a loop and a small delay between batches, logging progress so it's resumable if interrupted.
 
 4. **Idempotent SQL always** — every migration must be safely re-runnable:
+
    ```sql
    CREATE TABLE IF NOT EXISTS "WebhookEvent" (...);
    ALTER TABLE "Subscription" ADD COLUMN IF NOT EXISTS "trialEndsAt" TIMESTAMP;
    DROP TABLE IF EXISTS "LegacyBilling";
    CREATE INDEX CONCURRENTLY IF NOT EXISTS ...;
    ```
+
    Supabase migrations especially — the CLI can partially apply and re-run, so `IF NOT EXISTS` / `IF EXISTS` guards are not optional.
 
 5. **MANDATORY pre-flight backup confirmation** before any migration touches production data (this is a hard gate, not a suggestion):

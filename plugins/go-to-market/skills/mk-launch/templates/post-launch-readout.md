@@ -7,8 +7,8 @@ Fill this in after real data exists — not as a forecast beforehand. Route the 
 Pull this straight from [launch-plan.md](launch-plan.md)'s "What we're measuring" table.
 
 | Stage | Metric | Target | Actual | Source of truth |
-|---|---|---|---|---|
-| | | | | |
+| --- | --- | --- | --- | --- |
+|  |  |  |  |  |
 
 ## What happened
 
@@ -37,7 +37,7 @@ Pull this straight from [launch-plan.md](launch-plan.md)'s "What we're measuring
 ## Example (fictional)
 
 | Stage | Metric | Target | Actual | Source of truth |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Acquisition | signups, day 1 | 150 | 340 | product database |
 | Activation | reached first real action | 40% of signups | 22% of signups | product database |
 

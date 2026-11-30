@@ -17,7 +17,7 @@ Diagnose where a codebase hurts using git history — before reading a single fi
 
 When invoked with `--help`, display the following and stop:
 
-```
+```text
 codebase-health — Git archaeology for codebase diagnosis
 
 USAGE
@@ -118,7 +118,7 @@ After collecting churn and bug data, find files appearing in **both** lists. The
 
 Present results as a structured report:
 
-```
+```text
 ## Codebase Health Report — [repo name]
 Period: [since] to now | Top: [N] per category
 
@@ -145,7 +145,7 @@ X of Y commits (Z%) — LOW (<2%) / MODERATE (2-5%) / HIGH (>5%)
 ## Interpreting Results
 
 | Signal | What It Means | Action |
-|--------|--------------|--------|
+| -------- | -------------- | -------- |
 | File in churn AND bugs | Highest-risk code | Refactor or add tests first |
 | Top 2 own >60% commits | Bus factor risk | Pair program, spread ownership |
 | Firefighting >5% | Deploy confidence low | Improve CI/CD, add integration tests |

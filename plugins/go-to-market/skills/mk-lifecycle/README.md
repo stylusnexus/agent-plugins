@@ -20,13 +20,13 @@ Part of the [go-to-market](../../README.md) pack.
 Example output, invented data (fictional product). Emails fire on what someone did, not on a fixed day count.
 
 | Stage | What moves someone in | Recorded in | Next-stage trigger |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Waitlist | joined the waitlist | email tool | invite accepted |
 | Signed up | account created | product database | adds a second room |
 | Activated | 2+ rooms set up | product database | waters on schedule in week 2 |
 
 | # | Trigger | Goal | The one ask |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1 | signed up | set expectations | add your first room |
 | 2 | no second room after 3 days | remove the blocker | add one more room |
 | 3 | second room added | point at the next win | turn on travel mode |

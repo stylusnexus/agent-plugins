@@ -20,7 +20,7 @@ Part of the [product-strategy](../../README.md) pack.
 Example output, invented data (fictional product). Uses the `pm-visuals` SWOT layout: internal versus external, helpful versus harmful.
 
 | | Helpful | Harmful |
-|---|---|---|
+| --- | --- | --- |
 | Internal | S1 Room schedules already work (31 of 40 beta users use them) | W1 No species care data |
 | External | O1 Collector forums are growing (fictional forum stats, 2026) | T1 Phone makers add basic plant reminders (unverified) |
 

@@ -3,6 +3,7 @@
 Create the requested project-specific artifact, not just a description or an empty template. Use the smallest useful set of editable source, rendered output, and underlying evidence/data. Keep source and outputs in the project, and retain user changes.
 
 ## Workflow
+
 1. Establish audience, decision, requested format, and existing source. Read the relevant PM workflow and supporting evidence; draft with labelled unknowns.
 2. For diagrams use [pm-visuals](../../pm-visuals/SKILL.md). For documents, slides, spreadsheets, and PDF use available host format tools/skills. Do not claim native tracked changes, spreadsheet formulas, or exports you have not created and checked.
 3. For standalone HTML use the host html skill, or the `html` skill from the `reporting-comms` plugin when installed. Keep content offline, accessible, responsive, and printable with editable source and evidence references. External hyperlinks are fine; remote dependencies are not.

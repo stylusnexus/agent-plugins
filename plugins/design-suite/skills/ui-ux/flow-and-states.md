@@ -22,7 +22,7 @@ Record findings as observation / interpretation / recommendation. Do not state c
 Every data-bearing view and every action needs a decision for each state. A missing row below is a finding.
 
 | State | What the user needs | Design rule |
-|---|---|---|
+| --- | --- | --- |
 | Empty (first use) | Why it is empty, and the one next action | Explain the value, offer the primary action, no blank panel |
 | Empty (no results) | That the query worked and found nothing | Echo the filter or query, offer to clear or change it |
 | Loading | That something is happening | Keep layout stable; skeleton of the final shape beats a spinner for content, spinner for short actions |
@@ -47,6 +47,7 @@ Also consider: stale (data older than expected), disabled (say why, near the con
 ## 4. Destructive and irreversible actions
 
 Order of preference:
+
 1. Make it undoable (undo toast, trash with restore period). Prefer this over asking.
 2. If it cannot be undone, confirm with a dialog that names the object and the consequence ("Delete project Northwind and its 14 files?"), and label buttons with the verb ("Delete project", "Keep project"), not "OK/Cancel".
 3. For high-consequence actions (data loss for many items, anything affecting other people), require typing the object's name or an equivalent deliberate step.
@@ -68,7 +69,7 @@ Product owners approve any destructive behaviour that affects customer data or p
 These follow widely used response-time guidance; treat as starting points to verify.
 
 | Elapsed time | Recommended feedback |
-|---|---|
+| --- | --- |
 | Up to about 0.1 s | Feels instant; no indicator needed |
 | About 0.1 to 1 s | Acknowledge the action (pressed state, inline change); no spinner needed |
 | About 1 to 10 s | Show a progress indicator; keep the interface responsive |

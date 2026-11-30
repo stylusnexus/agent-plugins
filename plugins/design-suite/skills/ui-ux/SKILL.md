@@ -30,7 +30,7 @@ Not for: pure data displays (use dashboard-design), pure navigation or labels (i
 ## Reference files
 
 | File | Open when |
-|---|---|
+| --- | --- |
 | `flow-and-states.md` | Reviewing a task flow, designing states, errors, destructive actions, feedback timing |
 | `design-brief-template.md` | Producing the brief the product owner reviews |
 | `heuristics-review.md` | Asked to critique or audit an existing interface |

@@ -3,7 +3,7 @@
 ## 1. Touch target size
 
 | Source | Value | Status |
-|---|---|---|
+| --- | --- | --- |
 | WCAG 2.2 SC 2.5.8 Target Size (Minimum), level AA | at least 24 by 24 CSS px, or enough spacing so a 24 px circle centred on the target does not overlap another target | Web minimum |
 | WCAG 2.2 SC 2.5.5 Target Size (Enhanced), level AAA | at least 44 by 44 CSS px | Stricter optional level |
 | Apple Human Interface Guidelines | 44 by 44 pt minimum | Platform guidance |
@@ -26,7 +26,7 @@ On large phones held in one hand, the top of the screen and the opposite corner 
 ## 4. Navigation patterns
 
 | Pattern | Good when | Cautions |
-|---|---|---|
+| --- | --- | --- |
 | Bottom tab bar | 3 to 5 top-level destinations of equal importance used often (recommended range; platform guidance commonly aligns) | Always show labels with icons; keep active state obvious; do not use for actions; do not exceed 5 |
 | Drawer / hamburger | Many destinations, infrequent use, secondary navigation | Hides options so discoverability drops; label the button "Menu"; consider using it for secondary items only |
 | Top app bar with back | Hierarchical drill-in screens | Title says where you are; back goes up one level |

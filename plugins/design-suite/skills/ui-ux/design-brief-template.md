@@ -2,7 +2,7 @@
 
 Copy the headings below. Fill each from supplied or observed material. Where nothing supports a line, write `MISSING INFORMATION: <what is needed and who could supply it>`. Never fill a gap with a plausible guess. Label every statement as observed, supplied, interpretation or recommendation.
 
-```
+```text
 # Design brief: <short name>
 Status: draft for product owner review     Date: <date>     Author: AI design perspective (not user research)
 

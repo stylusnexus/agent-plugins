@@ -48,6 +48,7 @@ echo "default=$DEFAULT_BRANCH candidates=$CANDIDATES"
 ```
 
 **`PRODUCTION` is not necessarily `$DEFAULT_BRANCH`.** Same trap the `deploy` skill guards against for its `$RELEASE` — and both skills use the identical detection below, so a repo is never read as two-trunk by one and single-trunk by the other:
+
 1. **Defer to a repo-local runbook if one exists** — check, in order: `CLAUDE.md`/`AGENTS.md` for a "Releasing"/"Deploy" section, a project-level `.claude/skills/deploy/` or `.agents/skills/deploy/`, `CONTRIBUTING.md`, `docs/DEPLOY*`/`RELEASING*`. If it names a production/release branch, use that.
 2. **Otherwise, if `$DEFAULT_BRANCH` itself matches `dev`/`develop`/`staging`** — ask the user which branch actually ships; don't assume `$DEFAULT_BRANCH` is production. Gate on `$DEFAULT_BRANCH`'s own name only, not on whether `$CANDIDATES` is non-empty — a stray `dev`-shaped branch elsewhere in the repo isn't evidence about what `$DEFAULT_BRANCH` is. This is also the case that matters most to catch: a repo whose default branch IS `dev` (a dev→main promotion flow) must not be misread as single-trunk.
 3. **Otherwise**, `PRODUCTION=$DEFAULT_BRANCH`.
@@ -80,7 +81,7 @@ Pass `--base <branch>` to override the detected target. Every step below uses `$
 
 The skill accepts an optional worktree path as its first argument:
 
-```
+```text
 /review-merge-pipeline .worktrees/my-feature
 /review-merge-pipeline /absolute/path/to/worktree
 ```
@@ -88,19 +89,25 @@ The skill accepts an optional worktree path as its first argument:
 **If a path argument is provided:**
 
 1. Resolve to an absolute path and verify it exists:
+
    ```bash
    WT_PATH="$(cd "$ARG" 2>/dev/null && pwd -P)" || { echo "Path does not exist: $ARG"; exit 1; }
    ```
+
    Use `pwd -P` (physical path), not bare `pwd` — `git worktree list --porcelain` reports the canonical, symlink-resolved path, and a bare `pwd` preserves a symlink component in `$ARG`'s path instead of resolving it. Verified in scratch: entering a worktree through a symlinked path, bare `pwd` printed the symlink's own path while `pwd -P` printed the same physical path `git worktree list --porcelain` reports — with bare `pwd`, Step 0's exact-string match in the next step fails even for a genuinely registered worktree.
 2. Verify it's a registered git worktree:
+
    ```bash
    git worktree list --porcelain | grep -q "^worktree $WT_PATH$" || { echo "Not a registered git worktree: $WT_PATH. Run 'git worktree list' to see registered worktrees."; exit 1; }
    ```
+
 3. Remember the caller's directory so the final cleanup step can return there:
+
    ```bash
    ORIGINAL_PWD="$(pwd)"
    cd "$WT_PATH"
    ```
+
 4. All subsequent pipeline steps (build check, review, commit, push, PR, merge) run **inside the worktree**.
 
 **If no argument is provided:** The pipeline runs in the current working directory (original behavior — no change).
@@ -171,6 +178,7 @@ Before invoking any reviewer, read its installed options from its own `--help` o
 **Keep each review's full record.** Save each reviewer's complete output to a file; never cut it with `head`, `tail`, or another truncating buffer. Record, per review: the command run, the tool and model, the commits it reviewed, where the output file is, its findings, and what happened to each. While a reviewer runs, don't switch branches, rebase, or change the worktree it is reading.
 
 Focus the review on:
+
 - Bugs and logic errors
 - Security vulnerabilities
 - Accessibility issues
@@ -203,7 +211,7 @@ Consolidate findings from the layered reviewer AND (if `--cross-model`) the code
 For each issue found:
 
 | Confidence | Action |
-|------------|--------|
+| ------------ | -------- |
 | 90-100 (Critical) | **Must fix** before proceeding |
 | 80-89 (Important) | **Fix** unless it's a pre-existing pattern or out of scope |
 | < 80 (Minor) | **Skip** — note in PR description if relevant |
@@ -371,6 +379,7 @@ gh pr merge <pr-number> --repo "$SLUG" --squash --match-head-commit "$HEAD_SHA"
 **If `$BASE` requires a merge queue:** `gh pr merge` does not merge immediately — it enables auto-merge (checks not yet passed) or adds the PR to the queue (checks passed), per `gh pr merge --help`. Passing `--squash` here is safe even then: `gh` warns ("The merge strategy for `<base>` is set by the merge queue") and proceeds to enqueue using the queue's own configured strategy rather than erroring (verified against `cli/cli`'s `pkg/cmd/pr/merge/merge.go`: `canMerge()` returns immediately for a queue-required PR, and `merge()` only warns before setting `payload.auto = true`). Expect `state: OPEN` with a merge queued, not `MERGED`, until the queue processes it — don't treat that as a failed merge.
 
 **Verify merge succeeded:**
+
 ```bash
 gh pr view <pr-number> --repo "$SLUG" --json state,autoMergeRequest --jq '{state, autoMerge: (.autoMergeRequest != null)}'
 
@@ -403,6 +412,7 @@ gh pr view <pr-number> --repo "$SLUG" --json mergeCommit,baseRefName --jq '{merg
 1. `cd "$ORIGINAL_PWD"` — return to the caller's original working directory.
 2. Do NOT run `git checkout "$BASE"` inside the worktree. The base branch is likely checked out in the primary working directory; `git checkout` in a worktree would fail with "already checked out" or leave the worktree on a now-deleted branch.
 3. Recommend the `finishing-a-development-branch` skill for worktree cleanup, if your setup has it — otherwise clean up manually, but only once the PR is actually `MERGED`:
+
    ```bash
    if [ "$(gh pr view <pr-number> --repo "$SLUG" --json state --jq .state)" = MERGED ]; then
      git worktree remove <worktree-path>
@@ -411,6 +421,7 @@ gh pr view <pr-number> --repo "$SLUG" --json mergeCommit,baseRefName --jq '{merg
      echo "PR not MERGED yet (still queued/OPEN) — not deleting the branch."
    fi
    ```
+
    A merge-queue PR reads `state: OPEN` with a queued `mergeQueueEntry` until the queue processes it (Step 7). Deleting the branch at that point is destructive if the queue then fails or is removed — the branch would be unrecoverable with no merged commit to fall back on. Wait for the poll in Step 7 to confirm `MERGED` before running this cleanup.
 
 **Otherwise** (pipeline ran in the current working directory):
@@ -425,7 +436,7 @@ Only when the repo's layout allows it: if `$BASE` is already checked out in anot
 
 Print a concise summary:
 
-```
+```text
 Pipeline complete:
 - PR: <url>
 - Status: <Merged to <actual $BASE> | Queued in <actual $BASE>'s merge queue | PR open, not merged — <reason>>
@@ -446,7 +457,7 @@ Don't guess past a missing tool capability, a moved head or base, a failed check
 ## Error Handling
 
 | Error | Action |
-|-------|--------|
+| ------- | -------- |
 | Build fails after fixes | Stop. Report failures. Don't push broken code. |
 | Push rejected | Pull and rebase, then retry once. If still fails, report. A rebase makes a new head: refresh the diff, evidence, review, and CI for it (Step 0.5) before merging. |
 | PR creation fails | Check if PR already exists for this branch. If so, update it — but only if it matches the snapshot (Step 0.5). |
@@ -471,29 +482,38 @@ The user may pass flags after the skill invocation:
 ## Common Mistakes
 
 **Merging with failing build**
+
 - Always build-check before AND after fixing review issues.
 
 **Committing unrelated files**
+
 - Stage specific files, not `git add -A`. Never commit `.env`, credentials, or large binaries.
 
 **Using `--admin` to get past red or pending CI**
+
 - `--admin` never substitutes for a passing check. A failing, pending, or missing required check means don't merge.
 
 **Merging without `--match-head-commit`**
+
 - A push that lands after review would merge unreviewed. Always pin the merge to `$HEAD_SHA`.
 
 **Reusing evidence from an older commit**
+
 - A test run, review, or check result counts only for the commit it ran against. After a fix, rebase, or new push, refresh it (Step 0.5).
 
 **Reading an empty required-check list as "all clear"**
+
 - An unreadable rules API falls back to `[]`. That is "unknown," not "none required" — don't merge on it (Step 7).
 
 **Reporting the wrong merge target**
+
 - The report names the base the PR actually merged into. "Merged to main" when the base was an integration branch, or when the PR is still queued, is wrong.
 
 **Generic PR titles**
+
 - Use conventional commit format: `type(scope): description`. Match the project's conventions.
 
 **Skipping the return to base**
+
 - In the primary working directory: always checkout the merge target branch and pull after merge. Stale branches cause confusion.
 - In a worktree: do NOT `git checkout` inside the worktree — return to the caller's original directory and recommend cleanup via `finishing-a-development-branch` if your setup has it, otherwise the manual steps in Step 8.

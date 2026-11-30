@@ -8,7 +8,7 @@ Capacity and constraints: [known limits; unknowns explicit]
 Review date or trigger: [when this should change]
 
 | Horizon | Customer problem / need | Intended outcome and measure | Evidence and uncertainty | Candidate bet or learning activity | Dependencies / capacity | Owner | Next decision / promotion or stop condition |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | Now | | | | | | | |
 | Next | | | | | | | |
 | Later | | | | | | | |
@@ -18,8 +18,8 @@ For measures, include baseline, proposed target and observation period only when
 ## Dates and commitments
 
 | Item | Commitment, estimate or horizon | Date/window if applicable | Reason and accountable owner | Evidence, assumptions and change process |
-|---|---|---|---|---|
-| | | | | |
+| --- | --- | --- | --- | --- |
+|  |  |  |  |  |
 
 ## Why this order
 
@@ -30,7 +30,7 @@ For measures, include baseline, proposed target and observation period only when
 ## Review record
 
 | Date | Observation and source | Decision | Effect on roadmap or commitments |
-|---|---|---|---|
-| | | | |
+| --- | --- | --- | --- |
+|  |  |  |  |
 
 Facilitator: populate a plausible first draft from real project material, label assumptions, and work through the most consequential gap with the user. Do not require the user to complete every cell before helping.

@@ -22,7 +22,7 @@ Part of the [release-ops](../../README.md) pack.
 The scripts print a status code; the agent reads it and tells you what happens next.
 
 | Script prints | What the agent does |
-|---|---|
+| --- | --- |
 | `CONFIRM_PUSH` | Shows what it will commit and push, and waits for your yes |
 | `DIRTY_TREE` | Lists tracked files with uncommitted changes and asks what to do; nothing is pushed or published until the tree is clean |
 | `CONFIRM_PUBLISH:<package>:<version>` | Asks you to approve the publish before anything goes to npm |
@@ -146,6 +146,7 @@ bash scripts/preflight.sh major    # major bump
 ```
 
 Version logic:
+
 - **local == npm** → bumps version (patch/minor/major)
 - **local == next version after npm** (for the bump type you asked for) → no bump needed
 - **any other mismatch**, higher or lower → resets to that next version
@@ -164,6 +165,7 @@ bash scripts/release.sh --confirm --access public  # commit and push, after your
 ### publish.sh
 
 Without `--confirm` it only prints `CONFIRM_PUBLISH:<package>:<version>:<flags>`. With `--confirm` (after your yes) it attempts `echo "" | bun publish`. Returns status codes:
+
 - `PUBLISH_SUCCESS` — done
 - `AUTH_FAILED` — token expired/missing, agent should run setup-token.sh
 - `DIRTY_TREE` — tracked files have uncommitted changes; nothing published
@@ -175,6 +177,7 @@ The piped ENTER auto-opens the OTP checkbox page when the token is valid but OTP
 Two-phase token creation via agent-browser + Chrome:
 
 **Phase 1 — `setup-token.sh fill`:**
+
 1. Navigates to npmjs.com, detects username from DOM
 2. Opens granular token creation page
 3. Fills form: name "cli-publish", "Only select packages and scopes", Read+write on packages, no organization access, 7-day expiry
@@ -185,6 +188,7 @@ The script cannot drive npm's package search field, so you pick the package your
 If agent-browser is missing it returns `AGENT_BROWSER_MISSING:<version>` and installs nothing; the agent asks you before installing that exact version.
 
 **Phase 2 — `setup-token.sh capture`:**
+
 1. Polls page for Copy button (token appears after user clicks Generate)
 2. Clicks Copy → reads from clipboard via `pbpaste`
 3. Replaces only the `//registry.npmjs.org/:_authToken=` line in `~/.npmrc` (or adds it), keeps every other line, and sets the file to `chmod 600`
@@ -212,6 +216,7 @@ Backoff: 5s → 10s → 20s → 40s → 60s. Exits 0 when the version appears on
 The skill uses **granular access tokens** (7-day expiry) stored in `~/.npmrc`. This replaces the old approach of piping ENTER to `bun publish` for browser auth, which broke in bun 1.3.8 when tokens were fully expired (404 instead of auth prompt).
 
 Token lifecycle:
+
 1. **Token valid** → `bun publish` succeeds, may show OTP checkbox (piped ENTER opens it)
 2. **Token expired** → `bun publish` returns 404 → `setup-token.sh` creates new token via Chrome → retry succeeds
 3. **No token** → same as expired
@@ -223,8 +228,9 @@ The 7-day expiry keeps tokens short-lived. Rotation is automated, so short expir
 Scripts output status codes. The agent interprets them and communicates with the user between phases. This matters because bash command output is collapsed in Claude Code — the user won't see `echo` statements from scripts. All user-facing messages must come from the agent directly.
 
 Key status codes:
+
 | Script | Code | Agent Action |
-|--------|------|-------------|
+| -------- | ------ | ------------- |
 | release.sh | `CONFIRM_PUSH` | Show the plan, ask before pushing |
 | publish.sh | `CONFIRM_PUBLISH:pkg:ver:flags` | Ask before publishing |
 | publish.sh | `PUBLISH_SUCCESS` | Tell user "Published", run verify.sh |
@@ -248,7 +254,7 @@ npm's token creation page uses custom React components, not standard HTML form e
 
 ## Files
 
-```
+```text
 npm-publish/
 ├── SKILL.md              # Agent instructions (what the model reads)
 ├── README.md             # This file (human + developer docs)

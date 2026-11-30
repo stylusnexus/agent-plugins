@@ -14,7 +14,7 @@ Tool names below (Better Stack, Render, Sentry) are examples. Substitute the upt
 ## Severity levels
 
 | Level | Definition | Response time |
-|-------|-----------|----------------|
+| ------- | ----------- | ---------------- |
 | **S1** | Full outage, data loss risk, or payment/auth broken | Immediate, drop everything |
 | **S2** | Major feature broken, subset of users affected, no data risk | Within the hour |
 | **S3** | Minor bug, cosmetic, workaround exists | Next business day |
@@ -48,6 +48,7 @@ Unsure between S1 and S2? Treat it as S1. Over-reacting to a false alarm costs l
    Post where users look (status page, in-app banner, or direct email for a small paying base). Post again on resolution. Silence after the first message erodes trust faster than the incident.
 
 6. **Blameless postmortem** within 24 hours, for every severity. One page:
+
    ```markdown
    # Incident: <short title> - <date>
 

@@ -28,7 +28,7 @@ Make a conversation finish the user's task without making them repeat themselves
 ## Reference files
 
 | File | Open when |
-|---|---|
+| --- | --- |
 | `structure-and-context.md` | Reviewing bot copy, choosing between open and bounded questions, openers by entry point, transcript behaviour, context across turns, asking for personal data |
 | `repair-and-recovery.md` | Designing failure paths: bad input, low confidence, fallback, slots, retries, reprompt wording, escape and handoff |
 | `voice-and-measurement.md` | Personality and voice rules, voice-only interfaces, drop-off measures, and chat-surface checks (accessibility, mobile, states, AI states) |

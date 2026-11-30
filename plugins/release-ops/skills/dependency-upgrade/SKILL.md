@@ -6,6 +6,7 @@ description: Safe batch dependency upgrades across a codebase — inventory outd
 # Dependency Upgrade
 
 ## Overview
+
 Bulk dependency bumps are routine but not risk-free — a single bad major-version bump can break a build silently until deploy, and supply-chain compromises (the kind `exposure-scan` catches) don't announce themselves. This skill treats upgrades as a small pipeline with gates, not a single `npm update` and a prayer. Node/TypeScript projects use `npm`; Python projects use `uv`. Run Playwright E2E where the project has it — applications that render a UI — and skip it for pure libraries.
 
 ## Workflow
@@ -41,6 +42,7 @@ Bulk dependency bumps are routine but not risk-free — a single bad major-versi
 8. **One PR per wave**, titled per Conventional Commits: `chore(deps): bump patch dependencies` / `chore(deps): bump next to v15` etc. Squash-merge per house convention, feature-branch naming `chore/<issue>-deps-<wave>` if an issue number exists, otherwise a clear branch name.
 
 ## Checklist
+
 - [ ] Full inventory taken (`npm outdated` / `uv tree --outdated`) before touching anything
 - [ ] Packages grouped patch/minor/major, majors split one-per-wave (or tightly coupled group)
 - [ ] Changelogs/migration guides read for every major, using current docs (WebSearch/Context7) not memory
@@ -64,9 +66,11 @@ Bulk dependency bumps are routine but not risk-free — a single bad major-versi
 Sources: [`npm update`](https://docs.npmjs.com/cli/commands/npm-update), [`npm ci`](https://docs.npmjs.com/cli/commands/npm-ci), [uv locking and syncing](https://docs.astral.sh/uv/concepts/projects/sync/).
 
 ## Output
+
 A wave plan (table: package / current / target / risk tier / wave) up front, then per-wave PRs with gate results pasted into the PR description as evidence.
 
 ## Stop Conditions
+
 - Any gate fails and the cause isn't clearly the dependency bump (looks like a pre-existing flake or unrelated issue) → stop and investigate before merging; don't paper over a red gate by re-running until it's green.
 - `exposure-scan` flags a package as matching a known-compromised release → stop immediately, do not proceed with that upgrade, and surface it — this is a supply-chain incident, not a routine finding.
 - A major bump's migration guide requires a schema migration (Prisma major, database driver major) against a production database → confirm a fresh backup that restores with the `backup-verify` skill and follow `db-migration-safety` (both in the `ship-pipeline` pack) before applying anything beyond a dev/staging environment.

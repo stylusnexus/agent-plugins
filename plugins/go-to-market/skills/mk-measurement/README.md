@@ -20,7 +20,7 @@ Part of the [go-to-market](../../README.md) pack.
 Example output, invented data (fictional product). Every metric sits on one funnel stage and has a formula you can recompute by hand.
 
 | Stage | Metric | Formula | Source | Something's-wrong trigger | This period |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | Acquisition | waitlist sign-ups by channel | new sign-ups grouped by source tag | email tool | any channel drops 30% week on week | 118 |
 | Activation | second-room rate | users with 2+ rooms ÷ sign-ups, 3-day window | product database | below 40% | 45% |
 | Revenue | trial-to-paid | not yet applicable: pre-launch | none | none | none |

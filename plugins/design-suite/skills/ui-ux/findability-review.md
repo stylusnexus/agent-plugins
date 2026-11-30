@@ -40,7 +40,7 @@ Severity is a judgement. Say what it rests on.
 
 One issue per distinct concern. File only defects and regressions with evidence; preferences and second opinions stay in the answer.
 
-```
+```text
 **What a user cannot find or do:** <one sentence in the user's words>
 **Where:** <screen, route, breakpoint, input method>
 **Evidence:** <file:line, diff hunk, or screenshot name>

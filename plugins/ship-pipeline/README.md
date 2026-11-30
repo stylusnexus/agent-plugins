@@ -9,7 +9,7 @@ Every skill detects the repository's own conventions rather than assuming a hous
 ## The loop
 
 | Phase | Skill | What it does |
-|---|---|---|
+| --- | --- | --- |
 | **Intake** | `start-issue` | Reads the full issue — body *and* comments, where scope changes hide. Checks whether the work already shipped, captures a baseline, branches off the detected integration branch. |
 | **Ground** | `db-truth` | Verifies schema claims against the live database before you design against them, and confirms migrations actually landed after you apply them. |
 | **Verify** | `prove-it` | End-of-work evidence protocol. Discovers what CI *actually* gates, runs both static gates, checks threaded values at their terminus, does one real round-trip, and emits a claim→command→result table. |
@@ -40,7 +40,7 @@ Trust-but-verify presumes a claim is sound and spot-checks it. `prove-it` invert
 Each concern lives in exactly one skill. When a task crosses domains, the owner below keeps the rule and the others name only the handoff — this is what stops fifteen skills from firing on the same prompt.
 
 | Skill | Owns |
-|---|---|
+| --- | --- |
 | `start-issue` | Issue comprehension, prior-art checking, baseline capture, branch naming |
 | `db-truth` | **Reading** schema truth — shape, relationships, permissions, and post-apply confirmation |
 | `db-migration-safety` | **Writing** schema change — expand-contract sequencing, idempotency, backfills |
@@ -74,7 +74,7 @@ The three database skills are the pairing most worth keeping straight: **`db-tru
 <summary>Compatibility at a glance</summary>
 
 | Skill | Claude Code | Claude app | Codex | ChatGPT | Other agents |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | analytics-instrumentation | ✔ | ◐ | ✔ | ◐ | ✔ |
 | api-design | ✔ | ◐ | ✔ | ◐ | ✔ |
 | backup-verify | ✔ | ✖ | ✔ | ✖ | ✔ |
@@ -255,7 +255,7 @@ Open question: is the 500-page limit intended?
 What happens to each review finding, by the reviewer's confidence:
 
 | Confidence | Action |
-|---|---|
+| --- | --- |
 | 90-100 (Critical) | Must fix before going further |
 | 80-89 (Important) | Fix, unless it is a pre-existing pattern or out of scope |
 | Below 80 (Minor) | Skip; note it in the PR description if relevant |
@@ -292,7 +292,7 @@ Pipeline complete:
 After a squash deploy, the file diff can show work that already shipped. The skill reads both signals together:
 
 | File diff | New commit list | Read it as |
-|---|---|---|
+| --- | --- | --- |
 | Tiny | Huge | Phantom diff; trust the file diff |
 | Huge | Tiny | Trust the commit list; the PR title describes only those commits |
 | Large | Large | Genuinely large |
@@ -399,7 +399,7 @@ Not checked: whether #41 works on the live host.
 Each phase is its own migration and its own deploy:
 
 | Phase | What ships | Old code still works? |
-|---|---|---|
+| --- | --- | --- |
 | 1. Expand | New column or table, nullable or with a default, additive only | Yes |
 | 2. Backfill | Existing rows filled in small batches, alongside live traffic | Yes |
 | 3. Migrate reads and writes | App code writes to, then reads from, the new shape | Both shapes coexist briefly |
@@ -640,7 +640,7 @@ Closed: 205, 422
 
 ### Claude Code
 
-```
+```text
 /plugin marketplace add stylusnexus/agent-plugins
 /plugin install ship-pipeline@stylus-nexus
 ```
@@ -649,7 +649,7 @@ Plugin skills are namespaced: `/ship-pipeline:prove-it`, `/ship-pipeline:deploy`
 
 ### Codex
 
-```
+```text
 codex plugin marketplace add stylusnexus/agent-plugins
 codex plugin add ship-pipeline@stylus-nexus
 ```

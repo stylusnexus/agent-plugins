@@ -16,7 +16,7 @@ Numbers are recommended defaults unless marked as a cited figure. Tag every find
 ## Money and commitment
 
 | Rule | Check |
-|---|---|
+| --- | --- |
 | Total cost shown before the last step | Full price with fees and delivery is visible before any account prompt and before the final screen |
 | Guest checkout exists | A first-time buyer can finish without creating an account |
 | Leaving is no harder than joining | Count steps to cancel or downgrade against steps to sign up; no phone-only or email-only route; offer a data export on the way out |
@@ -26,7 +26,7 @@ Numbers are recommended defaults unless marked as a cited figure. Tag every find
 ## Defaults and consent
 
 | Rule | Check |
-|---|---|
+| --- | --- |
 | Non-essential options off by default | Load a clean profile and click nothing: no optional box is ticked, and non-essential requests number zero (recommended target) |
 | Cookie banner parity | Reject-all matches accept-all in size, style and click depth on the first layer; closing the banner sets no non-essential cookies (check the network log); each third party is named |
 | "Analytics" that is really advertising | For each cookie in a performance group, confirm it serves only the site owner, not an ad network |
@@ -39,7 +39,7 @@ Numbers are recommended defaults unless marked as a cited figure. Tag every find
 ## Data respect
 
 | Rule | Check |
-|---|---|
+| --- | --- |
 | Minimisation per field | Every form field has a written purpose and a retention point; extra questions are asked later, not at sign-up |
 | Self-service view and delete | A signed-in user can see what is held and delete each category (for example location apart from purchase history) without contacting support |
 | Rights reachable | Access, export and delete are reachable from settings in three clicks or fewer (recommended) |
@@ -55,7 +55,7 @@ Numbers are recommended defaults unless marked as a cited figure. Tag every find
 ## Output format
 
 | # | Finding | Evidence tag | Fix | Severity | Owner decision |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 
 Finding: what the user meets, in observation terms. Evidence tag: VERIFIED, NEEDS-TEST or MISSING INFORMATION. Fix: the exact change. Severity: from `heuristics-review.md`. Owner decision: accept, reject or defer, with the named person. Rate severity on the scale in `heuristics-review.md`. Close with what was and was not reviewed, then this line: "Design-level review. Not legal advice. No compliance determination made."
 

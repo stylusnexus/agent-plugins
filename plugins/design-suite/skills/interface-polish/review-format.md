@@ -4,7 +4,7 @@ Use this template for every report, whether or not code was changed.
 
 ## Template
 
-```
+```text
 ## Interface polish: <screen or component>
 
 Read: <one line: what the surface is, who it is for, the feeling it aims for, the design system it sits in>
@@ -74,7 +74,7 @@ Contrast, target size, and screen-reader failures are reported with the severity
 
 Fill each line with pass, fail, or n/a. A fail needs a row in the table or in "Not fixed". Do not mark pass for anything not examined; put it under "Could not verify".
 
-```
+```text
 Tokens
 [ ] Design system inspected; existing tokens used for colour, spacing, radius, shadow, duration
 [ ] No raw hex/rgb or arbitrary pixel values where a token exists

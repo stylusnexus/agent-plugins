@@ -1,0 +1,18 @@
+{
+  "config": {
+    // Skill text and generator-parsed README entries are written one line per paragraph.
+    "MD013": false,
+    // READMEs use <details> and <summary> for collapsible sections.
+    "MD033": false,
+    // Many skill files and templates deliberately start without a top heading.
+    "MD041": false,
+    // Their auto-fixes changed meaning here: renumbered steps, turned "__" blanks
+    // and "pm-*" into bold or italics, and cut punctuation from quoted headings.
+    "MD026": false,
+    "MD029": false,
+    "MD037": false,
+    "MD049": false,
+    "MD050": false
+  },
+  "globs": ["plugins/**/*.md", "docs/**/*.md", "*.md"]
+}

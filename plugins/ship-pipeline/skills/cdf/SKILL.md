@@ -11,7 +11,7 @@ Output issue lists as a comma-separated line so they paste straight into
 ## Rules
 
 - Numbers only, no `#`: `101, 205, 318`.
-- One line, `, ` between items. No bullets, no table, no trailing comma.
+- One line, `,` between items. No bullets, no table, no trailing comma.
 - Keep the user's order. Drop duplicates.
 - Lead with the list. One short line after it only for things the list
   cannot carry (e.g. "205 is a PR"). No recap.

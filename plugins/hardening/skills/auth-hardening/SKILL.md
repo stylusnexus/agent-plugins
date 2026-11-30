@@ -18,6 +18,7 @@ NextAuth v5 (Auth.js) gets the cookie/CSRF/session-signing basics right by defau
 3. **CSRF** — NextAuth v5 handles CSRF tokens automatically for its own sign-in/callback routes. The gap is **custom API routes that mutate state based on session** (e.g., a settings-update route) — these are protected by `SameSite` cookies plus checking `Origin`/`Referer` headers on state-changing requests if the app also accepts cross-origin requests for any reason (public API, webhooks share the route prefix). If there's no legitimate cross-origin use case, same-site cookies alone are sufficient. **Server actions** are POST-only and Next.js aborts one whose `Origin` host doesn't match the `Host` (or `X-Forwarded-Host`) header; extra hosts are allowed only through `experimental.serverActions.allowedOrigins` in `next.config` ([Next.js: serverActions](https://nextjs.org/docs/app/api-reference/config/next-config-js/serverActions)). Check that list names only domains you own, and never `'null'` — a `null` origin comes from sandbox iframes and similar privacy-sensitive contexts that can still send cookies.
 
 4. **OAuth scopes** — request the minimum scope needed, per provider:
+
    ```ts
    providers: [
      GitHub({
@@ -27,9 +28,11 @@ NextAuth v5 (Auth.js) gets the cookie/CSRF/session-signing basics right by defau
      }),
    ]
    ```
+
    Audit every configured provider's scope string against what the app actually uses — scope creep (requesting `repo` when only email is needed) is a common finding.
 
 5. **Role checks on every protected route handler** — this is the core of the audit, not middleware:
+
    ```ts
    // app/api/campaigns/[id]/route.ts
    export async function DELETE(req: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -45,6 +48,7 @@ NextAuth v5 (Auth.js) gets the cookie/CSRF/session-signing basics right by defau
      // ... proceed
    }
    ```
+
    Return 404 when the caller must not learn the resource exists — another user's private record is the usual case, and a 403 there confirms the ID is real. Return 403 when the resource's existence is already known or public (an admin-only page, a shared document the caller can see but not edit). The api-design skill uses the same rule.
    The two failure patterns to grep for: (a) a route that checks `session` exists but never checks the session user actually owns/can-access the specific resource by ID, and (b) a route that relies on the UI simply not rendering a delete button for non-owners — server-side checks are the only ones that count. Server actions need the same `auth()` plus ownership check inside the action body — they are reachable by a direct POST, so a check on the page that renders the form doesn't protect them ([Next.js: Data Security](https://nextjs.org/docs/app/guides/data-security)).
 
@@ -53,6 +57,7 @@ NextAuth v5 (Auth.js) gets the cookie/CSRF/session-signing basics right by defau
 7. **Secret rotation** — replacing `AUTH_SECRET` (formerly `NEXTAUTH_SECRET`) outright invalidates all existing JWT sessions immediately (users get logged out) — that's the right move after a suspected leak. For a *planned* rotation, keep the old secret alongside the new one: Auth.js accepts `secret` as an array, uses the first secret that decrypts a token, and its docs say the newer secret goes at the start of the array, where it's used for all new sessions ([Auth.js reference: `secret`](https://authjs.dev/reference/core#secret)). From env, Auth.js builds that array from `AUTH_SECRET` plus `AUTH_SECRET_1` to `AUTH_SECRET_3`, placing the numbered ones first with the highest number at the front (`setEnvDefaults` in the Auth.js source). So the new secret goes in the highest-numbered `AUTH_SECRET_N` you use: the first secret in the array encrypts every new token (`encode` in Auth.js's `jwt.ts` uses `secrets[0]`), and the secrets after it only decrypt existing ones. Putting the new value in `AUTH_SECRET` and the old one in `AUTH_SECRET_1` gets this backwards — the old secret keeps encrypting new sessions. Drop the old secret once existing sessions have expired. Rotate provider client secrets (GitHub/Google OAuth app secrets) independently on their own suspected-compromise timeline.
 
 8. **Session invalidation on privilege change** — when a user's role changes (promoted to admin, downgraded, banned), a JWT-strategy session keeps its old role claim until the token naturally expires or refreshes. Mitigate by either: keeping JWT `maxAge` short (e.g., 1 hour) with refresh, or checking current role from the database on sensitive actions rather than trusting the JWT claim verbatim, or switching that specific check to a DB lookup:
+
    ```ts
    const freshUser = await prisma.user.findUnique({ where: { id: session.user.id }, select: { role: true } });
    if (freshUser?.role !== 'admin') return new Response('Forbidden', { status: 403 });

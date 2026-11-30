@@ -38,7 +38,7 @@ Nine packs, grouped by the job rather than the technology. Each pack's README ca
 **rule-ownership table** so the skills inside it don't compete for the same trigger.
 
 | Pack | # | What it's for | Skills |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | [**ship-pipeline**](./plugins/ship-pipeline) | 16 | The daily loop: read the issue, ground assumptions in the live database, prove it works, review, merge, promote — one issue or a batch. | `start-issue` `db-truth` `prove-it` `review-slop` `review-merge-pipeline` `deploy` `deploy-state` `ship-issues` `db-migration-safety` `backup-verify` `api-design` `stripe-billing` `analytics-instrumentation` `feature-flags` `ux-review` `cdf` |
 | [**reporting-comms**](./plugins/reporting-comms) | 7 | The last mile — turning agent output into something a person wants to read, and getting their judgment back. | `html` `visual-plan` `visual-recap` `recap-table` `writing-clearly-and-concisely` `human-writing` `redline` |
 | [**second-opinion**](./plugins/second-opinion) | 6 | One premise: one confident answer is not evidence. Independent passes, arbitration and checks against the code; llm-council's advisors are the same model, and spec-review calls a different one. | `llm-council` `plan-arbiter` `spec-review` `agent-watchdog` `debug-feedback-loop` `efficient-frontier-routing` |
@@ -56,7 +56,7 @@ Nine packs, grouped by the job rather than the technology. Each pack's README ca
 <summary><b>ship-pipeline</b> · 16 skills</summary>
 
 | Skill | What it covers |
-|---|---|
+| --- | --- |
 | `analytics-instrumentation` | PostHog event taxonomy — `object_verb` naming, property schemas, identify/reset/group calls, PII exclusion, LLM usage events, and the starter dashboards |
 | `api-design` | Route handler conventions — resource naming, versioning, pagination, the error envelope, Zod request/response validation, status codes, generated OpenAPI, and response scrubbing |
 | `backup-verify` | Backup existence and restore-testing; the go/no-go before a risky mutation |
@@ -82,7 +82,7 @@ Nine packs, grouped by the job rather than the technology. Each pack's README ca
 <summary><b>reporting-comms</b> · 7 skills</summary>
 
 | Skill | What it covers |
-|---|---|
+| --- | --- |
 | `html` | Output is complex enough that a wall of terminal text loses it — plans, code reviews, research, comparisons, configs, reports. Produces one self-contained, reading-first HTML file. |
 | `human-writing` | Text reads as machine-generated: corporate speak, generic phrasing, the familiar AI cadence. Rewrites toward something conversational and specific. |
 | `recap-table` | Someone asks "what did you change?" or wants a before/after comparison. Produces the table, not another paragraph. |
@@ -99,7 +99,7 @@ Nine packs, grouped by the job rather than the technology. Each pack's README ca
 <summary><b>second-opinion</b> · 6 skills</summary>
 
 | Skill | What it covers |
-|---|---|
+| --- | --- |
 | `agent-watchdog` | Another agent's work needs watching, auditing, comparing, or fixing, from a session ID or transcript. |
 | `debug-feedback-loop` | A bug needs a fast, deterministic pass/fail signal before hypothesising about causes — the step most debugging skips. |
 | `efficient-frontier-routing` | Any task in Claude Code or Codex where the model should match the work: small tasks stay local, routine work goes to cheaper subagents, and difficult decisions or risky reviews go to a stronger one. |
@@ -115,7 +115,7 @@ Nine packs, grouped by the job rather than the technology. Each pack's README ca
 <summary><b>hardening</b> · 12 skills</summary>
 
 | Skill | What it covers |
-|---|---|
+| --- | --- |
 | `agent-tooling-review` | An MCP server, plugin, or token is being connected to an agent, or an agent will run unattended. Applies least privilege and a human gate on irreversible actions. |
 | `auth-hardening` | Auth is in place and needs auditing — session and cookie configuration, CSRF, OAuth scopes, per-route protection. |
 | `exposure-scan` | Periodically, and after any dependency change. Checks installed packages across npm, Go, PyPI, RubyGems, and MCP servers against threat-intelligence catalogs for known-compromised releases. |
@@ -137,7 +137,7 @@ Nine packs, grouped by the job rather than the technology. Each pack's README ca
 <summary><b>release-ops</b> · 10 skills</summary>
 
 | Skill | What it covers |
-|---|---|
+| --- | --- |
 | `customer-support-triage` | A support email or ticket needs handling. Classifies it, tries to reproduce bugs, sets severity, files a GitHub issue with no customer PII, checks refunds against the written policy, and drafts the reply for a person to send. |
 | `dependency-upgrade` | Bulk dependency bumps. Treats them as a gated pipeline — inventory, batch, then type check, test, and E2E between batches — rather than one update command and hope. |
 | `incident-response` | A service is down, erroring, or degraded in production. Sets severity, runs a fixed triage order, decides on rollback first, drafts user comms, and writes a one-page blameless postmortem. |
@@ -157,7 +157,7 @@ Nine packs, grouped by the job rather than the technology. Each pack's README ca
 <summary><b>product-strategy</b> · 15 skills · 2 agents</summary>
 
 | Skill | What it covers |
-|---|---|
+| --- | --- |
 | `pm-canvas` | Filling in, teaching, or reviewing a one-page product strategy canvas. |
 | `pm-capabilities` | Mapping the business capabilities a strategy needs, and the gaps. |
 | `pm-discovery` | Planning interviews, testing assumptions, Kano surveys, journey maps, or A/B tests. |
@@ -184,7 +184,7 @@ Agents (Claude Code): `business-capability-modeler` `product-manager`
 <summary><b>go-to-market</b> · 12 skills · 2 agents</summary>
 
 | Skill | What it covers |
-|---|---|
+| --- | --- |
 | `marketing-lead` | You want a marketing plan, or don't know why nobody is using the product. Routes to the skills below and teaches as it goes. |
 | `mk-audience` | Choosing the first customer, writing an ideal customer profile, and finding who influences the buyer. |
 | `mk-brand-kit` | Settling a product's voice, palette, fonts, and logo use, and picking a design tool. |
@@ -208,7 +208,7 @@ Agents (Claude Code): `audience-scout` `marketing-lead`
 <summary><b>design-suite</b> · 10 skills · 12 agents</summary>
 
 | Skill | What it covers |
-|---|---|
+| --- | --- |
 | `accessibility-review` | You want a keyboard, screen-reader, contrast, reflow, target-size or motion review against WCAG 2.2 AA, with prioritised findings and fixes. |
 | `android-platform-design` | A screen ships on Android and must follow Material 3 and platform behaviour: navigation bar, rail and drawer by window size, edge-to-edge, predictive back, dynamic color, 48dp targets, TalkBack and font scaling. |
 | `apple-platform-design` | A screen ships on iOS, iPadOS, macOS or watchOS and must follow Apple conventions: tab bars and sheets, Dynamic Type, SF Symbols, safe areas, haptics, the Mac menu bar, VoiceOver and Reduce Motion handling. |
@@ -230,7 +230,7 @@ Agents (Claude Code): `accessibility-expert` `android-design-expert` `apple-desi
 <summary><b>codebase-intel</b> · 5 skills</summary>
 
 | Skill | What it covers |
-|---|---|
+| --- | --- |
 | `codebase-architecture-scanner` | You need architecture documentation that doesn't exist yet — layered high-level and detailed docs, with C4 context and sequence diagrams. |
 | `codebase-health` | Onboarding somewhere unfamiliar, planning a refactor, or diagnosing why one area keeps breaking. Reports complexity hotspots, churn, bus factor, and velocity from git history. |
 | `grill-with-docs` | A plan is drafted and needs challenging against the domain model that's already there, sharpening terminology and updating docs rather than inventing parallel vocabulary. |
@@ -245,7 +245,7 @@ Agents (Claude Code): `accessibility-expert` `android-design-expert` `apple-desi
 <summary><b>A–Z index</b> · every skill and its pack</summary>
 
 | Skill | Pack |
-|---|---|
+| --- | --- |
 | `accessibility-review` | [design-suite](./plugins/design-suite) |
 | `agent-tooling-review` | [hardening](./plugins/hardening) |
 | `agent-watchdog` | [second-opinion](./plugins/second-opinion) |
@@ -348,7 +348,7 @@ Agents (Claude Code): `accessibility-expert` `android-design-expert` `apple-desi
 Two plugins ship executable code rather than markdown, so they live in their own repositories.
 
 | Plugin | What it does |
-|---|---|
+| --- | --- |
 | [**work-plan**](https://github.com/stylusnexus/work-plan-toolkit) | Track-aware daily planning over GitHub issues — shared git-synced tracks optionally pinned to a canonical plan branch, AI clustering, coverage, doc liveness, and dependency-aware next-up. Pure-stdlib Python CLI plus an accessible VS Code viewer with a repo-qualified dependency graph and confirm-gated writes. Includes a one-command dependency check (`doctor`), a stale-tracks view and label search. |
 | [**defect-scan**](https://github.com/stylusnexus/defect-scan) | Language-aware defect hunter. Detects the stack, triages by risk, runs the real analyzers (ruff/mypy, tsc/eslint, rubocop/brakeman, optionally semgrep/gitleaks/bandit), then reports in confidence tiers across 15 language profiles — correlated against existing issues, with optional issue filing, safe autofix, and a cross-model second opinion. |
 
@@ -377,7 +377,7 @@ examples with a **Compatibility at a glance** table. The data behind both is
 [`compatibility.json`](./compatibility.json), and `scripts/check-compat.py` keeps them in step.
 
 | Host | Badge | What it covers |
-|---|---|---|
+| --- | --- | --- |
 | **Claude Code** | Claude: Code | CLI, desktop and IDE extensions, with the pack installed as a plugin |
 | **Claude app** | Claude: app | claude.ai on the web, desktop and mobile, with the skill uploaded |
 | **Codex** | Codex / ChatGPT: Codex | Codex CLI, app and IDE extension, with the pack installed as a plugin |
@@ -431,7 +431,7 @@ Two steps: **add the marketplace once**, then **install whichever packs you want
 Pick your tool, copy the command, then open its section below for the rest.
 
 | Tool | Best way | Command to copy |
-|---|---|---|
+| --- | --- | --- |
 | **Claude Code** (terminal · VS Code · JetBrains) | Plugin marketplace | `/plugin marketplace add stylusnexus/agent-plugins` |
 | **OpenAI Codex** (CLI · app · IDE) | Plugin marketplace | `codex plugin marketplace add stylusnexus/agent-plugins` |
 | **Cursor · Copilot · Gemini CLI · ~60 more** | Skills CLI | `npx skills add stylusnexus/agent-plugins` |
@@ -442,13 +442,13 @@ Pick your tool, copy the command, then open its section below for the rest.
 
 Add the marketplace once:
 
-```
+```text
 /plugin marketplace add stylusnexus/agent-plugins
 ```
 
 Then pick — one, several, or the lot:
 
-```
+```text
 /plugin install ship-pipeline@stylus-nexus       # just the daily loop
 /plugin install hardening@stylus-nexus           # add another whenever
 ```
@@ -472,7 +472,7 @@ sections below.
 <details>
 <summary><b>OpenAI Codex</b> (CLI · app · IDE extension)</summary>
 
-```
+```text
 codex plugin marketplace add stylusnexus/agent-plugins
 codex plugin add ship-pipeline@stylus-nexus
 ```
@@ -567,7 +567,7 @@ planning or a defect scanner specifically.
 Its commands are namespaced under the plugin when installed that way:
 
 | Command | Does |
-|---|---|
+| --- | --- |
 | `/work-plan:brief` | Multi-track daily snapshot |
 | `/work-plan:handoff <track>` | Wrap up a work block (session log, next-up) |
 | `/work-plan:orient [track]` | Re-orient on a track / cwd |
@@ -582,7 +582,7 @@ Its commands are namespaced under the plugin when installed that way:
 <summary><a id="recipes-by-goal"></a><b>Recipes by goal</b></summary>
 
 | Goal | Take |
-|---|---|
+| --- | --- |
 | Ship code every day without breaking things | `ship-pipeline` `second-opinion` |
 | Get ready to launch | `hardening` `release-ops` `go-to-market` |
 | Decide what to build, and why | `product-strategy` `second-opinion` |
@@ -605,7 +605,7 @@ for p in ship-pipeline second-opinion; do codex plugin add $p@stylus-nexus; done
 Where a skill came from decides its name:
 
 | Installed via | Invoke as | Why |
-|---|---|---|
+| --- | --- | --- |
 | Claude Code plugin | `/ship-pipeline:prove-it` | Plugins namespace their skills, so two packs can share a skill name without colliding |
 | Codex plugin | `$ship-pipeline:prove-it`, or `/skills` to pick | Codex also prefixes plugin skills with the pack name, and mentions them with `$` (ChatGPT uses `@`, and the 21 skills listed under [Compatibility](#compatibility) can't run there) |
 | Skills CLI / npm | `/prove-it` in most agents, `@prove-it` in Windsurf | Installed as plain skills, no namespace; opencode shows `/prove-it` only when the skill sets an opencode-specific metadata field, and Gemini CLI activates a skill itself after you approve it |
@@ -644,12 +644,12 @@ In-repo packs carry no version number, so every change merged here counts as an 
 <details>
 <summary><a id="removing"></a><b>Uninstalling</b></summary>
 
-```
+```text
 /plugin uninstall ship-pipeline@stylus-nexus         # Claude Code
 /plugin marketplace remove stylus-nexus
 ```
 
-```
+```text
 codex plugin remove ship-pipeline@stylus-nexus       # Codex
 codex plugin marketplace remove stylus-nexus
 ```
@@ -672,7 +672,7 @@ supports; how well each skill runs there is under [Compatibility](#compatibility
 <summary><b>All supported agents</b></summary>
 
 | Agent | Skill packs | Tool plugins | Invoke as |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **Claude Code** (CLI · VS Code · JetBrains) | `/plugin install <pack>@stylus-nexus` | `/plugin install work-plan@stylus-nexus` | `/ship-pipeline:prove-it` · `/work-plan:brief` |
 | **Codex** (CLI · app · IDE) | `codex plugin add <pack>@stylus-nexus` | `codex plugin add work-plan@stylus-nexus` | `$ship-pipeline:prove-it` · `/skills` |
 | **Cursor** | `npx skills add stylusnexus/agent-plugins` | clone + `install.sh` + `.cursorrules` shim | `/prove-it` · `python3 …/work_plan.py` |
@@ -688,7 +688,7 @@ See **Updating** under [Install](#install) for each host's update commands.
 
 ## Repository structure
 
-```
+```text
 agent-plugins/
 ├── .claude-plugin/
 │   └── marketplace.json     # Claude index   (source: "./plugins/…" or github+repo)

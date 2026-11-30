@@ -25,7 +25,7 @@
 ## 3. Viewport units
 
 | Unit | Meaning | Use |
-|---|---|---|
+| --- | --- | --- |
 | `vh` | Largest viewport height; on mobile browsers includes area behind collapsing toolbars | Can cause content to be hidden under browser UI |
 | `svh` | Small viewport height; browser UI fully shown | Safe minimum for full-height layouts |
 | `lvh` | Large viewport height; browser UI hidden | Backgrounds that may extend |
@@ -36,6 +36,7 @@ Guidance: prefer `min-height: 100svh` or `100dvh` over `100vh` for full-screen s
 ## 4. Safe-area insets
 
 On devices with notches, rounded corners and home indicators, fixed UI can sit under system areas.
+
 - Opt in with `viewport-fit=cover` in the viewport meta only if drawing edge to edge is intended.
 - Pad fixed bars with `env(safe-area-inset-top|right|bottom|left)`, for example `padding-bottom: max(12px, env(safe-area-inset-bottom))`.
 - Applies to bottom tab bars, sticky action bars, full-bleed images with overlaid text, and landscape side edges.
@@ -46,7 +47,7 @@ On devices with notches, rounded corners and home indicators, fixed UI can sit u
 Type and attributes matter more on mobile because they select the keyboard and enable autofill.
 
 | Data | Use |
-|---|---|
+| --- | --- |
 | Email | `type="email"`, `autocomplete="email"`, `inputmode="email"` optional |
 | Phone | `type="tel"`, `autocomplete="tel"` |
 | URL | `type="url"` |
@@ -60,6 +61,7 @@ Type and attributes matter more on mobile because they select the keyboard and e
 | Date | native `type="date"` where acceptable; otherwise a clearly formatted text field |
 
 Also:
+
 - Use `autocomplete` tokens for personal data fields (WCAG 1.3.5 Identify Input Purpose).
 - `enterkeyhint` sets the keyboard action label (next, done, go, search).
 - `autocapitalize`/`autocorrect` off for codes, usernames and emails.

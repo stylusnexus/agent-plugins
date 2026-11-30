@@ -58,7 +58,7 @@ is likely in, and why.
 Look for these, in this order:
 
 | Sign | Likely cause | What to suggest (for the person to run, never you) |
-|---|---|---|
+| --- | --- | --- |
 | A run is `pending` with zero jobs, and an older run of the same workflow and branch is still `in_progress` | The old run was cancelled but a job gated on `if: always()` ignores cancellation, and it holds the concurrency slot | Give the person this command to run themselves, if they choose: `gh api -X POST repos/{owner}/{repo}/actions/runs/<old-id>/force-cancel`. Do not run it. The lasting fix is `!cancelled()` in place of `always()` in job conditions. |
 | A job is `queued` for minutes with no runner | No online runner matches its labels (self-hosted machine asleep, label typo), or the account's minutes are exhausted | Check `actions/runners`; check the billing budget. |
 | Runs show `action_required` | A bot-opened PR, or a first-time contributor, needs approval before workflows run | Tell the person they can approve the run in the PR's Checks tab, or merge with the repository's bypass rules if they have that right. Both are their actions; do not approve or merge. |
@@ -96,7 +96,7 @@ List them. Do not start them.
 
 Lead with the answer:
 
-```
+```text
 Unit Tests (full suite): 23m elapsed, usually 31m (p90 36m, 12 runs) → ~8m left.
 Type Check: done ✓.  Nothing stuck.
 ```

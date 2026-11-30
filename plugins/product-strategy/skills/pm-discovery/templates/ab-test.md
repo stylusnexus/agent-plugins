@@ -13,6 +13,7 @@ Data-quality and SRM checks: [method and response]
 Multiplicity/segments/exclusions: [prespecified versus exploratory]
 
 ## Readout
+
 Counts and provenance: [actual data only]
 Effect and uncertainty: [units, method and interval]
 Validity/guardrails: [passed, failed or unknown]

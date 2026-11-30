@@ -3,6 +3,7 @@
 ## 1. Hierarchy: depth versus breadth
 
 Recommended starting points (design guidance, not standards; adjust to the content and confirm by testing with people):
+
 - Prefer a broad, shallow structure over a narrow, deep one. Each extra level adds a decision and a chance to pick wrongly.
 - Aim for about 2 to 3 levels for most products; justify a fourth level.
 - Aim for roughly 5 to 9 items in a primary menu. The "seven plus or minus two" figure describes memory, not menus, so treat it as a rough comfort range, not a rule. Longer lists are acceptable when they are scannable, well grouped and familiar (alphabetical lists of countries).
@@ -17,6 +18,7 @@ Recommended starting points (design guidance, not standards; adjust to the conte
 ## 2. Organising principles
 
 Choose one primary principle per level and use it consistently:
+
 - By task or goal (what users are trying to do) - usually best for application navigation.
 - By audience (for X) - only if audiences truly have different content and know which they are.
 - By topic or subject - for content libraries and documentation.
@@ -28,7 +30,7 @@ Avoid organising by your internal structure (team, system, department) unless us
 ## 3. Navigation models
 
 | Model | Use | Notes |
-|---|---|---|
+| --- | --- | --- |
 | Global (primary) | Top-level sections visible everywhere | Same position and order on every page; current section indicated |
 | Local / sub-navigation | Siblings within a section | Show siblings and current item |
 | Contextual | Links within content to related items | Use for "next" and "related" not as the only route |
@@ -43,6 +45,7 @@ For mobile patterns (bottom bar, drawer) see the mobile-design skill.
 ## 4. Wayfinding
 
 Users should always be able to answer: where am I, where can I go, how did I get here, how do I go back.
+
 - Page title (H1) matches the nav label that led to it.
 - Current location highlighted in navigation (not by colour alone) and exposed to assistive technology (`aria-current`).
 - Consistent headings and page structure within a type.
@@ -86,7 +89,7 @@ Users should always be able to answer: where am I, where can I go, how did I get
 
 ## 8. Output template
 
-```
+```text
 Hierarchy
 1. Section (purpose, grouping principle)
    1.1 Child (type, owner)

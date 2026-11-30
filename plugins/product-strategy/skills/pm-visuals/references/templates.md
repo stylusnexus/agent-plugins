@@ -69,7 +69,7 @@ Analysis must explain each important arrow. Use words such as “hypothesis” a
 ## Outcome roadmap
 
 | Now | Next | Later |
-|---|---|---|
+| --- | --- | --- |
 | O1 [outcome]; test A1; exit [evidence] | O2 [outcome]; depends on O1 finding | O3 [option]; revisit [trigger] |
 
 Render as three lanes/cards, retaining IDs, state, and confidence. Add specific dates only when their status (commitment/estimate/proposal) is known. Explain why the dependencies or learning sequence justify these horizons.
@@ -99,7 +99,7 @@ Analysis: prioritize only factors that change the choice. A generic list of poss
 ## SWOT
 
 | | Helpful | Harmful |
-|---|---|---|
+| --- | --- | --- |
 | Internal | S: [evidenced strength] | W: [evidenced weakness] |
 | External | O: [external opportunity] | T: [external threat] |
 
@@ -124,10 +124,13 @@ Input: `vision/aspiration reference | strategic choices | problem evidence | obj
 Explain how the team's objective serves the strategy and why solving the problem matters to customers and the company/project. An activity list is not an objective. Show unknown baselines rather than making up measures; distinguish proposed targets from commitments. The hierarchy supplies context, while the return loop shows that evidence can change higher-level choices.
 
 ## PESTLE workshop layout
+
 Use [Lucid/Mermaid routing](lucid-mermaid.md) for the two-row PESTLE/PESTEL board layout, editable notes, and optional dot voting. This complements the analysis view above.
 
 ## Kano
+
 Read [Kano guidance](../../pm-discovery/references/kano.md). Use Mermaid to represent categories and decision flow; an optional Lucid connector or local SVG suits curved axes better. For the classic Kano plot, show how fully a need is met horizontally and customer satisfaction vertically, and label the curves as conceptual, not measured survey output. Keep it separate from the questionnaire's category results. Pair any category plot with source/segment/date, category counts, mixed results and limitations. Never infer importance or plot an opportunity score from a category alone.
 
 ## Discovery, risk and handoff connections
+
 For initial discovery (Double Diamond) versus continuous discovery (opportunity solution tree), read [discovery streams](../../pm-discovery/references/discovery-streams.md). Preserve context labels and feedback loops.

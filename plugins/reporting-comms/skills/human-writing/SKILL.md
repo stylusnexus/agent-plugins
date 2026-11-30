@@ -22,12 +22,14 @@ This is a *rewrite* mode, distinct from the rest of this skill. The sections bel
 ### The contract
 
 **Do:**
+
 - Remove every tell in the checklist below that isn't doing genuine work in its sentence.
 - Preserve meaning, facts, figures, names, dates, quotations, citations, and the order of claims exactly.
 - Preserve hedges that reflect real uncertainty. An unsupported claim stated flatly is the worse failure.
 - Return the rewritten text, then a short list of what changed and why.
 
 **Don't:**
+
 - Add new claims, examples, statistics, sources, or transitions that carry new information.
 - Strengthen a claim past what the original supported. Cutting "arguably" from a genuinely arguable claim is a factual edit wearing a style edit's clothes.
 - Flatten voice into neutral prose. You're removing machine residue, not personality.
@@ -38,6 +40,7 @@ This is a *rewrite* mode, distinct from the rest of this skill. The sections bel
 From the Wikipedia editors' guide, [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing).
 
 **Content**
+
 - Significance and legacy inflation: "pivotal moment," "represents a shift," "left an indelible mark," "stands as a testament," "deeply rooted"
 - Canned notability: "widely regarded," "has garnered attention," "profiled in"
 - Trailing present-participle pseudo-analysis that asserts a connection without earning it: "highlighting the importance of...," "reflecting a broader trend...," "underscoring the need for..."
@@ -46,6 +49,7 @@ From the Wikipedia editors' guide, [Signs of AI writing](https://en.wikipedia.or
 - The formulaic close: "Despite its success, X faces several challenges..." followed by speculative resolution
 
 **Language**
+
 - AI vocabulary at density: additionally, align with, bolster, crucial, delve, emphasize, enduring, foster, garner, highlight, intricate, leverage, meticulous, pivotal, realm, robust, showcase, streamline, tapestry, testament, underscore, vibrant. Any one is fine. Six in a page is a tell.
 - Copulative avoidance: "is" inflated to "serves as" / "stands as" / "functions as"; "has" inflated to "boasts" / "features" / "maintains"
 - Negative parallelism, all three shapes: "not only X but also Y," "it's not X, it's Y," "X rather than Y"
@@ -53,6 +57,7 @@ From the Wikipedia editors' guide, [Signs of AI writing](https://en.wikipedia.or
 - Elegant variation: synonym-swapping to dodge a repetition that was correct
 
 **Style**
+
 - Title Case Headings
 - Mechanical boldface and "key takeaways" bolding
 - Lists where every bullet is a **bold header:** plus an explanatory clause
@@ -60,10 +65,12 @@ From the Wikipedia editors' guide, [Signs of AI writing](https://en.wikipedia.or
 - Emoji as formatting; tables for content that wasn't tabular; curly quotes; skipped heading levels
 
 **Leakage to the user**
+
 - "I hope this helps," "let me know if you'd like me to expand," "great question"
 - Knowledge-cutoff disclaimers; unsubstituted placeholders (`[Company Name]`, `[citation needed]`)
 
 **Model residue** — always cut, never stylistic
+
 - ChatGPT: `contentReference`, `oaicite`, `turn0search0`
 - Gemini: `[cite: 1]`, `[span_1]`
 - Grok: `grok_card`, `grok_render_citation_card_json`
@@ -84,6 +91,7 @@ The guide's own caveats constrain how hard you scrub: AI detectors have non-triv
 ### ❌ Patterns to Avoid
 
 #### 1. Over-Enthusiastic Openings
+
 ```markdown
 ❌ "We're thrilled to announce..."
 ❌ "Today, we're excited to share..."
@@ -96,6 +104,7 @@ The guide's own caveats constrain how hard you scrub: AI detectors have non-triv
 ```
 
 #### 2. Vague Claims Without Evidence
+
 ```markdown
 ❌ "This revolutionary approach transforms how developers work."
 ❌ "Leveraging cutting-edge AI technology..."
@@ -108,6 +117,7 @@ The guide's own caveats constrain how hard you scrub: AI detectors have non-triv
 ```
 
 #### 3. Corporate Buzzword Soup
+
 ```markdown
 ❌ "Empowering developers to leverage synergies..."
 ❌ "Best-in-class solutions for enterprise-grade..."
@@ -120,6 +130,7 @@ The guide's own caveats constrain how hard you scrub: AI detectors have non-triv
 ```
 
 #### 4. Unnecessary Hedging
+
 ```markdown
 ❌ "This might help you potentially improve..."
 ❌ "You could possibly consider..."
@@ -132,6 +143,7 @@ The guide's own caveats constrain how hard you scrub: AI detectors have non-triv
 ```
 
 #### 5. Generic Transitions
+
 ```markdown
 ❌ "Let's dive deep into..."
 ❌ "Without further ado..."
@@ -143,6 +155,7 @@ The guide's own caveats constrain how hard you scrub: AI detectors have non-triv
 ```
 
 #### 6. Robotic Lists
+
 ```markdown
 ❌ "Here are 5 key benefits:
 1. Enhanced productivity
@@ -162,6 +175,7 @@ The guide's own caveats constrain how hard you scrub: AI detectors have non-triv
 ### ✅ Patterns to Use
 
 #### 1. Specific Details
+
 ```markdown
 ❌ "Many developers struggle with migrations."
 ✅ "We've all copy-pasted from a migration guide, missed an edge case, and spent 2 hours debugging why tests fail."
@@ -174,6 +188,7 @@ The guide's own caveats constrain how hard you scrub: AI detectors have non-triv
 ```
 
 #### 2. Direct, Confident Language
+
 ```markdown
 ❌ "This approach may help you potentially improve your workflow."
 ✅ "This cuts your migration time in half."
@@ -186,6 +201,7 @@ The guide's own caveats constrain how hard you scrub: AI detectors have non-triv
 ```
 
 #### 3. Honest Limitations
+
 ```markdown
 ❌ "Our comprehensive solution handles all use cases."
 ✅ "This won't catch dynamic imports or string templates. You'll need to fix those manually."
@@ -198,6 +214,7 @@ The guide's own caveats constrain how hard you scrub: AI detectors have non-triv
 ```
 
 #### 4. Conversational Asides
+
 ```markdown
 ✅ "You could write a 400-line script for this. We did. It broke on Unicode."
 ✅ "Turns out, most projects have 3-5 edge cases that codemods can't handle."
@@ -205,6 +222,7 @@ The guide's own caveats constrain how hard you scrub: AI detectors have non-triv
 ```
 
 #### 5. Active Voice, Present Tense
+
 ```markdown
 ❌ "The package can be installed by running the command."
 ✅ "Install the package: prpm install @vendor/migration"
@@ -217,6 +235,7 @@ The guide's own caveats constrain how hard you scrub: AI detectors have non-triv
 ```
 
 #### 6. Strong Opening Sentences
+
 ```markdown
 ❌ "In this post, we will discuss how migrations work."
 ✅ "Codemods automate 70% of migrations. This gets you to 95%."
@@ -231,12 +250,14 @@ The guide's own caveats constrain how hard you scrub: AI detectors have non-triv
 ## Tone Calibration
 
 ### Technical Posts
+
 - **Voice**: Knowledgeable peer, not teacher
 - **Assumptions**: Reader knows basics, wants specifics
 - **Evidence**: Code examples, performance numbers, real packages
 - **Length**: As long as needed to be complete, as short as possible to respect time
 
 **Example:**
+
 ```markdown
 # Converting Copilot Rules to Claude Format
 
@@ -255,12 +276,14 @@ Conversion quality: 94% (6% requires manual review for negation patterns).
 ```
 
 ### Vision Posts
+
 - **Voice**: Opinionated builder with receipts
 - **Assumptions**: Reader is skeptical, needs convincing
 - **Evidence**: Real-world examples, before/after, objections addressed
 - **Length**: Long enough to make the case, tight enough to stay focused
 
 **Example:**
+
 ```markdown
 # Why Docs Aren't Enough
 
@@ -278,12 +301,14 @@ PRPM packages encode those patterns once. AI applies them consistently. Total ti
 ```
 
 ### Tutorial Posts
+
 - **Voice**: Experienced guide who's made the mistakes
 - **Assumptions**: Reader wants to follow along, copy/paste, learn
 - **Evidence**: Runnable examples, expected output, common pitfalls
 - **Length**: Complete walkthrough with no missing steps
 
 **Example:**
+
 ```markdown
 # Publishing Your First PRPM Package
 
@@ -316,7 +341,8 @@ This creates `prpm.json` and `.cursorrules`.
 
 Edit `.cursorrules`:
 [... full example ...]
-```
+
+```text
 
 ## Structural Techniques
 
@@ -328,6 +354,7 @@ Edit `.cursorrules`:
 ```
 
 ### 2. Use Subheadings as Scannable Statements
+
 ```markdown
 ❌ ## Introduction
 ❌ ## Background
@@ -341,6 +368,7 @@ Edit `.cursorrules`:
 ```
 
 ### 3. Show, Don't Just Tell
+
 ```markdown
 ❌ "The conversion process is simple and efficient."
 
@@ -351,8 +379,10 @@ $ cursor apply @nextjs/app-router-migration
 ✓ Migrated 47 files
 ⚠ 3 files need manual review (dynamic imports)
 ```
+
 Done in 90 seconds."
-```
+
+```text
 
 ### 4. Break Up Walls of Text
 - Use subheadings every 2-3 paragraphs
@@ -371,7 +401,8 @@ prpm install @popular/package-name
 ```
 
 Have questions? Follow [@prpmdev](https://twitter.com/prpmdev) or [open an issue](https://github.com/pr-pm/prpm/issues)."
-```
+
+```text
 
 ## Voice Examples from PRPM
 

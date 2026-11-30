@@ -21,7 +21,7 @@ Rules for space, corners, depth, and separation. Check the design system's token
 
 When a rounded element sits inside a rounded container, the outer radius equals the inner radius plus the padding between them.
 
-```
+```text
 outer radius = inner radius + padding
 ```
 

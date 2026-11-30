@@ -43,7 +43,7 @@ Period: 1 year ago to now | Top: 5 per category
 How the report grades each signal:
 
 | Signal | Threshold | Read it as |
-|---|---|---|
+| --- | --- | --- |
 | File in churn and bug lists | appears in both | Highest-risk code: refactor or add tests first |
 | Bus factor | top 2 contributors own over 60% | Knowledge silo |
 | Firefighting index | LOW under 2% · MODERATE 2–5% · HIGH over 5% | Deploy confidence |

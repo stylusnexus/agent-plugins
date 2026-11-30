@@ -25,7 +25,7 @@ Answer in one line each, in a scratch note:
 
 Then list the page as claims, one per section, each with its proof:
 
-```
+```text
 1. It is a three-legged oak stool, made to order.             → the stool, large
 2. Each seat is cut from one board, so the grain is yours.    → three close-ups
 3. It takes six weeks, and you can follow it.                 → the stages, photographed
@@ -45,7 +45,7 @@ and fails the page otherwise.
 
 The constraint is arithmetic, so do it before you fall in love with a sentence:
 
-```
+```text
 characters per line ≈ line width in px ÷ (font size in px × k)
 
 k ≈ 0.40  condensed faces

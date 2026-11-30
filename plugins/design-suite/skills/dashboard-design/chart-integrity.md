@@ -11,12 +11,13 @@ Tag each finding with exactly one bin:
 - Wrong: the maths or data is incorrect (slices do not sum to 100%, wrong aggregation).
 
 Check: does every chart finding carry one tag?
+
 ## 2. Pick the chart by the message
 
 Write the message as one sentence before choosing. Check: is the question written next to each chart?
 
 | Message | Start with | Not as the only view |
-|---|---|---|
+| --- | --- | --- |
 | Amounts | Sorted bars or dots | Radar, bubble size |
 | Distributions | Histogram, density, ECDF, box or strip | Mean alone |
 | Proportions | Bars; pie or stack when rules in section 4 hold | Donut with many slices |

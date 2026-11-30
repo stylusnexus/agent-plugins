@@ -5,7 +5,7 @@ Use this to check whether a page or flow helps people act with confidence, witho
 ## 1. Quick tests (run with real people, or mark NEEDS-TEST)
 
 | Test | How | Pass signal |
-|---|---|---|
+| --- | --- | --- |
 | Five-second test | Show the page for five seconds, then ask "What does this offer?" and "Is it for people like me?" | Most testers answer both correctly (recommended) |
 | First-click test | Give a key task, record where the first click lands | Most testers click the right target. Published first-click studies report roughly 87% task success after a correct first click against 46% after a wrong one; treat the figures as an illustration |
 | Distinct choices | Show two similar options and ask what separates them | A tester states the difference in five seconds |
@@ -49,7 +49,7 @@ Check: no typos in headings or buttons; every link resolves; no console errors o
 ## 7. Metrics with counter-metrics
 
 | Item | Check |
-|---|---|
+| --- | --- |
 | Each goal has a target, an owner and a counter-metric | Lead volume paired with lead quality; sign-ups paired with cancellations |
 | Three areas tracked together | Conversion, usability and engagement; at least one of each in the review |
 | Task numbers per CTA | At least one of time on task, failure rate, direct-route completion or errors covers every main CTA |

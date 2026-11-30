@@ -24,7 +24,7 @@ Fill-in form for a README's opening section, derived from [extractable-section w
 
 *The smallest real example that shows the thing working. Real command, real output — not a description of what it would show.*
 
-```
+```text
 [real install/run command]
 ```
 
@@ -39,8 +39,8 @@ Fill-in form for a README's opening section, derived from [extractable-section w
 ## Claim → source table
 
 | Claim in this README | Source |
-|---|---|
-| | |
+| --- | --- |
+|  |  |
 
 ---
 

@@ -14,6 +14,7 @@ Covers subscriptions. One-off payments and Elements forms are out of scope unles
 ## Workflow
 
 1. **Data model first.** Minimum Prisma shape:
+
    ```prisma
    model Customer {
      id               String   @id @default(cuid())
@@ -34,6 +35,7 @@ Covers subscriptions. One-off payments and Elements forms are out of scope unles
      customer             Customer @relation(fields: [customerId], references: [id])
    }
    ```
+
    Store Stripe's `status` string as-is: `incomplete`, `incomplete_expired`, `trialing`, `active`, `past_due`, `canceled`, `unpaid`, `paused`. Do not invent a parallel enum.
    On API version `2025-03-31.basil` or later, `current_period_end` is no longer on the Subscription; read it from `subscription.items.data[i].current_period_end`. Pin the API version in the Stripe client so a dashboard upgrade cannot silently turn it into `undefined`.
 
@@ -43,11 +45,13 @@ Covers subscriptions. One-off payments and Elements forms are out of scope unles
 
 4. **Webhook handler** (`app/api/webhooks/stripe/route.ts`), in this order:
    1. Verify the signature against the raw body. Use `req.text()`, not `req.json()`:
+
       ```ts
       const sig = req.headers.get('stripe-signature')!;
       const rawBody = await req.text();
       const event = stripe.webhooks.constructEvent(rawBody, sig, process.env.STRIPE_WEBHOOK_SECRET!);
       ```
+
       On the Edge runtime use `await stripe.webhooks.constructEventAsync(...)`. Return `400` if verification throws.
    2. For subscription events, fetch the current subscription with `stripe.subscriptions.retrieve(id)` now, **before** opening the database transaction. Stripe does not guarantee event order, so write the subscription's current state rather than applying each event's payload as a delta. Keep the network call out of the transaction: a Prisma 7 interactive transaction times out after 5 seconds by default (`timeout` in [Prisma's transaction options](https://www.prisma.io/docs/v6/orm/prisma-client/queries/transactions)), and in any version a slow Stripe call holds the transaction and its row locks open.
    3. In **one database transaction**: insert `event.id` into a `WebhookEvent` table with a unique constraint, then apply the state change. If the insert hits the unique constraint, return `200` and stop. Recording the id outside the transaction loses events: a failed write marks the event as seen, and Stripe's retry is skipped.

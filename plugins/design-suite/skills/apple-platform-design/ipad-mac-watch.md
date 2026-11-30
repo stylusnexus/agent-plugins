@@ -18,7 +18,7 @@ Source names: Apple Human Interface Guidelines (Designing for iPadOS, Multitaski
 Mac users expect a menu bar, windows and the keyboard.
 
 | Area | Convention |
-|---|---|
+| --- | --- |
 | Menu bar | Every command lives in a menu, even if it also has a button. Use the standard menus in the usual order (app, File, Edit, View, Window, Help). Items not available are dimmed, not removed. Menu titles are verbs or nouns, with an ellipsis when more input is needed |
 | Shortcuts | Use the standard ones for the standard commands (for example Command-N, -O, -W, -S, -Z, -C, -V, -F, -, for Settings, -Q). Do not reassign them. Show shortcuts in menu items |
 | Windows | Resizable by default, remember size and position, support full screen where it makes sense, give each window a meaningful title. Use sheets for tasks that belong to one window, panels for tools |

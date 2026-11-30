@@ -9,6 +9,7 @@ Say at the top of the report which of the two applies.
 ## Manual keyboard pass (browser required)
 
 Use only the keyboard. Unplug the mouse mentally: no clicking.
+
 1. Reload the page. Press Tab once. Expect a skip link or the first meaningful control, visibly focused.
 2. Tab through the whole page. At each stop, check: focus indicator visible; order matches visual order; element name/purpose clear; no stop on a non-interactive item; nothing hidden under a sticky header or banner.
 3. Shift+Tab backward across the same path; confirm same stops, no traps.
@@ -32,6 +33,7 @@ Record each stop as: step, element, observed focus, issue.
 ## Screen-reader pass: VoiceOver on macOS (human/at-tool required)
 
 Needs a person at the machine or a tool that drives VoiceOver. An AI cannot hear speech output from source alone; if not run, list as not performed.
+
 - Start/stop: Cmd+F5 (not confirmed from Apple's guide pages; check the VoiceOver User Guide). VO modifier is Control+Option.
 - Safari is the most reliable VoiceOver pairing; Chrome works but differs. Record the browser and macOS version.
 - Rotor (VO+U, confirmed in Apple's VoiceOver User Guide): open Headings, Links, Landmarks, Form Controls; confirm each list is complete, ordered, and has meaningful names.
@@ -44,8 +46,10 @@ Needs a person at the machine or a tool that drives VoiceOver. An AI cannot hear
 ## Automated checks with axe
 
 Use what is already installed. Do not install anything; if axe is absent, list "automated scan: not run, axe unavailable" under checks not performed.
+
 - Browser extension: axe DevTools or Lighthouse accessibility audit in Chrome; run on each state (dialog open, error shown, dark mode).
 - Playwright with `@axe-core/playwright` if the repo already has it:
+
 ```ts
 import AxeBuilder from "@axe-core/playwright";
 const results = await new AxeBuilder({ page })
@@ -53,6 +57,7 @@ const results = await new AxeBuilder({ page })
   .analyze();
 expect(results.violations).toEqual([]);
 ```
+
 - Scan more than the initial load: open menus and dialogs first, trigger validation, switch themes, resize.
 - Automated tools detect only a portion of issues (commonly cited as roughly a third to a half; do not quote a number as fact). They cannot judge whether alt text is meaningful, whether focus order is logical, whether labels make sense, whether a keyboard trap exists in practice, or whether a screen reader reads correctly. They report "incomplete" items needing manual review; list those.
 - A clean scan means "no violations found by this tool on these states".
@@ -61,7 +66,7 @@ expect(results.violations).toEqual([]);
 
 ## Findings log template
 
-```
+```text
 ID: A11Y-001
 Priority: Blocker | Serious | Moderate | Minor
 WCAG: 2.4.7 Focus Visible (AA)         # or "criterion not confirmed"
@@ -77,6 +82,7 @@ Status: open | fixed (retest needed)
 ## Honest wording
 
 Use:
+
 - "No violations were found in the checks run: <list>. Not run: <list>."
 - "Review of source only; rendered behavior and assistive-technology output were not tested."
 - "These findings are candidates for a full accessibility audit by qualified testers."

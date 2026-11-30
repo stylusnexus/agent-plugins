@@ -7,7 +7,7 @@ Related criteria: 1.1.1, 1.3.1, 2.4.1, 2.4.2, 2.4.4, 2.4.6, 2.5.3, 3.1.1, 3.1.2,
 Use a native element that already has the semantics and behavior. Add ARIA only when no native element fits. ARIA changes what assistive technology is told; it adds no keyboard behavior, focus, or styling. A role you add is a promise to implement the matching keyboard pattern (WAI-ARIA Authoring Practices).
 
 | Need | Use | Not |
-|---|---|---|
+| --- | --- | --- |
 | Action on the page | `<button type="button">` | `<div onClick>`, `<a href="#">`, `<span role="button">` |
 | Go somewhere | `<a href="/path">` | `<button onClick={router.push}>` |
 | Text input, checkbox, radio, select | `<input>`, `<select>`, `<textarea>` | `role="textbox"` on a div |
@@ -28,6 +28,7 @@ Check: any `onClick` on a non-interactive element (`div`, `span`, `li`, `td`) is
 ## Landmarks
 
 One of each where the page has it, in this order of preference:
+
 ```html
 <header>   <!-- banner: only when a direct child of body -->
 <nav aria-label="Primary">
@@ -35,6 +36,7 @@ One of each where the page has it, in this order of preference:
 <aside aria-label="Related">
 <footer>   <!-- contentinfo: when a direct child of body -->
 ```
+
 - Exactly one `<main>` per page. In the App Router, put it in the layout once; pages must not add a second.
 - Two or more `<nav>` (or other repeated landmarks) need distinct accessible names.
 - `<section>` and `<form>` become landmarks only with an accessible name; do not name them unless navigation to them is useful.
@@ -82,6 +84,7 @@ Name computation order (simplified): `aria-labelledby`, then `aria-label`, then 
 ## Images and alt text (1.1.1)
 
 Decide by purpose, not by appearance:
+
 - Informative (conveys content): short alt giving the information, not "image of".
 - Functional (inside a link or button): alt describes the action or destination ("Home", not "logo").
 - Decorative: `alt=""`. With `next/image`, `alt` is required; pass `alt=""` explicitly for decoration.

@@ -27,7 +27,7 @@ Not for: platform-neutral touch, offline and responsive-web rules (use mobile-de
 ## Reference files
 
 | File | Open when |
-|---|---|
+| --- | --- |
 | `navigation-and-adaptive-layout.md` | Choosing bar, rail or drawer, window size classes, foldables, edge-to-edge insets, system gestures, predictive back |
 | `material-theme-and-components.md` | Dynamic color, type and shape, app bars, FAB, sheets, dialogs, snackbars, motion, permissions and notifications |
 | `talkback-and-input.md` | Touch targets, TalkBack semantics, font scaling, remove animations, keyboard, haptics, Switch Access and Voice Access |

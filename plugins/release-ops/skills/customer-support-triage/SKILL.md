@@ -36,7 +36,8 @@ This skill files GitHub issues in the project's own repository and drafts everyt
    - An actual overcharge or a failed refund is P0 or P1 regardless of technical severity. Money problems move fast.
 
 4. **File the GitHub issue** (bugs and feature requests). If the user asked for drafts only, return the issue text instead of filing it. Use the repository's issue template if it has one (`.github/ISSUE_TEMPLATE/`); otherwise this one:
-   ```
+
+   ```text
    ## Summary
    [one line]
 
@@ -60,6 +61,7 @@ This skill files GitHub issues in the project's own repository and drafts everyt
    ## Notes
    [error-tracker link, related issues, workaround if any]
    ```
+
    Use the repository's existing labels (`gh label list`) for type and severity; do not invent new ones. Never paste the customer's raw message, email address, or other PII into the issue. Issues usually have wider read access than the support inbox; reference the ticket ID instead.
 
 5. **Check refund requests against the written policy:**

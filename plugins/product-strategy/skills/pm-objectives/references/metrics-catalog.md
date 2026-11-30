@@ -21,7 +21,7 @@ two or three, chosen because they answer a real question this cycle, do.
 ## Awareness & Acquisition
 
 | ID | Metric | Definition | Caution |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | ACQ-1 | Unique Visitors | Distinct people reaching a defined marketing or product surface within a period. | Deduplicate across devices carefully; bot/crawler traffic looks identical to real interest until filtered. |
 | ACQ-2 | Visitor-to-Signup Rate | Signups ÷ unique visitors, same window and cohort. | State the attribution window; a late signup still counting toward an early visit changes the rate. |
 | ACQ-3 | Customer Acquisition Cost (CAC) | Fully loaded acquisition spend ÷ new customers acquired in the same period. | Partial loading (excluding salaries/tooling) makes CAC look better than reality and breaks comparisons. |
@@ -32,7 +32,7 @@ two or three, chosen because they answer a real question this cycle, do.
 ## Activation
 
 | ID | Metric | Definition | Caution |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | ACT-1 | Activation Rate | New users reaching a defined first-value milestone ÷ new users who signed up, within a set window. | Validate the milestone against real retention data; an arbitrary action is not automatically meaningful. |
 | ACT-2 | Time-to-First-Value (TTFV) | Elapsed time from signup to the first value milestone, as a distribution. | An average hides users who never reach it; report the non-reaching share separately. |
 | ACT-3 | Onboarding Completion Rate | Users finishing every required onboarding step ÷ users who started it. | Completion is not value achieved; a user can finish and still not understand the product. |
@@ -43,7 +43,7 @@ two or three, chosen because they answer a real question this cycle, do.
 ## Engagement & Habit
 
 | ID | Metric | Definition | Caution |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | ENG-1 | Daily Active Users (DAU) | Distinct users performing a defined qualifying action on a given day. | Define the qualifying action precisely; counting every page load makes DAU trivial to inflate. |
 | ENG-2 | Weekly Active Users (WAU) | Distinct users performing the qualifying action within a rolling or calendar week. | State rolling vs. calendar week; the two produce different numbers near boundaries. |
 | ENG-3 | Monthly Active Users (MAU) | Distinct users performing the qualifying action within a rolling 30 days or calendar month. | Calendar-month and trailing-30-day MAU are not interchangeable; fix one convention. |
@@ -54,7 +54,7 @@ two or three, chosen because they answer a real question this cycle, do.
 ## Retention & Health
 
 | ID | Metric | Definition | Caution |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | RET-1 | Cohort Retention Rate | Of a cohort starting in period 0, the share still active in period N. | Compare cohorts at equal ages; never a young cohort's early number against an old cohort's mature one. |
 | RET-2 | Customer (Logo) Churn Rate | Customers lost in a period ÷ customers at the start of the period. | Treats every account equally regardless of size; pair with revenue churn. |
 | RET-3 | Gross Revenue Retention (GRR) | Starting recurring revenue minus downgrades/cancellations ÷ starting recurring revenue, capped at 100%. | Excludes expansion by definition; healthy GRR can still mean flat growth. |
@@ -65,7 +65,7 @@ two or three, chosen because they answer a real question this cycle, do.
 ## Monetization & Unit Economics
 
 | ID | Metric | Definition | Caution |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | MON-1 | Monthly Recurring Revenue (MRR) | Recurring subscription revenue normalized to a monthly figure under the org's stated policy. | Not cash collected; a prepaid multi-year contract still normalizes to a monthly-equivalent rate. |
 | MON-2 | Annual Recurring Revenue (ARR) | MRR annualized under the org's normalization policy, typically MRR × 12. | A run rate, not a signed or guaranteed backlog. |
 | MON-3 | Average Revenue Per Account (ARPA) | Recurring revenue for the period ÷ number of paying accounts in that period. | State period-average vs. ending account count; they give different denominators. |
@@ -77,7 +77,7 @@ two or three, chosen because they answer a real question this cycle, do.
 ## Satisfaction & Advocacy
 
 | ID | Metric | Definition | Caution |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | SAT-1 | Net Promoter Score (NPS) | % promoters (9–10) minus % detractors (0–6) on the standard 0–10 question (Reichheld, *HBR*, 2003). | Denominator includes passives (7–8), excluded from the numerator; attitude, not observed referral behavior. |
 | SAT-2 | Customer Satisfaction (CSAT) | Share of respondents choosing "satisfied" on a declared scale, right after a specific interaction. | No universal scale; never merge results from differently worded questions. |
 | SAT-3 | Customer Effort Score (CES) | Survey measure of effort required to get a need met (Dixon, Freeman & Toman, *HBR*, 2010). | Scale wording determines whether lower or higher is better; state the wording. |
@@ -91,7 +91,7 @@ State of DevOps research) rather than kanban-style flow metrics — a deliberate
 on delivery health than throughput/WIP/cycle-time analysis.
 
 | ID | Metric | Definition | Caution |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | FLOW-1 | Deployment Frequency | How often the team ships to production within a period. | A high count of trivial or reverted deploys isn't the same signal as frequent, safe delivery. |
 | FLOW-2 | Lead Time for Changes | Elapsed time from commit to running in production. | State whether queued review/approval time is included, or the figure understates real lead time. |
 | FLOW-3 | Change Failure Rate | Share of deployments causing a degradation requiring remediation. | Needs a consistent, agreed definition of "failed change" or trend comparisons are meaningless. |

@@ -35,7 +35,7 @@ Fill-in brief for planning or rewriting one page, derived from [citable writing]
 *For each planned section, confirm it would survive being the only thing someone ever saw.*
 
 | Section | Real subject/verb opening (not a bare pronoun)? | States its one claim first? | Jargon defined at first use in this section? |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | | | | |
 | | | | |
 
@@ -49,8 +49,8 @@ Fill-in brief for planning or rewriting one page, derived from [citable writing]
 ## Claim → source table
 
 | Claim on this page | Source (URL, fetched this session) |
-|---|---|
-| | |
+| --- | --- |
+|  |  |
 
 ## llms.txt / AI markup decision (if relevant)
 

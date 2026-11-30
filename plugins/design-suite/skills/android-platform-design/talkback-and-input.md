@@ -14,7 +14,7 @@ Source names: Android Developer documentation (Accessibility, Make apps more acc
 Specify these in the design so the build can follow them:
 
 | Need | Specify |
-|---|---|
+| --- | --- |
 | Name of an icon-only control | A short content description: the action, not the picture ("Delete invoice", not "Trash can icon") |
 | Decorative image | Marked as decorative, so TalkBack skips it |
 | Role and state | The role (button, switch, tab, checkbox) and state text for toggles, selection and expanded or collapsed |

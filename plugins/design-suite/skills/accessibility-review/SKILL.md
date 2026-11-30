@@ -27,7 +27,7 @@ Do not install dependencies. Use tools already present, or list the check as nee
 ## Reference files (open only what the surface needs)
 
 | File | Open when |
-|---|---|
+| --- | --- |
 | `structure-and-names.md` | Any page or component: landmarks, headings, names, ARIA, buttons vs links, images, tables, lists |
 | `keyboard-and-focus.md` | Anything interactive: dialogs, menus, tabs, custom widgets, focus styles, skip links, shortcuts |
 | `contrast-and-colour.md` | New colors, tokens, themes, dark mode, text over images, state styling, focus rings |
@@ -48,6 +48,7 @@ State the rationale: who is blocked, on which task, and how often the path is us
 ## Output format
 
 Findings ordered by priority. Each finding has:
+
 - ID and WCAG reference (criterion number and level) where one applies.
 - Location: file and line, or route plus selector.
 - Observed barrier: what is wrong, quoting the markup or style.

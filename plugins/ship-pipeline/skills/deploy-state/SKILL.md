@@ -28,7 +28,7 @@ A rule you could not find is `Not found`, not "none". When a rule uses a word it
 Fetch first with a plain `git fetch <remote>` (do not prune or delete refs). Then collect five groups.
 
 | Group | How to find it |
-|---|---|
+| --- | --- |
 | **On integration, not live** | First compare the two trees: `git diff --stat <prod> <integration>`. Empty means nothing is waiting. Otherwise list what merged since the commit the last release actually shipped: the head of the last pull request merged into production that carried code. A version-bump or changelog bot pull request is not that release. |
 | **Open pull requests** | Target branch, draft state, mergeable state and check results for the current head commit. |
 | **Unpushed local work** | Branches and worktrees with unfinished work that exists only here. Name them as local only (see below). |
@@ -61,7 +61,7 @@ If none exists, **say so**, then propose one:
 Lead with one line: what the next deployment is, or that no lineup is set. Then one table:
 
 | Item | What users get | State | Before it can ship |
-|---|---|---|---|
+| --- | --- | --- | --- |
 
 - **State** is one of: on integration · PR ready (checks passed on current head and base) · PR unverified · PR failing · PR draft · PR conflicting · held (quote the hold) · local only · planned, in progress · planned, not started · not built (checked) · build status not checked. A planned item is part of the lineup but never counts as ready: say what is left, and note whether the release could go without it. Count only built work against release-size rules, and say how the count changes when planned items land.
 - Below it, list what is waiting for later and why, then the rules that shape this release (size, order, deadlines).
@@ -107,7 +107,7 @@ Save only after a yes, to that path. Write the date, the integration and product
 ## Common mistakes
 
 | Mistake | Instead |
-|---|---|
+| --- | --- |
 | Listing pull requests as ready without checking the current head | Mark them `PR unverified` |
 | Repeating an issue note about what is built or live | Check the branch and the pull requests |
 | Learning the release-size rule when CI fails | Read the enforcing script in step 1 |

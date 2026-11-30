@@ -17,6 +17,7 @@ Values labelled "recommended" are design defaults, not standards. Confirm them w
 ## 2. Deltas and baselines
 
 A change without a baseline means nothing. Always state "versus what":
+
 - previous period (last 7 days vs. the 7 before),
 - same period last cycle (for seasonality),
 - target or threshold (only if supplied),
@@ -27,7 +28,7 @@ Rules: show absolute and relative change together when the base is small; mark d
 ## 3. Choosing a chart by question
 
 | Question | Usually works | Avoid |
-|---|---|---|
+| --- | --- | --- |
 | How much right now? | Single number with comparison; bullet bar | Gauge or dial (poor space use, hard to read precisely) |
 | How does it change over time? | Line chart (continuous), column chart (discrete periods) | 3D, area stacks with many series |
 | How do categories compare? | Horizontal bar, sorted | Pie with many slices; radar |

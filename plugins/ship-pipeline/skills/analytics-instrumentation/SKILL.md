@@ -13,7 +13,7 @@ The usual failure is not "we didn't track it". It is "we tracked it inconsistent
 
 Lowercase snake_case, object first, past-tense verb, so related events sort together:
 
-```
+```text
 project_created
 project_deleted
 project_shared
@@ -29,6 +29,7 @@ Avoid: verb-first names (`created_project`), intent-free names (`button_clicked`
 ## Workflow
 
 1. **Identify the user** as soon as they are known (signup and every login), before feature flag evaluation or conversion events. `identify()` links the earlier anonymous events to the person:
+
    ```ts
    posthog.identify(user.id, {   // stable internal ID, never the email
      email: user.email,          // person properties: the one place PII may go, if needed at all
@@ -36,15 +37,19 @@ Avoid: verb-first names (`created_project`), intent-free names (`button_clicked`
      created_at: user.createdAt,
    });
    ```
+
    On logout call `posthog.reset()`, or the next user on the same device inherits this person and their groups.
 
 2. **Group calls** for multi-user accounts, so usage and retention can be sliced by account:
+
    ```ts
    posthog.group('company', company.id, { name: company.name, member_count: company.memberCount });
    ```
+
    PostHog allows at most 5 group types per project, and an event can belong to only one group of each type. Pick group types deliberately.
 
 3. **Event properties** - flat, consistently typed, minimal:
+
    ```ts
    posthog.capture('project_created', {
      project_id: project.id,
@@ -52,9 +57,11 @@ Avoid: verb-first names (`created_project`), intent-free names (`button_clicked`
      source: 'dashboard_button', // where the action was triggered
    });
    ```
+
    **No PII in `capture()` properties**: no email, name, phone, address, IP, free-text user input, or raw form values. If PII is needed at all, it goes in person properties via `identify()`. Treat this as a hard rule and audit every new `capture()` call against it.
 
 4. **LLM usage events.** Record cost and performance, not prompt or response content, unless there is an explicit, disclosed reason. PostHog's LLM analytics uses the `$ai_generation` event:
+
    ```ts
    posthog.capture('$ai_generation', {
      $ai_trace_id: traceId,
@@ -66,6 +73,7 @@ Avoid: verb-first names (`created_project`), intent-free names (`button_clicked`
      feature: 'project_assistant',   // custom properties are allowed alongside
    });
    ```
+
    PostHog's provider SDK wrappers send this event automatically; prefer them over hand-written capture where available, and check their privacy-mode setting so content is not stored.
 
 5. **Starter dashboards** - build these first for any new product or major feature:

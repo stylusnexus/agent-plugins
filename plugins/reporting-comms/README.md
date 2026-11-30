@@ -11,7 +11,7 @@ Six of them run agent→human. `redline` runs the other direction: the human mar
 ## The skills
 
 | Skill | Use it when |
-|---|---|
+| --- | --- |
 | `html` | Output is complex enough that a wall of terminal text loses it — plans, code reviews, research, comparisons, configs, reports. Produces one self-contained, reading-first HTML file. |
 | `visual-plan` | A text plan would land better as an interactive document: diagrams, file maps, annotated code, open questions, and UI review where it helps. |
 | `visual-recap` | A PR, branch, commit, or diff needs explaining — renders it with diagrams, file maps, API and schema summaries, and annotated diffs. |
@@ -27,7 +27,7 @@ Six of them run agent→human. `redline` runs the other direction: the human mar
 Each concern has one owner, so seven skills don't all fire on the same prompt.
 
 | Skill | Owns |
-|---|---|
+| --- | --- |
 | `html` | Static report rendering — the single-file artifact and its layout |
 | `visual-plan` | Forward-looking documents: plans, proposals, open questions |
 | `visual-recap` | Backward-looking documents: what a diff, PR, or branch actually changed |
@@ -54,7 +54,7 @@ One rule crosses the pack and is worth stating once: **wording a human typed int
 <summary>Compatibility at a glance</summary>
 
 | Skill | Claude Code | Claude app | Codex | ChatGPT | Other agents |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | html | ✔ | ◐ | ✔ | ◐ | ✔ |
 | human-writing | ✔ | ✔ | ✔ | ✔ | ✔ |
 | recap-table | ✔ | ✔ | ✔ | ✔ | ✔ |
@@ -178,7 +178,7 @@ Not included    secrets in config: redacted as <redacted>
 Example output, invented data (fictional project). One row for each change that actually moved.
 
 | Area | Before | After |
-|------|--------|-------|
+| ------ | -------- | ------- |
 | Reminder timing | Fired on a fixed daily timer | Fires at each plant's due time |
 | Travel | Reminders kept firing while away | Paused, then caught up on return |
 | Missed reminder | Silently dropped | Retried up to 3 times |
@@ -276,7 +276,7 @@ Say which time zones, or cut it.
 
 ### Claude Code
 
-```
+```text
 /plugin marketplace add stylusnexus/agent-plugins
 /plugin install reporting-comms@stylus-nexus
 ```
@@ -285,7 +285,7 @@ Skills are namespaced: `/reporting-comms:html`, `/reporting-comms:redline`.
 
 ### Codex
 
-```
+```text
 codex plugin marketplace add stylusnexus/agent-plugins
 codex plugin add reporting-comms@stylus-nexus
 ```

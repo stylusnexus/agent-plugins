@@ -33,7 +33,7 @@ Who said it / where it came from: →
 ## Feature / objection pairs
 
 | Feature (real) | Objection it answers (real, heard from someone) | One line answering it |
-|---|---|---|
+| --- | --- | --- |
 | | | |
 | | | |
 | | | |
@@ -49,8 +49,8 @@ Runnable example or real output to show: →
 *Every factual claim on the page needs a row here before it ships — see the [pre-publish content check](../references/pre-publish-content-checklist.md).*
 
 | Claim | Source |
-|---|---|
-| | |
+| --- | --- |
+|  |  |
 
 ---
 

@@ -12,6 +12,7 @@ For early demand tests, read [pretotyping lessons](references/pretotyping.md). T
 To choose which problem deserves building for, read [critical problem signals](references/critical-problem.md).
 
 ## Workflow
+
 1. Identify the user, job/context, decision, and desired outcome. Trace requests to problems; a loud request is evidence of that request, not proof of broad demand.
 2. Synthesize available interviews, support reports, analytics, and observations. Keep references to source material and distinguish quotes, observations, interpretations, and hypotheses. Do not simulate users and present the simulation as research.
 3. For interviews, ask about a specific recent episode, trigger, steps, consequences, alternatives, and workarounds. Use neutral wording; avoid leading with the proposed solution or relying only on “would you use this?” Interpret lack of a workaround cautiously: it may reflect constraints, not lack of importance.
@@ -24,6 +25,7 @@ Assess experiment effects on revenue, reputation, customer experience, and sales
 9. Record what was learned, what remains uncertain, and the change to the decision. Feed back to strategy, value proposition, objectives, or roadmap rather than automatically creating more features.
 
 ## Output
+
 - Decision and evidence summary.
 - Problem themes and alternatives.
 - Assumptions with risk rationale.
@@ -33,18 +35,23 @@ Assess experiment effects on revenue, reputation, customer experience, and sales
 - What this plan can't tell you: name it explicitly (a small test's result says nothing about total market demand, long-term retention, or real acquisition cost — state that limit rather than letting the reader extrapolate past what was actually measured).
 
 ## Teach while working
+
 Explain the difference between an assumption and a finding using the actual evidence. Offer one neutral interview question or a smaller experiment that could overturn the current recommendation.
 
 ## Adaptable prompt
+
 “Evaluate this idea against our objective and evidence. Identify value, usability, viability, and feasibility assumptions, compare alternatives, and propose small behavioral tests. Specify what would change our decision and distinguish unsupported beliefs from findings.”
 
 ## Kano model
+
 Use the [Kano workflow](references/kano.md) when assessing expected basics, performance attributes and delighters. It covers paired questions, response classification, mixed findings, conceptual diagrams and strategy-aware prioritization. Do not infer survey findings from team opinion.
 
 ## Sources and automation
+
 Read [discovery sources and automation](references/insight-sources.md) to combine sources grouped by what people say, what people do, what the market shows, and what we generate ourselves; plan connector-assisted collection and generate a local evidence digest. Use the bundled `scripts/discovery_digest.py` for deterministic provenance checks; keep synthesis and source-quality judgment explicit.
 
 ## Discovery, risk and handoff connections
+
 Read [discovery streams](references/discovery-streams.md) for initial versus continuous discovery, and [product risks](references/product-risks.md) for explicit risk responses and residual risk.
 
 When the user explicitly asks to pressure-test an offer or critique an idea from the buyer's side, use the optional [offer pressure test](references/offer-pressure-test.md). Feed the resulting hypotheses into the discovery workflow above. Keep that handoff scoped to evidence supplied or approved for this brief. Search or collect additional material only when requested for this brief.

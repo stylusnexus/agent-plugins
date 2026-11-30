@@ -20,7 +20,7 @@ Part of the [go-to-market](../../README.md) pack.
 Example output, invented data (fictional product). Questions come from real conversations; one "not cited" result means check again, not give up.
 
 | Date | Assistant | Question | Mentioned? | Cited or described? | Position | Others named |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | 2026-09-01 | assistant A | how do I track watering for 40 plants | no | n/a | absent | two plant apps, both linked |
 | 2026-09-01 | assistant B | watering schedule app for plant collectors | yes | described, no link | mid-answer | one plant app |
 | 2026-09-15 | assistant A | how do I track watering for 40 plants | yes | cited, linked | first | none |

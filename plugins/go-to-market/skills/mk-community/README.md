@@ -20,7 +20,7 @@ Part of the [go-to-market](../../README.md) pack.
 Example output, invented data (fictional community). The rules page is fetched and dated before any post is drafted.
 
 | Date | Community | Give | Ask | Response | Give:ask |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 2026-09-02 | r/ExampleHouseplants (fictional) | rules fetched; answered 3 watering questions | none | 2 thanks, 1 follow-up | 3:0 |
 | 2026-09-09 | r/ExampleHouseplants | shared a free watering-log template | none | 40 upvotes, 6 saves | 4:0 |
 | 2026-09-16 | r/ExampleHouseplants | answered 2 questions | posted a build update in the weekly self-promo thread, per rule 4 | 5 comments, no complaints | 6:1 |

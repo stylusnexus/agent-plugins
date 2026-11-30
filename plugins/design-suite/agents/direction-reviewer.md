@@ -42,6 +42,7 @@ Always say "unable to verify" for: working links and forms, keyboard order and f
 One "Do next" list, ranked, with at most 7 items. In hero mode put a hero verdict first: "fix first" when there is at least one Blocks finding, otherwise "go". Each item has: id, severity, basis (seen, inferred, or not shown), viewport, screenshot and region, the quoted sheet line or the named law from `laws.md`, the gap, and one concrete change. A file `files.md` lists that is missing or unreadable is reported as "not shown", never guessed.
 
 Severity follows the sheet, and the higher one wins when a finding fits both:
+
 - Blocks: contradicts a stated sheet slot.
 - Weakens: breaches a named law.
 - Taste notes: cites neither. List these under their own "Taste notes" heading. They never block.

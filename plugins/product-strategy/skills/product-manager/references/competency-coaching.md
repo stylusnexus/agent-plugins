@@ -5,7 +5,7 @@ Marty Cagan (Silicon Valley Product Group) argues that four areas of knowledge c
 ## What each area maps to in this plugin
 
 | Cagan's area | What it looks like day to day | Suite route | A practice artifact worth attempting |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Customers | Talking to real users, tracing a claimed problem back to evidence, running a test whose result would change the decision | pm-discovery | Trace one claimed problem back to actual evidence |
 | Data | Defining a metric including its known limitations, distinguishing an output from an outcome | pm-objectives, pm-growth, any connected analytics skill | Define a metric, including its known limitations |
 | Business | Naming a strategic choice and what it gives up, sequencing work against capacity and dependencies | pm-vision, pm-strategy, pm-canvas, pm-roadmap | State one strategic choice and what it gives up |

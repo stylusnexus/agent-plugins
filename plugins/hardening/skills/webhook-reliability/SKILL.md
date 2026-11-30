@@ -12,6 +12,7 @@ Webhooks fail silently by nature — there's no user staring at a spinner when o
 ## Inbound webhooks
 
 1. **Signature verification is mandatory, always, first line of the handler** — never process a payload before verifying it came from the claimed sender:
+
    ```ts
    // Read the raw body once, before any parsing — req.json() first means the bytes no longer match the signature
    const rawBody = await req.text();
@@ -27,9 +28,11 @@ Webhooks fail silently by nature — there's no user staring at a spinner when o
      return new Response('Invalid signature', { status: 401 });
    }
    ```
+
    Use `timingSafeEqual`, never `===`, for signature comparison — a naive string comparison leaks timing information. `timingSafeEqual` throws a `RangeError` (`ERR_CRYPTO_TIMING_SAFE_EQUAL_LENGTH`) when the buffers differ in length, so check lengths first or a malformed header turns into a 500 instead of a 401.
 
 2. **Idempotency** — providers can deliver the same event more than once (Stripe retries; a GitHub redelivery reuses the original id). Record the provider's event id in a table with a unique constraint — Stripe's `event.id`, or GitHub's `X-GitHub-Delivery` header, which "will be the same as in the original delivery" on a redelivery ([GitHub: best practices for using webhooks](https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks)):
+
    ```prisma
    model WebhookEvent {
      id         String   @id @default(cuid())
@@ -39,6 +42,7 @@ Webhooks fail silently by nature — there's no user staring at a spinner when o
      @@unique([provider, externalId])
    }
    ```
+
    ```ts
    try {
      await prisma.$transaction(async (tx) => {
@@ -50,6 +54,7 @@ Webhooks fail silently by nature — there's no user staring at a spinner when o
      throw e; // non-2xx, so the provider can retry
    }
    ```
+
    Write the idempotency record only together with successful processing (same transaction), or after it — never before. If the id is committed first and the handler then fails, the retry looks like a duplicate, gets skipped, and the event is lost.
 
 3. **Timeout budget** — providers expect a fast ack (Stripe: respond within a few seconds or it's treated as a failed delivery and retried; GitHub: respond with a 2xx within 10 seconds or the delivery is marked failed). Do the minimal synchronous work (verify + record + enqueue), push anything slow (sending a welcome email, recomputing analytics) to a background job rather than doing it inline before responding.
@@ -59,6 +64,7 @@ Webhooks fail silently by nature — there's no user staring at a spinner when o
 5. **Know who retries** — Stripe retries failed live-mode deliveries for up to 3 days. GitHub does **not**: "GitHub does not automatically redeliver failed webhook deliveries" ([GitHub: handling failed webhook deliveries](https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries)). Redeliver from the UI or REST API, or run a scheduled job that lists failed deliveries and redelivers them. Check each provider's policy before relying on its retries.
 
 6. **Dead-letter recording** — providers don't write dead letters for you. When your own background processing exhausts its retries, your job writes a durable record, not just a log line that scrolls away:
+
    ```prisma
    model WebhookDeadLetter {
      id         String   @id @default(cuid())
@@ -69,9 +75,11 @@ Webhooks fail silently by nature — there's no user staring at a spinner when o
      failedAt   DateTime @default(now())
    }
    ```
+
    Alert on rows appearing here: one row opens a ticket, and a burst above an hourly count pages someone (the observability-setup skill in the release-ops pack has the threshold table). A Better Stack log-based alert on the "dead letter recorded" log line, or a simple count check, covers both. A dead letter with no one looking at it is worse than no dead-letter table at all, because it creates false confidence.
 
 7. **Replay tooling** — a small internal script or admin route to re-fetch a stored dead-letter payload and re-run it through the same handler logic, so recovering from a bug doesn't require asking the provider to manually resend:
+
    ```ts
    // scripts/replay-webhook.ts
    const dl = await prisma.webhookDeadLetter.findUniqueOrThrow({ where: { id: deadLetterId } });
