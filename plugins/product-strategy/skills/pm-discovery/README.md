@@ -1,7 +1,7 @@
 <!-- skill-readme:begin -->
 # pm-discovery
 
-This skill should be used when the user asks to evaluate feature requests, identify assumptions, plan interviews, apply the Kano model, validate demand, design experiments, or run a product pre-mortem.
+This skill should be used when the user asks to pressure-test an offer, evaluate feature requests, identify assumptions, plan interviews, apply the Kano model, validate demand, design experiments, or run a product pre-mortem.
 
 [![Claude: Code full, app full](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%9C%94-brightgreen)](../../../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT full](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%9C%94-brightgreen)](../../../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../../../README.md#compatibility)
 
@@ -130,3 +130,7 @@ ChatGPT gets this skill through the Codex plugin, which brings the whole product
 
 </details>
 <!-- skill-readme:end -->
+
+## Pressure-test an offer
+
+Ask `pm-discovery` to pressure-test an offer from the buyer's perspective. Compare one version with an alternative and with what buyers do today. Treat plausible objections as hypotheses, then turn the strongest one into a test with real prospects. See the [optional workflow](references/offer-pressure-test.md).

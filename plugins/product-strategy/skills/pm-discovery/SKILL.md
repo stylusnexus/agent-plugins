@@ -1,6 +1,6 @@
 ---
 name: pm-discovery
-description: "This skill should be used when the user asks to evaluate feature requests, identify assumptions, plan interviews, apply the Kano model, validate demand, design experiments, or run a product pre-mortem."
+description: "This skill should be used when the user asks to pressure-test an offer, evaluate feature requests, identify assumptions, plan interviews, apply the Kano model, validate demand, design experiments, or run a product pre-mortem."
 ---
 
 # Product Discovery and Experiments
@@ -46,6 +46,8 @@ Read [discovery sources and automation](references/insight-sources.md) to combin
 
 ## Discovery, risk and handoff connections
 Read [discovery streams](references/discovery-streams.md) for initial versus continuous discovery, and [product risks](references/product-risks.md) for explicit risk responses and residual risk.
+
+When the user explicitly asks to pressure-test an offer or critique an idea from the buyer's side, use the optional [offer pressure test](references/offer-pressure-test.md). Feed the resulting hypotheses into the discovery workflow above. Keep that handoff scoped to evidence supplied or approved for this brief. Search or collect additional material only when requested for this brief.
 
 For research interviews, read [research-interviews](references/research-interviews.md).
 
