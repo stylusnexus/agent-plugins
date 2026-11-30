@@ -1,60 +1,65 @@
-# CONTEXT.md Format
+# Glossary and context map format
 
-## Structure
+## CONTEXT.md
 
-```md
-# {Context Name}
+One file per bounded context. It holds domain meaning only: what a word means to the people who work in this domain. No table names, class names, API shapes, specs or tasks.
 
-{One or two sentence description of what this context is and why it exists.}
+```markdown
+# Billing
 
-## Language
+Short paragraph: what this context is responsible for, in domain words.
 
-**Order**:
-{A one or two sentence description of the term}
-_Avoid_: Purchase, transaction
+## Terms
 
-**Invoice**:
-A request for payment sent to a customer after delivery.
-_Avoid_: Bill, payment request
+### Invoice
 
-**Customer**:
-A person or organization that places orders.
-_Avoid_: Client, buyer, account
-```
+A request for payment for goods or services already delivered, issued to one customer for one billing period.
 
-## Rules
+Avoid: bill, statement
 
-- **Be opinionated.** When multiple words exist for the same concept, pick the best one and list the others under `_Avoid_`.
-- **Keep definitions tight.** One or two sentences max. Define what it IS, not what it does.
-- **Only include terms specific to this project's context.** General programming concepts (timeouts, error types, utility patterns) don't belong even if the project uses them extensively. Before adding a term, ask: is this a concept unique to this context, or a general programming concept? Only the former belongs.
-- **Group terms under subheadings** when natural clusters emerge. If all terms belong to a single cohesive area, a flat list is fine.
+### Credit note
 
-## Single vs multi-context repos
+A document that reduces what a customer owes on an issued invoice. It never changes the original invoice.
 
-**Single context (most repos):** One `CONTEXT.md` at the repo root.
-
-**Multiple contexts:** A `CONTEXT-MAP.md` at the repo root lists the contexts, where they live, and how they relate to each other:
-
-```md
-# Context Map
-
-## Contexts
-
-- [Ordering](./src/ordering/CONTEXT.md) — receives and tracks customer orders
-- [Billing](./src/billing/CONTEXT.md) — generates invoices and processes payments
-- [Fulfillment](./src/fulfillment/CONTEXT.md) — manages warehouse picking and shipping
+Avoid: refund (a refund moves money; a credit note does not)
 
 ## Relationships
 
-- **Ordering → Fulfillment**: Ordering emits `OrderPlaced` events; Fulfillment consumes them to start picking
-- **Fulfillment → Billing**: Fulfillment emits `ShipmentDispatched` events; Billing consumes them to generate invoices
-- **Ordering ↔ Billing**: Shared types for `CustomerId` and `Money`
+- An **Invoice** has zero or more **Credit notes**.
+- A **Customer** receives many **Invoices**; each **Invoice** belongs to exactly one **Customer**.
 ```
 
-The skill infers which structure applies:
+Rules for each term:
 
-- If `CONTEXT-MAP.md` exists, read it to find contexts
-- If only a root `CONTEXT.md` exists, single context
-- If neither exists, create a root `CONTEXT.md` lazily when the first term is resolved
+- **Heading**: the one preferred term, as the domain says it.
+- **Definition**: one or two sentences. Say what it is and, where it helps, what it is not.
+- **Avoid**: synonyms people use that should be replaced by this term. Add a short reason when a synonym means something else nearby.
 
-When multiple contexts exist, infer which one the current topic relates to. If unclear, ask.
+Relationships are plain sentences linking terms, with multiplicity when it matters. Add the section only when there are relationships worth stating.
+
+Keep terms in the order a newcomer would need them, or alphabetically once the list grows past a dozen.
+
+## CONTEXT-MAP.md
+
+Create this only when the project has more than one bounded context. It sits at the repo root and points to each context's own `CONTEXT.md`.
+
+```markdown
+# Context map
+
+## Contexts
+
+- [Ordering](ordering/CONTEXT.md): taking and changing customer orders.
+- [Fulfilment](fulfilment/CONTEXT.md): picking, packing and shipping.
+- [Billing](billing/CONTEXT.md): invoicing and payment collection.
+
+## Relationships
+
+- **Ordering → Fulfilment**: a confirmed Order becomes a Shipment request. Fulfilment never changes the Order.
+- **Fulfilment → Billing**: a dispatched Shipment triggers an Invoice.
+
+## Shared words with different meanings
+
+- "Item": in Ordering, a line on an order; in Fulfilment, a physical unit on a shelf.
+```
+
+Each relationship says which way information flows and what crosses the boundary. The last section is optional; use it when one word means different things in different contexts.
