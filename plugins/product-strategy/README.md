@@ -63,23 +63,9 @@ Two Claude Code agents ship alongside: `product-manager` (the same chief PM, in 
 
 The usual order of work. Solid arrows are the main path; dotted arrows are branches you take when the work calls for them. `product-manager` can route you to any step, and `pm-visuals` can draw any step. Discovery feeds back into strategy: evidence can change earlier choices.
 
-```mermaid
-flowchart TD
-  V[pm-vision] --> M[pm-market-analysis]
-  M --> VP[pm-value-proposition]
-  VP --> S["pm-strategy + pm-strategy-fit"]
-  S --> C[pm-capabilities]
-  C --> O[pm-objectives]
-  O --> R[pm-roadmap]
-  S -.->|summed up in| CV[pm-canvas]
-  S -.->|growth choices| G[pm-growth]
-  G -.->|concrete prices| P[pricing-review]
-  O -.->|team objectives| T[pm-teams]
-  R -->|riskiest bet| D[pm-discovery]
-  D -->|revisit assumptions and choices| S
-```
+![Vision and market analysis inform strategy, which is tested against the value proposition in both directions; the path continues to capabilities, objectives, roadmap and discovery, which feeds back; canvas, growth, pricing and team skills branch off.](assets/product-strategy-workflow.svg)
 
-Each example below is a short sample of a skill's output. They all use one invented product, **Plant Ledger**, a watering tracker for people with large houseplant collections, so you can follow it from step to step. The numbers, people, and evidence are made up. The diagrams follow the conventions in `pm-visuals`: stable IDs, a status on every claim, and labelled arrows. Its [diagram templates](skills/pm-visuals/references/templates.md) and [offline gallery](skills/pm-visuals/examples/diagram-gallery.html) show all nine diagram types.
+Each example below is a short sample of a skill's output. They all use one invented product, **Plant Ledger**, a watering tracker for people with large houseplant collections, so you can follow it from step to step. The numbers, people, and evidence are made up. The diagrams follow the conventions in `pm-visuals`: stable IDs, a status on every claim, and labelled arrows. Its [diagram templates](skills/pm-visuals/references/templates.md) cover the layouts, and its [offline gallery](skills/pm-visuals/examples/diagram-gallery.html) shows nine worked examples.
 
 <details>
 <summary><code>product-manager</code>: a guided route through the work</summary>
@@ -181,12 +167,7 @@ Change trigger       fewer than 1 in 10 trial users set up a second room
 
 Example output, invented data (fictional product). This activity-system diagram uses the `pm-visuals` convention: each arrow is labelled as a hypothesis or a tension.
 
-```mermaid
-flowchart LR
-  A["S1 Collectors with 20+ plants"] -->|hypothesis: one schedule per room| B["A1 Room-by-room watering view"]
-  B -->|hypothesis: fewer missed waterings| C["V1 No plant lost to a missed day"]
-  D["A2 Care guides for every species"] -->|tension: adds content work| C
-```
+![Segment S1 links to activity A1 and then value V1, each link a hypothesis; activity A2 is in tension with segment S1 because collectors already know their species.](assets/strategy-assumption-chain.svg)
 
 | Choice A | Choice B | Link | Mechanism | Evidence |
 |---|---|---|---|---|
@@ -428,14 +409,7 @@ Combinations: S1 + O1 suggests a forum test of shared schedules. W1 + T1 is a ri
 
 Example output, invented data (fictional product). Uses the `pm-visuals` capability-hierarchy template. An arrow means "contains", not "reports to".
 
-```mermaid
-flowchart TB
-  L1["C1 Plant Care Guidance — L1"]
-  L2a["C1.1 Watering Scheduling — current: repeatable; target: managed"]
-  L2b["C1.2 Species Care Content — current: unknown; target: repeatable"]
-  L1 -->|contains| L2a
-  L1 -->|contains| L2b
-```
+![The Plant Care Guidance capability contains Watering Scheduling, currently repeatable with a managed target, and Species Care Content, currently unknown with a repeatable target.](assets/capability-map-sample.svg)
 
 Gap: C1.2 is unknown, because nobody has checked it yet. Options: build it, license it, or defer it until discovery shows collectors need it.
 
@@ -488,7 +462,7 @@ Example output, invented data (fictional product). Each diagram starts from a sm
 | A1 | Room-by-room view cuts missed waterings | hypothesis | none yet | test E1 |
 | C1.2 | Species care content | unknown | not assessed | do not plot as zero |
 
-See the [templates](skills/pm-visuals/references/templates.md) for all nine layouts and the [gallery](skills/pm-visuals/examples/diagram-gallery.html) for worked examples that open offline.
+See the [templates](skills/pm-visuals/references/templates.md) for the diagram layouts and the [gallery](skills/pm-visuals/examples/diagram-gallery.html) for worked examples that open offline.
 
 </details>
 

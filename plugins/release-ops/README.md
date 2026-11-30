@@ -72,25 +72,9 @@ For repository activity summaries — what shipped, what's open, CI health — u
 
 </details>
 
-The release path on top, the production path below it.
+Release skills on top, the production path below it.
 
-```mermaid
-flowchart TD
-  subgraph Release
-    V[version-check] --> W[pr-wait]
-    U[dependency-upgrade] -. one PR per wave .-> W
-    W --> N[npm-publish]
-    W -. how long is left? .-> T[the-waiting]
-  end
-  subgraph Production
-    O[observability-setup] --> AL{alert fires}
-    CS[customer-support-triage] -- P0 outage --> I
-    AL --> I[incident-response]
-    I --> R[roll back or fix forward]
-    R --> PM[blameless postmortem]
-    O -. cost tracking .-> L[llm-cost-audit]
-  end
-```
+![For releases, version-check can recommend the bump npm-publish carries out, extensions use vscode-marketplace-publish, and pr-wait waits on an open pull request; in production, alerts and customer outages lead to incident-response, a rollback or fix, and a postmortem.](assets/release-ops-workflow.svg)
 
 Open a skill below to see a short sample of what it produces. Every sample is invented: the packages, issue numbers, services and figures are made up.
 

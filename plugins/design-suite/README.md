@@ -91,21 +91,7 @@ The ethics and design-system checks also have read-only agents: `ethics-reviewer
 
 The usual order of work, starting from `ui-ux`. The task and flow come first, the specialist perspectives next, and the polish and accessibility passes once the structure holds.
 
-```mermaid
-flowchart TD
-  U[ui-ux] --> IA[information-architecture]
-  U --> D[dashboard-design]
-  U --> M[mobile-design]
-  IA --> P[interface-polish]
-  D --> P
-  M --> AP[apple-platform-design]
-  M --> AN[android-platform-design]
-  AP --> P
-  AN --> P
-  M --> P
-  P --> A[accessibility-review]
-  A -->|findings: revisit the brief| U
-```
+![ui-ux frames the task and routes to the specialist skills it needs; the usual order then runs through interface-polish and accessibility-review, whose findings go back to ui-ux.](assets/design-suite-workflow.svg)
 
 Each example below is a short sample of a skill's output. They all use one invented product, **Quill**, an invoicing app for freelancers. The screens, numbers and findings are made up. No skill publishes or changes anything on its own; every sample is a draft for you to review.
 

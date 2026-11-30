@@ -19,14 +19,7 @@ Part of the [product-strategy](../../README.md) pack.
 
 Example output, invented data (fictional product). Uses the `pm-visuals` capability-hierarchy template. An arrow means "contains", not "reports to".
 
-```mermaid
-flowchart TB
-  L1["C1 Plant Care Guidance — L1"]
-  L2a["C1.1 Watering Scheduling — current: repeatable; target: managed"]
-  L2b["C1.2 Species Care Content — current: unknown; target: repeatable"]
-  L1 -->|contains| L2a
-  L1 -->|contains| L2b
-```
+![The Plant Care Guidance capability contains Watering Scheduling, currently repeatable with a managed target, and Species Care Content, currently unknown with a repeatable target.](../../assets/capability-map-sample.svg)
 
 Gap: C1.2 is unknown, because nobody has checked it yet. Options: build it, license it, or defer it until discovery shows collectors need it.
 

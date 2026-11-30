@@ -25,7 +25,7 @@ Example output, invented data (fictional product). Each diagram starts from a sm
 | A1 | Room-by-room view cuts missed waterings | hypothesis | none yet | test E1 |
 | C1.2 | Species care content | unknown | not assessed | do not plot as zero |
 
-See the [templates](../../skills/pm-visuals/references/templates.md) for all nine layouts and the [gallery](../../skills/pm-visuals/examples/diagram-gallery.html) for worked examples that open offline.
+See the [templates](../../skills/pm-visuals/references/templates.md) for the diagram layouts and the [gallery](../../skills/pm-visuals/examples/diagram-gallery.html) for worked examples that open offline.
 
 ## Install
 

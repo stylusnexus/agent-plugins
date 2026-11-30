@@ -53,16 +53,7 @@ The split that matters most: **`codebase-health` measures, `codebase-architectur
 
 The onboarding path through the pack:
 
-```mermaid
-flowchart LR
-    S(["New to the repo"]) --> CH["codebase-health<br/>where it hurts"]
-    CH --> CAS["codebase-architecture-scanner<br/>how it fits together"]
-    CAS --> P["Draft a plan"]
-    P --> GWD["grill-with-docs<br/>challenge the plan"]
-    GWD --> C["Make the change"]
-    RTD["read-the-damn-docs<br/>any third-party API"] -.-> P
-    RTD -.-> C
-```
+![From being new to a repo: check codebase health, map the architecture, draft a plan, challenge it with grill-with-docs, then make the change; read-the-damn-docs supports the plan and the change, and teach-code-to-mastery is optional for learning the code.](assets/codebase-intel-workflow.svg)
 
 Each skill below has one collapsed example. All data in them is invented.
 
@@ -126,24 +117,7 @@ How the report grades each signal:
 
 *Example output, invented data: one diagram from a generated `docs/architecture/overview.md`.*
 
-```mermaid
-flowchart TB
-    subgraph client["Client"]
-        Web[Web app]
-    end
-    subgraph app["Application"]
-        API[API routes]
-        Auth[Auth service]
-        Orders[Order service]
-    end
-    DB[(Database)]
-    Pay[Payment gateway]
-    Web --> API
-    API --> Auth
-    API --> Orders
-    Orders --> DB
-    Orders --> Pay
-```
+![The web app calls API routes, which call the auth and order services; the order service writes to the database and calls the payment gateway.](assets/sample-app-architecture.svg)
 
 ```text
 docs/architecture/

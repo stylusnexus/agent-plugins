@@ -98,21 +98,7 @@ The three database skills are the pairing most worth keeping straight: **`db-tru
 
 How the shipping skills chain for one issue. `ship-issues` runs the same loop for a batch.
 
-```mermaid
-flowchart LR
-  S([ship-issues]) -. runs the loop per batch .-> A
-  A[start-issue] --> Q1{DB touched?}
-  Q1 -- yes --> B[db-truth]
-  Q1 -- no --> C[implement]
-  B --> C
-  C --> D[prove-it]
-  D --> E[review-slop, optional]
-  E --> F[review-merge-pipeline]
-  F --> Q2{migrations?}
-  Q2 -- yes --> G[backup-verify]
-  Q2 -- no --> H[deploy]
-  G --> H
-```
+![ship-issues runs the loop for each group of issues: start-issue, a database check when needed, implement, prove-it, an optional review-slop and review-merge-pipeline; deploy runs once per batch and only when asked, with a backup check first when there are migrations.](assets/ship-pipeline-workflow.svg)
 
 Open a skill below to see a short sample of what it produces. Every sample is invented: the repos, issue numbers, files and figures are made up.
 
