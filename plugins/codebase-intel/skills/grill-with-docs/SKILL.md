@@ -1,88 +1,73 @@
 ---
 name: grill-with-docs
-description: Grilling session that challenges your plan against the existing domain model, sharpens terminology, and updates documentation (CONTEXT.md, ADRs) inline as decisions crystallise. Use when user wants to stress-test a plan against their project's language and documented decisions.
+description: Use when the user has drafted a plan, design or feature idea and wants it pressure-tested against the project's own domain language, glossary, decision records and code before building it.
 ---
 
-<what-to-do>
+# Grill With Docs
 
-Interview me relentlessly about every aspect of this plan until we reach a shared understanding. Walk down each branch of the design tree, resolving dependencies between decisions one-by-one. For each question, provide your recommended answer.
+Interrogate a drafted plan until every open decision is settled, using what the project already says about its domain as the yardstick. The output is a plan the user has defended answer by answer, plus a glossary (and sometimes a decision record) that now says what was agreed.
 
-Ask the questions one at a time, waiting for feedback on each question before continuing.
+## Before the first question
 
-If a question can be answered by exploring the codebase, explore the codebase instead.
+1. Read the plan the user gave you. If there is no written plan, ask them to state it in a few sentences first.
+2. Find the project's domain documents:
+   - `CONTEXT.md` at the repo root is the glossary for a single-context project.
+   - `CONTEXT-MAP.md` at the root means the project has several bounded contexts. Read the map, then the `CONTEXT.md` of each context the plan touches.
+   - `docs/adr/` holds decision records. A multi-context project may also keep them per context (for example `<context>/docs/adr/`).
+3. Skim the code the plan touches: the modules, types and names it would change.
+4. List the open decisions the plan leaves. Order them so that anything another decision depends on comes first.
 
-</what-to-do>
+None of these files may exist yet. That is fine; carry on, and create them only once there is something to record.
 
-<supporting-info>
+## The questioning loop
 
-## Domain awareness
+Ask **one question per message**. Each question carries:
 
-During codebase exploration, also look for existing documentation:
+- the decision it settles, in one line;
+- your recommended answer and the reason for it;
+- the alternatives you considered, briefly.
 
-### File structure
+The user can accept, reject or amend. Record the outcome, then move to the next open decision. Stop when the list is empty or the user calls it.
 
-Most repos have a single context:
+If the host has a structured question tool, use it, with the recommended option first.
 
-```
-/
-├── CONTEXT.md
-├── docs/
-│   └── adr/
-│       ├── 0001-event-sourced-orders.md
-│       └── 0002-postgres-for-write-model.md
-└── src/
-```
+### Look it up instead of asking
 
-If a `CONTEXT-MAP.md` exists at the root, the repo has multiple contexts. The map points to where each one lives:
+If the code or docs can answer a question, read them and state the finding rather than asking. "The `Invoice` model already has a `voided_at` column, so voiding exists; the open question is whether a voided invoice can be reissued." Only ask the user about intent, priorities and trade-offs.
 
-```
-/
-├── CONTEXT-MAP.md
-├── docs/
-│   └── adr/                          ← system-wide decisions
-├── src/
-│   ├── ordering/
-│   │   ├── CONTEXT.md
-│   │   └── docs/adr/                 ← context-specific decisions
-│   └── billing/
-│       ├── CONTEXT.md
-│       └── docs/adr/
-```
+### What to challenge
 
-Create files lazily — only when you have something to write. If no `CONTEXT.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed.
+- **Glossary conflicts.** The user says "account" where `CONTEXT.md` defines "workspace" for that concept. Quote the entry and ask which is meant.
+- **Vague or overloaded terms.** One word used for two things ("order" meaning both the cart and the shipment), or a fuzzy word ("process the item"). Propose one precise term per concept.
+- **Code that contradicts the claim.** The user says "users only ever belong to one team"; the schema has a join table. Show the file and line.
+- **Fuzzy boundaries.** Test edges with concrete scenarios: "A customer cancels after the label is printed but before pickup. Is the shipment cancelled, returned, or neither?" One scenario per question.
+- **Hidden prerequisites.** A decision that silently assumes another one nobody made yet. Raise the prerequisite first.
 
-## During the session
+Do not grill settled matters. If a decision record already covers a point and the plan agrees with it, say so and move on. If the plan contradicts a record, ask whether the record is being superseded.
 
-### Challenge against the glossary
+## Writing as you go
 
-When the user uses a term that conflicts with the existing language in `CONTEXT.md`, call it out immediately. "Your glossary defines 'cancellation' as X, but you seem to mean Y — which is it?"
+Update the glossary the moment a term is settled, not at the end. Follow [CONTEXT-FORMAT.md](CONTEXT-FORMAT.md).
 
-### Sharpen fuzzy language
+- Create `CONTEXT.md` (or a context's own file) only when the first term is settled.
+- Add `CONTEXT-MAP.md` only when the conversation establishes more than one context.
+- The glossary records what words mean in the domain. Keep out implementation detail (tables, classes, endpoints), specs, acceptance criteria and to-do items.
 
-When the user uses vague or overloaded terms, propose a precise canonical term. "You're saying 'account' — do you mean the Customer or the User? Those are different things."
+Offer a decision record only when all three hold:
 
-### Discuss concrete scenarios
+1. the decision is costly to reverse;
+2. a later reader would be puzzled by it without an explanation;
+3. it came from a real trade-off between alternatives that were seriously considered.
 
-When domain relationships are being discussed, stress-test them with specific scenarios. Invent scenarios that probe edge cases and force the user to be precise about the boundaries between concepts.
+Most decisions fail at least one test; let them live in the plan. When all three hold, offer to write one using [ADR-FORMAT.md](ADR-FORMAT.md). Do not write it unasked.
 
-### Cross-reference with code
+Respect the host's approval rules for file writes: if edits need confirmation, show the proposed glossary entry or record and wait.
 
-When the user states how something works, check whether the code agrees. If you find a contradiction, surface it: "Your code cancels entire Orders, but you just said partial cancellation is possible — which is right?"
+## Wrapping up
 
-### Update CONTEXT.md inline
+When the open decisions are settled, give the user:
 
-When a term is resolved, update `CONTEXT.md` right there. Don't batch these up — capture them as they happen. Use the format in [CONTEXT-FORMAT.md](./CONTEXT-FORMAT.md).
-
-`CONTEXT.md` should be totally devoid of implementation details. Do not treat `CONTEXT.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
-
-### Offer ADRs sparingly
-
-Only offer to create an ADR when all three are true:
-
-1. **Hard to reverse** — the cost of changing your mind later is meaningful
-2. **Surprising without context** — a future reader will wonder "why did they do it this way?"
-3. **The result of a real trade-off** — there were genuine alternatives and you picked one for specific reasons
-
-If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md).
-
-</supporting-info>
+- the decisions made, one line each;
+- glossary entries added or changed, with file paths;
+- any decision record written;
+- anything deliberately left open, and why.
