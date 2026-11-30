@@ -68,7 +68,7 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Developer Tools",
-      "description": "Four skills for building an accurate picture of a codebase and the libraries it depends on, before committing to a change. codebase-health surfaces complexity hotspots, churn, and bus factor when onboarding or planning a refactor; codebase-architecture-scanner generates layered architecture documentation with C4 and sequence diagrams; grill-with-docs challenges a plan against the existing domain model and sharpens terminology; and read-the-damn-docs stops guesses about third-party API behavior by going to the current documentation first."
+      "description": "Five skills for building an accurate picture of a codebase and the libraries it depends on, before committing to a change. codebase-health surfaces complexity hotspots, churn, and bus factor when onboarding or planning a refactor; codebase-architecture-scanner generates layered architecture documentation with C4 and sequence diagrams; grill-with-docs challenges a plan against the existing domain model and sharpens terminology; read-the-damn-docs stops guesses about third-party API behavior by going to the current documentation first; and teach-code-to-mastery teaches a diff, PR, module or algorithm one stage at a time, checking you can explain it back."
     },
     {
       "name": "ship-pipeline",
