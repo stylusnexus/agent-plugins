@@ -60,18 +60,7 @@ The distinction that matters: **`llm-council` opens a question, `plan-arbiter` c
 
 Which second opinion to ask for:
 
-```mermaid
-flowchart LR
-    Q{"What needs a<br/>second look?"}
-    Q -->|"open question,<br/>no answer yet"| LC[llm-council]
-    Q -->|"two or more<br/>plans exist"| PA[plan-arbiter]
-    Q -->|"spec about to<br/>become code"| SR[spec-review]
-    Q -->|"another agent's<br/>finished work"| AW[agent-watchdog]
-    Q -->|"bug with no<br/>reliable repro"| DF[debug-feedback-loop]
-    Q -->|"which model<br/>should do this"| EF[efficient-frontier-routing]
-    LC -.->|"candidate plans"| PA
-    EF -.->|"risky call"| SR2["stronger reviewer"]
-```
+![Choose a skill by what needs a second look; efficient-frontier-routing sends risky calls to a stronger reviewer.](assets/second-opinion-workflow.svg)
 
 What each one hands back:
 

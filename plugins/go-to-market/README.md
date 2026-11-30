@@ -57,27 +57,9 @@ No skill posts, sends, or publishes anything on your behalf. Plans and drafts co
 
 </details>
 
-The usual order of work, starting from `marketing-lead`. Who the product is for comes first. Positioning comes before the brand and the words. The launch comes before the ongoing channels, and measurement decides whether a channel keeps its hours.
+The usual order of work, starting from `marketing-lead`. Who the product is for comes first. Positioning comes before the words, and a brand kit is optional. The launch comes before most ongoing channels, though a waitlist email sequence can start earlier, and measurement decides whether a channel keeps its hours.
 
-```mermaid
-flowchart TD
-  ML[marketing-lead] --> A[mk-audience]
-  A --> P[mk-positioning]
-  P --> B[mk-brand-kit]
-  B --> CP[mk-copy]
-  B --> SE[mk-search]
-  CP --> L[mk-launch]
-  SE --> L
-  L --> CH
-  subgraph CH [ongoing channels]
-    CM[mk-community]
-    FC[mk-founder-content]
-    OR[mk-outreach]
-    LC[mk-lifecycle]
-  end
-  CH --> MS[mk-measurement]
-  MS -->|stop rule hit: revisit the plan| ML
-```
+![marketing-lead leads through audience and positioning to copy and search, then launch, the ongoing channels and measurement; brand-kit is optional, lifecycle email can start before launch, and a stop rule sends you back to the plan.](assets/go-to-market-workflow.svg)
 
 Each example below is a short sample of a skill's output. They all use one invented product, **Plant Ledger**, a watering tracker for people with large houseplant collections. The people, communities, numbers, and quotes are made up. No skill posts, sends, or publishes anything; every sample is a draft for you to review.
 

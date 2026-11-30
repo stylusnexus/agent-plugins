@@ -19,12 +19,7 @@ Part of the [product-strategy](../../README.md) pack.
 
 Example output, invented data (fictional product). This activity-system diagram uses the `pm-visuals` convention: each arrow is labelled as a hypothesis or a tension.
 
-```mermaid
-flowchart LR
-  A["S1 Collectors with 20+ plants"] -->|hypothesis: one schedule per room| B["A1 Room-by-room watering view"]
-  B -->|hypothesis: fewer missed waterings| C["V1 No plant lost to a missed day"]
-  D["A2 Care guides for every species"] -->|tension: adds content work| C
-```
+![Segment S1 links to activity A1 and then value V1, each link a hypothesis; activity A2 is in tension with segment S1 because collectors already know their species.](../../assets/strategy-assumption-chain.svg)
 
 | Choice A | Choice B | Link | Mechanism | Evidence |
 |---|---|---|---|---|

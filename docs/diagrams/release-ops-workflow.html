@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>release-ops workflow</title>
+<style>
+body { margin:0; padding:32px; background:#f3f1f7; color:#17151f; font-family:system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+h1 { font-family:ui-serif, 'Iowan Old Style', Palatino, Georgia, serif; font-weight:600; font-size:1.75rem; }
+.frame { overflow-x:auto; }
+svg { width:100%; min-width:920px; max-width:920px; display:block; }
+</style>
+</head>
+<body>
+<h1>release-ops workflow</h1>
+<div class="frame">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 600" role="img" aria-labelledby="release-ops-workflow-title release-ops-workflow-desc">
+<title id="release-ops-workflow-title">release-ops workflow</title>
+<desc id="release-ops-workflow-desc">For releases, version-check can recommend the bump npm-publish carries out, extensions use vscode-marketplace-publish, and pr-wait waits on an open pull request; in production, alerts and customer outages lead to incident-response, a rollback or fix, and a postmortem.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4c465e"/></marker><marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5b3fd6"/></marker><marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5b3fd6"/></marker></defs>
+<rect width="100%" height="100%" fill="#f3f1f7"/>
+<rect x="16" y="16" width="888" height="232" rx="8" fill="#e7e3ef" stroke="#d3cde0"/><text x="28" y="34" fill="#4c465e" font-size="9" letter-spacing="0.14em" font-family="ui-monospace, Menlo, Consolas, monospace">RELEASE</text>
+<rect x="16" y="272" width="888" height="312" rx="8" fill="#e7e3ef" stroke="#d3cde0"/><text x="28" y="290" fill="#4c465e" font-size="9" letter-spacing="0.14em" font-family="ui-monospace, Menlo, Consolas, monospace">PRODUCTION</text>
+<path d="M 224 84 L 368 84" fill="none" stroke="#4c465e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<path d="M 552 196 L 696 196" fill="none" stroke="#4c465e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<path d="M 224 336 L 280 336" fill="none" stroke="#4c465e" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 400 336 L 480 336" fill="none" stroke="#4c465e" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 704 432 L 692 432 Q 684 432 684 424 L 684 356 Q 684 348 676 348 L 664 348" fill="none" stroke="#4c465e" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 572 360 L 572 408" fill="none" stroke="#4c465e" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 572 456 L 572 504" fill="none" stroke="#4c465e" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 132 360 L 132 408" fill="none" stroke="#4c465e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<rect x="256" y="67" width="80" height="12" rx="2" fill="#e7e3ef"/><text x="296" y="76" fill="#4c465e" font-size="8" letter-spacing="0.06em" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">OPTIONAL BUMP</text>
+<rect x="592" y="179" width="64" height="12" rx="2" fill="#e7e3ef"/><text x="624" y="188" fill="#4c465e" font-size="8" letter-spacing="0.06em" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">TIME LEFT?</text>
+<rect x="688" y="387" width="58" height="12" rx="2" fill="#e7e3ef"/><text x="692" y="396" fill="#4c465e" font-size="8" letter-spacing="0.06em" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="start">P0 OUTAGE</text>
+<rect x="140" y="379" width="80" height="12" rx="2" fill="#e7e3ef"/><text x="144" y="388" fill="#4c465e" font-size="8" letter-spacing="0.06em" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="start">COST TRACKING</text>
+<rect x="40" y="56" width="184" height="56" rx="6" fill="#f3f1f7"/><rect x="40" y="56" width="184" height="56" rx="6" fill="#fbfafd" stroke="#4c465e"/><text x="132" y="88" fill="#17151f" font-size="12" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">version-check</text>
+<rect x="368" y="56" width="184" height="56" rx="6" fill="#f3f1f7"/><rect x="368" y="56" width="184" height="56" rx="6" fill="#ebe6f8" stroke="#5b3fd6"/><text x="460" y="81" fill="#17151f" font-size="12" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">npm-publish</text><text x="460" y="95" fill="#4c465e" font-size="9" font-weight="400" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">npm packages</text>
+<rect x="664" y="56" width="224" height="56" rx="6" fill="#f3f1f7"/><rect x="664" y="56" width="224" height="56" rx="6" fill="#fbfafd" stroke="#4c465e"/><text x="776" y="81" fill="#17151f" font-size="12" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">vscode-marketplace-publish</text><text x="776" y="95" fill="#4c465e" font-size="9" font-weight="400" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">VS Code extensions</text>
+<rect x="40" y="168" width="184" height="56" rx="6" fill="#f3f1f7"/><rect x="40" y="168" width="184" height="56" rx="6" fill="#fbfafd" stroke="#4c465e"/><text x="132" y="193" fill="#17151f" font-size="12" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">dependency-upgrade</text><text x="132" y="207" fill="#4c465e" font-size="9" font-weight="400" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">one PR per wave</text>
+<rect x="368" y="168" width="184" height="56" rx="6" fill="#f3f1f7"/><rect x="368" y="168" width="184" height="56" rx="6" fill="#fbfafd" stroke="#4c465e"/><text x="460" y="193" fill="#17151f" font-size="12" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">pr-wait</text><text x="460" y="207" fill="#4c465e" font-size="9" font-weight="400" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">waits on an open PR</text>
+<rect x="696" y="168" width="184" height="56" rx="6" fill="#f3f1f7"/><rect x="696" y="168" width="184" height="56" rx="6" fill="#fbfafd" stroke="#4c465e" stroke-dasharray="4,3"/><text x="788" y="200" fill="#17151f" font-size="12" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">the-waiting</text>
+<rect x="40" y="312" width="184" height="48" rx="6" fill="#f3f1f7"/><rect x="40" y="312" width="184" height="48" rx="6" fill="#fbfafd" stroke="#4c465e"/><text x="132" y="340" fill="#17151f" font-size="12" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">observability-setup</text>
+<polygon points="340,304 400,336 340,368 280,336" fill="#fbfafd" stroke="#4c465e"/><text x="340" y="340" fill="#17151f" font-size="12" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">alert fires</text>
+<rect x="480" y="312" width="184" height="48" rx="6" fill="#f3f1f7"/><rect x="480" y="312" width="184" height="48" rx="6" fill="#ebe6f8" stroke="#5b3fd6"/><text x="572" y="340" fill="#17151f" font-size="12" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">incident-response</text>
+<rect x="480" y="408" width="184" height="48" rx="6" fill="#f3f1f7"/><rect x="480" y="408" width="184" height="48" rx="6" fill="#fbfafd" stroke="#4c465e"/><text x="572" y="429" fill="#17151f" font-size="12" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">roll back or</text><text x="572" y="443" fill="#17151f" font-size="12" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">fix forward</text>
+<rect x="480" y="504" width="184" height="48" rx="6" fill="#f3f1f7"/><rect x="480" y="504" width="184" height="48" rx="6" fill="#fbfafd" stroke="#4c465e"/><text x="572" y="532" fill="#17151f" font-size="12" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">blameless postmortem</text>
+<rect x="704" y="408" width="184" height="48" rx="6" fill="#f3f1f7"/><rect x="704" y="408" width="184" height="48" rx="6" fill="#fbfafd" stroke="#4c465e"/><text x="796" y="436" fill="#17151f" font-size="12" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">customer-support-triage</text>
+<rect x="40" y="408" width="184" height="48" rx="6" fill="#f3f1f7"/><rect x="40" y="408" width="184" height="48" rx="6" fill="#fbfafd" stroke="#4c465e" stroke-dasharray="4,3"/><text x="132" y="436" fill="#17151f" font-size="12" font-weight="600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" text-anchor="middle">llm-cost-audit</text>
+</svg>
+</div>
+</body>
+</html>

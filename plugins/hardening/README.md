@@ -42,7 +42,7 @@ None of this is exotic. A missing rate limit on an endpoint that calls a paid AP
 | `llm-app-security` | What untrusted content can make a model do |
 | `legal-docs` | What the customer-facing legal documents say, and that each claim matches the product |
 
-Two of these are about **cost and abuse** (`rate-limit-audit`, `exposure-scan`), two about **trust boundaries** (`auth-hardening`, `webhook-reliability`), one about **data itself** (`privacy-audit`), and one steps back to ask whether the whole thing is ready (`readiness-review`). `threat-model` runs first and decides which of the others a feature needs; its table names the skill that verifies each control. They compose but don't overlap: a rate-limited endpoint can still leak PII, and a correctly-scoped OAuth flow says nothing about whether your dependencies are clean.
+Two of these are about **cost and abuse** (`rate-limit-audit`, `exposure-scan`), two about **trust boundaries** (`auth-hardening`, `webhook-reliability`), one about **data itself** (`privacy-audit`), and one steps back to ask whether the whole thing is ready (`readiness-review`). `threat-model` runs before code and decides which of the others a feature needs; its table names the skill that verifies each control. They compose but don't overlap: a rate-limited endpoint can still leak PII, and a correctly-scoped OAuth flow says nothing about whether your dependencies are clean.
 
 `legal-docs` writes the documents; `privacy-audit` checks the practices they describe. A privacy policy is drafted from the `privacy-audit` inventory, never the other way round.
 
@@ -76,31 +76,7 @@ The one worth running first is `privacy-audit`, because it's the only one whose 
 
 When to reach for which skill, from design to launch:
 
-```mermaid
-flowchart TD
-    TM["threat-model<br/>before building"]
-    subgraph build["While building"]
-        AH[auth-hardening]
-        RL[rate-limit-audit]
-        WH[webhook-reliability]
-        SH[security-headers]
-    end
-    subgraph leaks["Leaks and agents"]
-        SL[secrets-leak-audit]
-        LS[llm-app-security]
-        AT[agent-tooling-review]
-    end
-    ES["exposure-scan<br/>after any dependency change"]
-    RR["readiness-review<br/>before launch, then on a schedule"]
-    PA["privacy-audit<br/>run first"]
-    LD[legal-docs]
-    PA --> TM
-    TM --> build
-    build --> leaks
-    leaks --> RR
-    ES -.-> RR
-    PA -->|inventory feeds the policy| LD
-```
+![Run privacy-audit first, which also feeds legal-docs; threat-model before code; use the next six skills while building or connecting tools; check security-headers and run readiness-review before launch; run exposure-scan periodically and after dependency changes.](assets/hardening-workflow.svg)
 
 Each check reports in its own words, and none of them counts a check that did not run as a pass:
 

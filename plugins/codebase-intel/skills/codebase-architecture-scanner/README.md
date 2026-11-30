@@ -21,24 +21,7 @@ Part of the [codebase-intel](../../README.md) pack.
 
 *Example output, invented data: one diagram from a generated `docs/architecture/overview.md`.*
 
-```mermaid
-flowchart TB
-    subgraph client["Client"]
-        Web[Web app]
-    end
-    subgraph app["Application"]
-        API[API routes]
-        Auth[Auth service]
-        Orders[Order service]
-    end
-    DB[(Database)]
-    Pay[Payment gateway]
-    Web --> API
-    API --> Auth
-    API --> Orders
-    Orders --> DB
-    Orders --> Pay
-```
+![The web app calls API routes, which call the auth and order services; the order service writes to the database and calls the payment gateway.](../../assets/sample-app-architecture.svg)
 
 ```text
 docs/architecture/

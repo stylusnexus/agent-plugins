@@ -127,26 +127,11 @@ cp -R agent-plugins/plugins/release-ops/skills/npm-publish .agents/skills/
 
 ## npm-publish
 
-Publish npm packages from your coding agent with automatic token rotation. When your npm token expires, the skill uses agent-browser to create a new granular access token through Chrome — you pick the package and click one button, the token is captured via clipboard, and publishing resumes once you approve it.
+Publish npm packages from your coding agent with automatic token rotation. When your npm token expires, the skill uses agent-browser to create a new granular access token through Chrome — you pick the package and click one button, the token is captured via clipboard, and publishing resumes under the yes you already gave.
 
 ## Flow
 
-```
-preflight.sh → Agent writes CHANGELOG → release.sh → publish.sh → verify.sh
-   (script)        (agent)                (script)     (script)     (background)
-                                                          │
-                                                     AUTH_FAILED?
-                                                          │
-                                                   setup-token.sh fill
-                                                   (agent-browser fills form)
-                                                          │
-                                                   User clicks Generate
-                                                          │
-                                                   setup-token.sh capture
-                                                   (clipboard → ~/.npmrc)
-                                                          │
-                                                   publish.sh retry
-```
+![preflight and the changelog come first; release.sh shows its plan and waits for your yes before pushing, publishing waits for a second yes, then verify runs; if authentication fails you create a token and publish is retried.](../../assets/npm-publish-flow.svg)
 
 ## Scripts
 
@@ -162,8 +147,9 @@ bash scripts/preflight.sh major    # major bump
 
 Version logic:
 - **local == npm** → bumps version (patch/minor/major)
-- **local == npm+1** → no bump needed, ready to publish
-- **local > npm+1** → gap detected (abandoned bumps), resets to npm+1
+- **local == next version after npm** (for the bump type you asked for) → no bump needed
+- **any other mismatch**, higher or lower → resets to that next version
+- **not on npm yet** → uses the local version
 - Also updates `.claude-plugin/plugin.json` if present
 
 ### release.sh

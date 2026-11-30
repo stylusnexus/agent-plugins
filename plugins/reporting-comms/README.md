@@ -69,19 +69,7 @@ One rule crosses the pack and is worth stating once: **wording a human typed int
 
 Which skill to reach for depends on what you are handing a person. Prose gets the concision pass first and the voice pass second. `redline` brings the person's judgment back, and `recap-table` reports what their feedback changed.
 
-```mermaid
-flowchart TD
-  Q{What are you handing a person?}
-  Q -->|long or dense output| H[html]
-  Q -->|work not done yet| VP[visual-plan]
-  Q -->|work already done| VR[visual-recap]
-  Q -->|what changed, inline| RT[recap-table]
-  Q -->|prose| W[writing-clearly-and-concisely]
-  W -->|then the voice pass| HW[human-writing]
-  H -->|person judges it| RL[redline]
-  HW -->|draft to judge| RL
-  RL -->|apply edits verbatim, then report| RT
-```
+![Choose a skill by what you are handing a person: a plan, a recap, prose, long output or an inline change summary; drafts and HTML go to redline for judgment, then edits are applied and reported with recap-table.](assets/reporting-comms-workflow.svg)
 
 Each example below is a short sample of a skill's output or a typical exchange. They use an invented project, a watering-tracker app called **Plant Ledger**. Every file, number, and sentence in them is made up.
 
