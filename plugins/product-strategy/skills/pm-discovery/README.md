@@ -130,3 +130,7 @@ ChatGPT gets this skill through the Codex plugin, which brings the whole product
 
 </details>
 <!-- skill-readme:end -->
+
+## Pressure-test an offer
+
+Ask `pm-discovery` to pressure-test an offer from the buyer's perspective. Compare one version with an alternative and with what buyers do today. Treat plausible objections as hypotheses, then turn the strongest one into a test with real prospects. See the [optional workflow](references/offer-pressure-test.md).
