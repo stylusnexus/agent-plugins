@@ -18,7 +18,7 @@ Built from one source piece per [content-system.md](../references/content-system
 ## Posts cut from it
 
 | Angle | Platform | One-line point | Real fact/number used | Status |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | The finding | | | | |
 | The how | | | | |
 | The why | | | | |
@@ -49,7 +49,7 @@ Built from one source piece per [content-system.md](../references/content-system
 - **The one real fact:** fictional — "cut manual onboarding time by roughly 40 minutes a day" (would need to be a real, logged number before this ships for real)
 
 | Angle | Platform | Point | Fact used | Status |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | The finding | LinkedIn | Manual queues don't scale past a point | fictional 40-min figure | drafted |
 | The how | X/Bluesky | One step: automate the highest-volume queue first | same | not started |
 | The question | LinkedIn | Ask how others handle onboarding at scale | n/a | not started |

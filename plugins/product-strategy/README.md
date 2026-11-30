@@ -7,7 +7,7 @@ A chief product manager and teacher, fourteen focused skills and a business-capa
 ## The skills
 
 | Skill | Use it when |
-|---|---|
+| --- | --- |
 | `product-manager` | You want a chief PM to lead the work end to end, or to teach you while you do it. Routes to the skills below. |
 | `pm-vision` | Defining a mission, vision, or winning aspiration: what success should mean. |
 | `pm-strategy` | Choosing where to play and how to win, and the trade-offs that come with it. |
@@ -40,7 +40,7 @@ Two Claude Code agents ship alongside: `product-manager` (the same chief PM, in 
 <summary>Compatibility at a glance</summary>
 
 | Skill | Claude Code | Claude app | Codex | ChatGPT | Other agents |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | pm-canvas | ✔ | ✔ | ✔ | ✔ | ✔ |
 | pm-capabilities | ✔ | ✔ | ✔ | ✔ | ✔ |
 | pm-discovery | ✔ | ✔ | ✔ | ✔ | ✔ |
@@ -170,7 +170,7 @@ Example output, invented data (fictional product). This activity-system diagram 
 ![Segment S1 links to activity A1 and then value V1, each link a hypothesis; activity A2 is in tension with segment S1 because collectors already know their species.](assets/strategy-assumption-chain.svg)
 
 | Choice A | Choice B | Link | Mechanism | Evidence |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | S1 Collectors | A1 Room view | reinforcing | big collections span rooms | 31 of 40 beta users set up 2+ rooms |
 | A2 Care guides | S1 Collectors | conflicting | collectors already know their species | 2 interviews; untested |
 
@@ -252,7 +252,7 @@ Eliminate: social feed   Raise: travel mode   Create: room schedules
 Example output, invented data (fictional product). A baseline nobody has measured is marked unknown, not guessed.
 
 | Objective: collectors keep every plant on schedule (Q3) | Type | Baseline | Target | Status |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | KR1 Share of active collectors with 2+ rooms set up | outcome | 31 of 40 (beta) | 60% of new users | provisional |
 | KR2 Missed waterings per collector per month | outcome | unknown | measure first | instrument by week 2 |
 | KR3 Reminder delivered within 1 hour of due time | input | 92% | 99% | provisional |
@@ -276,7 +276,7 @@ Review rule: if KR1 is flat after 6 weeks, stop the onboarding bet and investiga
 Example output, invented data (fictional product). Uses the `pm-visuals` outcome-roadmap layout. Later items stay tentative.
 
 | Now | Next | Later |
-|---|---|---|
+| --- | --- | --- |
 | O1 More collectors set up 2+ rooms; test a guided room setup; exit when 60% of new users reach 2 rooms | O2 Fewer missed waterings while traveling; depends on O1 finding | O3 Plant shops as a second segment (option); revisit if 5 shops ask |
 | Discovery: 5 interviews on why people skip room setup | Delivery: travel mode, first slice | Measurement: shop interest log |
 
@@ -359,7 +359,7 @@ Economics          acquisition cost unknown; no lifetime value until 3 months of
 Example output, invented data (fictional product). There is no willingness-to-pay evidence yet, so these prices are untested proposals.
 
 | Tier | Price | Limits | Who it is for |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Free | $0 | 1 room, 15 plants | trying it out |
 | Collector | $4 / month | unlimited rooms, travel mode | collectors with 20+ plants |
 
@@ -388,7 +388,7 @@ Risks             collectors with 1 big room never hit the limit; room count may
 Example output, invented data (fictional product). Uses the `pm-visuals` SWOT layout: internal versus external, helpful versus harmful.
 
 | | Helpful | Harmful |
-|---|---|---|
+| --- | --- | --- |
 | Internal | S1 Room schedules already work (31 of 40 beta users use them) | W1 No species care data |
 | External | O1 Collector forums are growing (fictional forum stats, 2026) | T1 Phone makers add basic plant reminders (unverified) |
 
@@ -457,7 +457,7 @@ Review trigger     after 4 weeks, or sooner if setup drop-off gets worse
 Example output, invented data (fictional product). Each diagram starts from a small table with stable IDs and a status on each row. The diagram, the table, and the analysis all use the same IDs.
 
 | ID | Statement | Status | Evidence / date | Implication |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | S1 | Collectors with 20+ plants are the segment | choice | 40 beta users, 2026-05 | room features come first |
 | A1 | Room-by-room view cuts missed waterings | hypothesis | none yet | test E1 |
 | C1.2 | Species care content | unknown | not assessed | do not plot as zero |
@@ -472,7 +472,7 @@ See the [templates](skills/pm-visuals/references/templates.md) for the diagram l
 
 ### Claude Code
 
-```
+```text
 /plugin marketplace add stylusnexus/agent-plugins
 /plugin install product-strategy@stylus-nexus
 ```
@@ -481,7 +481,7 @@ Skills are namespaced: `/product-strategy:product-manager`.
 
 ### Codex
 
-```
+```text
 codex plugin marketplace add stylusnexus/agent-plugins
 codex plugin add product-strategy@stylus-nexus
 ```

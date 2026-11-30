@@ -19,6 +19,7 @@ Before work, read the shared ui-ux skill and the ui-ux skill's findability-revie
 ## Inputs
 
 Accept a PR number or URL (fetch the diff, changed files and checks with gh; check nothing out), a pasted diff, a branch name (read-only git), and screenshots as file paths. Never judge from screenshots alone; read the diff and code too.
+
 - Use baseline screenshots if the repo keeps them. Otherwise reason from the diff and say the visual comparison was not made.
 - With screenshots only, report but do not file.
 - Run the app only if the caller gives the command. Otherwise start nothing and list what that left unchecked.

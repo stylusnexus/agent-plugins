@@ -9,7 +9,7 @@ The failure these guard against is the same in both directions: acting on a ment
 ## The skills
 
 | Skill | Use it when |
-|---|---|
+| --- | --- |
 | `codebase-health` | Onboarding somewhere unfamiliar, planning a refactor, or diagnosing why one area keeps breaking. Reports complexity hotspots, churn, bus factor, and velocity from git history. |
 | `codebase-architecture-scanner` | You need architecture documentation that doesn't exist yet — layered high-level and detailed docs, with C4 context and sequence diagrams. |
 | `grill-with-docs` | A plan is drafted and needs challenging against the domain model that's already there, sharpening terminology and updating docs rather than inventing parallel vocabulary. |
@@ -21,7 +21,7 @@ The failure these guard against is the same in both directions: acting on a ment
 ## Rule ownership
 
 | Skill | Owns |
-|---|---|
+| --- | --- |
 | `codebase-health` | Quantitative repository signals — complexity, churn, hotspots, bus factor |
 | `codebase-architecture-scanner` | Structural description — components, layers, boundaries, diagrams |
 | `grill-with-docs` | Adversarial review of a plan against the existing domain model and terminology |
@@ -40,7 +40,7 @@ The split that matters most: **`codebase-health` measures, `codebase-architectur
 <summary>Compatibility at a glance</summary>
 
 | Skill | Claude Code | Claude app | Codex | ChatGPT | Other agents |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | codebase-architecture-scanner | ✔ | ◐ | ✔ | ◐ | ✔ |
 | codebase-health | ✔ | ✖ | ✔ | ✖ | ✔ |
 | grill-with-docs | ✔ | ◐ | ✔ | ◐ | ✔ |
@@ -94,7 +94,7 @@ Period: 1 year ago to now | Top: 5 per category
 How the report grades each signal:
 
 | Signal | Threshold | Read it as |
-|---|---|---|
+| --- | --- | --- |
 | File in churn and bug lists | appears in both | Highest-risk code: refactor or add tests first |
 | Bus factor | top 2 contributors own over 60% | Knowledge silo |
 | Firefighting index | LOW under 2% · MODERATE 2–5% · HIGH over 5% | Deploy confidence |
@@ -230,7 +230,7 @@ Agent: Not quite, and that is the part worth fixing. Every client retried on
 
 ### Claude Code
 
-```
+```text
 /plugin marketplace add stylusnexus/agent-plugins
 /plugin install codebase-intel@stylus-nexus
 ```
@@ -239,7 +239,7 @@ Skills are namespaced: `/codebase-intel:codebase-health`.
 
 ### Codex
 
-```
+```text
 codex plugin marketplace add stylusnexus/agent-plugins
 codex plugin add codebase-intel@stylus-nexus
 ```

@@ -5,7 +5,7 @@ Source names: Apple Human Interface Guidelines (Tab bars, Navigation bars, Sheet
 ## 1. Choosing the main structure
 
 | Pattern | Good when | Cautions |
-|---|---|---|
+| --- | --- | --- |
 | Tab bar | A few top-level sections people switch between often | Use it for places, never for actions. Keep tab roles stable. Each tab keeps its own navigation history. How many tabs show depends on the horizontal space; on iPhone and iPad the trailing tab becomes "More" when they do not all fit, so keep the count small. "Five or fewer" is the figure for a tab list the person can customize. Consider a tab bar before a sidebar |
 | Navigation stack (navigation bar) | Drilling from a list into detail | Title says where you are. The back button is top leading and carries the previous title. Do not replace it with a custom control |
 | Sidebar (iPad, Mac) | Many sections or a deep hierarchy | See `ipad-mac-watch.md` |
@@ -34,7 +34,7 @@ Recent OS releases changed how the tab bar and toolbars look (floating bar, sear
 ## 4. Alerts, confirmations and menus
 
 | Need | Use |
-|---|---|
+| --- | --- |
 | Important news that needs a decision | Alert, with a short title and one or two buttons |
 | Choose among actions for something the user just picked | Confirmation dialog (action sheet on iPhone, popover on iPad) |
 | Secondary actions on an item | Context menu (long press), plus a visible route to the same action |

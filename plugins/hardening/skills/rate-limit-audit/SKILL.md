@@ -12,6 +12,7 @@ A rate limiter that's configured but never tested is a rate limiter that might n
 ## Workflow
 
 1. **Inventory every endpoint in scope** — grep the App Router for candidates:
+
    ```bash
    # Paid-API-calling routes
    grep -rl "anthropic\|generateText\|streamText\|@ai-sdk" app/api
@@ -21,12 +22,13 @@ A rate limiter that's configured but never tested is a rate limiter that might n
    # Auth-adjacent routes
    grep -rl "signIn\|signUp\|reset-password\|verify-otp\|magic-link" app/api
    ```
+
    Also search files marked `'use server'` — server actions call paid APIs and run auth flows too, and they're reachable by a direct POST, so they need the same limiter as the route handlers. Build a table: route path or server action, category (LLM / email / SMS / auth), current limiter (none / found), limiter library used.
 
 2. **Recommend defaults per endpoint class** (starting points — tune to actual cost/abuse profile):
 
    | Class | Suggested limit | Key |
-   |---|---|---|
+   | --- | --- | --- |
    | LLM chat/completion endpoint | 20 req / 10 min per user | user id (fallback IP if anonymous) |
    | LLM endpoint, anonymous/free tier | 5 req / 10 min | IP |
    | Email send (transactional) | 10 / hour per recipient | recipient email + IP |
@@ -37,6 +39,7 @@ A rate limiter that's configured but never tested is a rate limiter that might n
    | Signup | 10 / hour | IP |
 
 3. **Verify implementation** — for Next.js on Render (no built-in edge rate-limit infra like Vercel's), the common pattern is a Postgres- or Redis-backed limiter. The check and the increment must be one atomic statement — a count-then-insert lets concurrent requests all read the same count and all pass:
+
    ```ts
    // lib/rate-limit.ts — fixed window over Postgres, one atomic upsert, no extra infra needed
    // table: rate_limit(key text, window_start bigint, count int, primary key (key, window_start))
@@ -50,19 +53,23 @@ A rate limiter that's configured but never tested is a rate limiter that might n
      return { allowed: count <= limit, retryAfter: windowStart + windowSeconds - now };
    }
    ```
+
    `INSERT ... ON CONFLICT DO UPDATE` guarantees an atomic insert-or-update outcome ([PostgreSQL: INSERT](https://www.postgresql.org/docs/current/sql-insert.html)). Delete expired windows on a schedule.
    In the route handler:
+
    ```ts
    const { allowed, retryAfter } = await checkRateLimit(`llm:${userId}`, 20, 600);
    if (!allowed) {
      return new Response('Too many requests', { status: 429, headers: { 'Retry-After': String(retryAfter) } });
    }
    ```
+
    A fixed window can admit up to 2x the limit at a boundary: `limit` requests at the end of one window plus `limit` at the start of the next. Upstash lists this as the fixed window's main weakness ([Upstash Ratelimit: algorithms](https://upstash.com/docs/redis/sdks/ratelimit-ts/algorithms)); use a sliding window where that matters. If Redis (Upstash) is already in the stack for a given project, prefer it over the Postgres table for lower latency (`@upstash/ratelimit` with `Ratelimit.slidingWindow(limit, "10 m")`) — but don't add a new Redis dependency solely for rate limiting on a low-traffic route.
 
    **Key extraction for IP-keyed limits** — take the client IP from a header your own trusted proxy or host sets, as your host documents it, never the leftmost `X-Forwarded-For` value. The client can send its own `X-Forwarded-For`, and proxies append to it, so the leftmost entry is attacker-controlled; rotating it gives a fresh bucket on every request. MDN: security uses such as rate limiting "_must only_ use IP addresses added by a trusted proxy" ([MDN: X-Forwarded-For](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Forwarded-For)).
 
 4. **Actually test it with burst requests, sequential and concurrent** — this is the non-negotiable step. Run it in bash, not zsh: `export -f` is a bash feature.
+
    ```bash
    #!/usr/bin/env bash
    URL=https://staging.example.com/api/chat
@@ -76,6 +83,7 @@ A rate limiter that's configured but never tested is a rate limiter that might n
    # Concurrent: 25 at once, after the window resets — catches count-then-insert races
    seq 1 25 | xargs -P 25 -I{} bash -c send | sort | uniq -c
    ```
+
    Expected output for each run: 20 lines of `200`, 5 lines of `429`. More than 40 `200`s (2x the limit) means the limiter is not working — investigate before shipping, don't assume the code is correct because it compiles. Between 21 and 40 `200`s, rerun and check whether the run crossed a window boundary: a fixed window can admit up to 2x the limit there (see above). If a run that stays inside one window still lets more than 20 through, the limiter is broken. A sequential run alone can pass while the concurrent run shows the race.
 
 5. **Test the auth-lockout case specifically** — brute-force a login endpoint with a wrong password 6+ times, confirm the 6th+ attempt returns 429 (or an account-lock message) rather than a normal "wrong password" 401 indistinguishable from the first attempt.

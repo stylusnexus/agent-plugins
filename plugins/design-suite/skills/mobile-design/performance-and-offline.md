@@ -5,6 +5,7 @@ Treat connection and CPU as unknown until measured. Do not claim audience networ
 ## 1. Slow network and offline states
 
 Design these explicitly (the ui-ux skill holds the full state list):
+
 - Slow: show skeletons or the stable shape of the final layout; keep headline content and primary action usable before secondary content loads; show progress for operations beyond about 1 s (recommended).
 - Offline: detect connectivity loss (`navigator.onLine` is a hint, not proof; confirm with failed requests), show a persistent, non-modal indicator, and say what still works.
 - Reading: keep already-loaded content visible and usable offline. Mark it with its age.
@@ -37,6 +38,7 @@ Design these explicitly (the ui-ux skill holds the full state list):
 ## 4. Avoiding layout shift
 
 Core Web Vitals "good" Cumulative Layout Shift is 0.1 or less.
+
 - Reserve space for images, embeds, ads, banners and late-loading components.
 - Skeletons match final dimensions.
 - Insert new content above the viewport only on user action; do not push content the user is reading or about to tap.

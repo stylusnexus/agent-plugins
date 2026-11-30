@@ -20,7 +20,7 @@ Part of the [product-strategy](../../README.md) pack.
 Example output, invented data (fictional product). Each diagram starts from a small table with stable IDs and a status on each row. The diagram, the table, and the analysis all use the same IDs.
 
 | ID | Statement | Status | Evidence / date | Implication |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | S1 | Collectors with 20+ plants are the segment | choice | 40 beta users, 2026-05 | room features come first |
 | A1 | Room-by-room view cuts missed waterings | hypothesis | none yet | test E1 |
 | C1.2 | Species care content | unknown | not assessed | do not plot as zero |

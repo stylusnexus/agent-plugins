@@ -40,7 +40,7 @@ The council shines when there's genuine uncertainty and the cost of a bad call i
 Each advisor thinks from a different angle. They're not job titles or personas — they're thinking styles that naturally create tension with each other.
 
 | # | Advisor | Lens | One-line job |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1 | The Contrarian | Downside | Find what's wrong, what's missing, what will fail |
 | 2 | The First Principles Thinker | Reframe | Strip assumptions and ask if you're solving the right problem |
 | 3 | The Expansionist | Upside | Find what could be bigger and what's being undervalued |

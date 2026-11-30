@@ -84,6 +84,7 @@ bash ${CLAUDE_SKILL_DIR}/scripts/setup-token.sh fill
 ```
 
 Status codes:
+
 - `AGENT_BROWSER_MISSING:<version>` — agent-browser is not installed. Ask the user
   before installing anything. If they agree, they (or you, with their go-ahead) run
   `bun install -g agent-browser@<version>` with that exact version, never `@latest`;
@@ -110,6 +111,7 @@ bash ${CLAUDE_SKILL_DIR}/scripts/setup-token.sh capture
 This polls until the token appears on the page, clicks the Copy button, reads from clipboard, and clears clipboard. In `~/.npmrc` it replaces only the `//registry.npmjs.org/:_authToken=` line (or adds it), keeps every other line, and sets the file to owner-only (`chmod 600`). The token never appears in terminal output.
 
 Status codes:
+
 - `TOKEN_SAVED` — success, retry publish
 - `CAPTURE_TIMEOUT` — the token never reached the clipboard. Never ask the user to paste the token into the chat. Tell them: "Click **Copy** next to the new token in Chrome, then run this in your own terminal: `bash <this skill's directory>/scripts/setup-token.sh from-clipboard`" (give the absolute path). It reads the clipboard, saves the token the same way, clears the clipboard, and prints `TOKEN_SAVED`, or `NO_TOKEN_IN_CLIPBOARD` if the clipboard does not hold an `npm_` token. Wait for them to say it saved, then retry publish.
 

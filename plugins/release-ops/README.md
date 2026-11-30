@@ -7,7 +7,7 @@ Ten skills for getting a release out the door and keeping it running — decidin
 ## The skills
 
 | Skill | Use it when |
-|---|---|
+| --- | --- |
 | `version-check` | You need to decide the next version. Reads the commits since the last tag and recommends major, minor, or patch, with the reasoning. |
 | `pr-wait` | A PR is open and you want to block on CI rather than watch it, optionally merging when checks pass. |
 | `the-waiting` | CI is running and you want to know how long is really left, or why a run is still pending. Estimates each job from its own history, spots runs stuck behind a cancelled one, and suggests something small to do meanwhile. Named for Tom Petty's "The Waiting", because it is the hardest part. |
@@ -24,7 +24,7 @@ Ten skills for getting a release out the door and keeping it running — decidin
 ## Rule ownership
 
 | Skill | Owns |
-|---|---|
+| --- | --- |
 | `version-check` | Deciding *what* the next version should be |
 | `pr-wait` | Waiting on CI for an open PR, and merging on green |
 | `the-waiting` | Explaining a wait: time left, stuck runs, and what to do meanwhile. Never cancels, reruns, or merges |
@@ -56,7 +56,7 @@ For repository activity summaries — what shipped, what's open, CI health — u
 <summary>Compatibility at a glance</summary>
 
 | Skill | Claude Code | Claude app | Codex | ChatGPT | Other agents |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | customer-support-triage | ✔ | ◐ | ✔ | ◐ | ✔ |
 | dependency-upgrade | ✔ | ✖ | ✔ | ✖ | ✔ |
 | incident-response | ✔ | ◐ | ✔ | ◐ | ✔ |
@@ -232,7 +232,7 @@ This also edits package.json and creates a git commit and tag. Go ahead?
 The scripts print a status code; the agent reads it and tells you what happens next.
 
 | Script prints | What the agent does |
-|---|---|
+| --- | --- |
 | `CONFIRM_PUSH` | Shows what it will commit and push, and waits for your yes |
 | `DIRTY_TREE` | Lists tracked files with uncommitted changes and asks what to do; nothing is pushed or published until the tree is clean |
 | `CONFIRM_PUBLISH:<package>:<version>` | Asks you to approve the publish before anything goes to npm |
@@ -292,7 +292,7 @@ Gaps: 3. Set the health check path first.
 **Skip it when:** The problem is a slow build or a failing test on your laptop.
 
 | Level | Definition | Response time |
-|---|---|---|
+| --- | --- | --- |
 | S1 | Full outage, data loss risk, or payment/auth broken | Immediate, drop everything |
 | S2 | Major feature broken, some users affected, no data risk | Within the hour |
 | S3 | Minor bug, cosmetic, workaround exists | Next business day |
@@ -428,7 +428,7 @@ Safe to ship now: routing. Needs a test pass first: batch.
 
 ### Claude Code
 
-```
+```text
 /plugin marketplace add stylusnexus/agent-plugins
 /plugin install release-ops@stylus-nexus
 ```
@@ -437,7 +437,7 @@ Skills are namespaced: `/release-ops:npm-publish`.
 
 ### Codex
 
-```
+```text
 codex plugin marketplace add stylusnexus/agent-plugins
 codex plugin add release-ops@stylus-nexus
 ```

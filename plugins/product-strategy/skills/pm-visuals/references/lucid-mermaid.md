@@ -1,9 +1,11 @@
 # Lucid and Mermaid
 
 ## Default: Mermaid
+
 Mermaid is the default for diagrams in this plugin. It's plain text, needs no external connector, and renders anywhere the host supports it. Use it for the static relationship diagrams — capability hierarchies, activity systems, decision flows — referenced elsewhere in `pm-visuals`.
 
 ## Optional: Lucid connector
+
 Some hosts have a Lucid connector configured (Lucidchart for structured diagrams, Lucidspark for workshop boards). When one is available and the request calls for an editable cloud diagram, or a workshop-board layout Mermaid can't represent (multi-panel boards, sticky notes, dot voting), use it for that request instead of Mermaid. Never assume the connector exists on a given host, and don't silently substitute a static Mermaid diagram when the user specifically asked for an editable board.
 
 1. Read the relevant PM analysis, and any document already being edited, before touching the connector. Keep evidence IDs and unknowns visible in whatever gets produced.
@@ -14,6 +16,7 @@ Some hosts have a Lucid connector configured (Lucidchart for structured diagrams
 6. If the connector is absent, unauthorized, or fails, say so plainly and deliver Mermaid — or offline HTML/SVG for layouts Mermaid can't express — plus the evidence table instead. State clearly whether a diagram was actually rendered or only produced as source.
 
 ## PESTLE/PESTEL workshop board
+
 Lay the six categories out as two rows of three: Political / Economic / Social on the first row, Technological / Legal / Environmental on the second (PESTLE and PESTEL cover the same six categories, ordered differently by acronym only). Give each category a labeled container with discrete, addable notes; add an optional dot-voting legend only if the tool supports it. Size the board to the actual content rather than inventing notes to fill space.
 
 Each note needs an ID, one external signal, an evidence status, and a short implication; keep source/date, geography, horizon, exposure mechanism, uncertainty, and proposed response in a companion table keyed by that ID. Any placeholder note must say it's a prompt, not a finding.

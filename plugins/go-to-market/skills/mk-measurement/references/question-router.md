@@ -4,7 +4,7 @@ Two decisions, in order: what kind of question is this, and once you know the an
 
 ## Route the question first
 
-Gartner's analytics maturity model names four types of question, and each needs a different kind of answer (Source: Gartner's model, as described in Digital.ai, "IT Decision-Making Through the Lens of Gartner's Analytics Maturity Model," https://digital.ai/catalyst-blog/it-decision-making-through-the-lens-of-gartners-analytics-maturity-model/ — Gartner's own site returns 403 to a direct fetch):
+Gartner's analytics maturity model names four types of question, and each needs a different kind of answer (Source: Gartner's model, as described in Digital.ai, "IT Decision-Making Through the Lens of Gartner's Analytics Maturity Model," <https://digital.ai/catalyst-blog/it-decision-making-through-the-lens-of-gartners-analytics-maturity-model/> — Gartner's own site returns 403 to a direct fetch):
 
 - **Descriptive — what happened.** "How many signups did we get last week?" Answered by reading the number, not by testing anything.
 - **Diagnostic — why it happened.** "Why did signups drop?" Answered by segmenting the descriptive number (by channel, by day, by cohort) until the drop traces to something specific.

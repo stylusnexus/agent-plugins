@@ -20,7 +20,7 @@ Part of the [product-strategy](../../README.md) pack.
 Example output, invented data (fictional product). A baseline nobody has measured is marked unknown, not guessed.
 
 | Objective: collectors keep every plant on schedule (Q3) | Type | Baseline | Target | Status |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | KR1 Share of active collectors with 2+ rooms set up | outcome | 31 of 40 (beta) | 60% of new users | provisional |
 | KR2 Missed waterings per collector per month | outcome | unknown | measure first | instrument by week 2 |
 | KR3 Reminder delivered within 1 hour of due time | input | 92% | 99% | provisional |

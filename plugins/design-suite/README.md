@@ -9,7 +9,7 @@ These are AI review perspectives. They inspect your real interface and return sp
 ## The skills
 
 | Skill | Use it when |
-|---|---|
+| --- | --- |
 | `ui-ux` | You are designing or reviewing a flow, screen, form, or state, or want a design brief or an implementation handoff. The entry point: it frames the user task, then routes to the skills below. |
 | `interface-polish` | A screen works but looks uneven: spacing, radii, shadows, type, colour, dark mode, motion, or missing hover, focus, loading, empty and error states. |
 | `art-direction` | A page or screen looks generic, templated or "AI-made", or you are building a landing page, portfolio, product page or app screen and want a deliberate look: it deals researched directions, enforces a no-slop house style and checks the result in a real browser. |
@@ -32,7 +32,7 @@ The `ux-review` skill in the [`ship-pipeline`](../ship-pipeline) pack rates scre
 `ui-ux` owns the task, the flow and the order of work. Each other skill owns one concern and defers the rest.
 
 | Skill | Owns |
-|---|---|
+| --- | --- |
 | `ui-ux` | The user task, flow and full state set, the heuristic review, the design brief, and the handoff, plus ethics and consent review (design-level, not legal advice) and attention and trust checks |
 | `interface-polish` | Visual detail: spacing scale, radii, shadows, type, colour tokens, motion, and the state matrix, plus design-system audit and token discipline. Report-only unless asked to implement |
 | `art-direction` | The visual idea and look of a page or screen: the chosen direction, type system, palette, photographs, section blueprints, the browser inspection and look-and-fix loop, a source lint whose rules can be waived with a recorded reason, and a redesign check that the new page kept the old page's links, forms and fields, with an up-front warning on framework pages whose click handlers it cannot see |
@@ -55,7 +55,7 @@ No skill publishes, merges, deploys, or contacts users. Plans, reviews and propo
 Each skill keeps its core in `SKILL.md` and opens reference files only when a question needs them. These are the checks added beyond the core, grouped by skill.
 
 | Skill | Deeper checks it can run |
-|---|---|
+| --- | --- |
 | `ui-ux` | **Ethics and consent review** (design-level, not legal advice): total cost before the last step, guest checkout, cancelling as easy as signing up, optional extras off by default, reject as prominent as accept on cookie banners, a stated purpose and retention period for every form field, self-service view and delete, consent that is specific and as easy to withdraw as to give, permissions asked at the moment of use. **Attention and trust:** a five-second test, a first-click test, an attention budget per screen, a "what moved" cue after a redesign, and a named fear answered beside each action. |
 | `dashboard-design` | **Chart integrity** for dashboards, analysis and reports: each chart tagged ugly, misleading or wrong; the chart chosen by the message; bars and areas that start at zero; categories sorted by value; error bars that say what they show; smoothing that is disclosed; overplotting handled; palettes that work for colour-blind readers; a caption that states the claim; vector or PNG export, never JPEG. |
 | `interface-polish` | **Design-system audit:** an inventory grouped by the job each element does, duplicate counts, names that survive a restyle, a rule that a pattern is added on its second real use, an exception log, principles ranked and pinned to real screens, a named owner. **Token and motion discipline:** breakpoints that change a few tokens, one declared set of motion durations, lists derived from the data, every status handled with a loud fallback. |
@@ -73,7 +73,7 @@ The ethics and design-system checks also have read-only agents: `ethics-reviewer
 <summary>Compatibility at a glance</summary>
 
 | Skill | Claude Code | Claude app | Codex | ChatGPT | Other agents |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | accessibility-review | ✔ | ◐ | ✔ | ◐ | ✔ |
 | android-platform-design | ✔ | ✔ | ✔ | ✔ | ✔ |
 | apple-platform-design | ✔ | ✔ | ✔ | ✔ | ✔ |
@@ -402,7 +402,7 @@ Needs real users: a 5-participant tree test of the new labels. Results: MISSING 
 
 ### Claude Code
 
-```
+```text
 /plugin marketplace add stylusnexus/agent-plugins
 /plugin install design-suite@stylus-nexus
 ```
@@ -411,7 +411,7 @@ Skills are namespaced: `/design-suite:ui-ux`. The twelve agents install with the
 
 ### Codex
 
-```
+```text
 codex plugin marketplace add stylusnexus/agent-plugins
 codex plugin add design-suite@stylus-nexus
 ```
@@ -420,7 +420,7 @@ In Codex, type `$` and a skill name to use it (`$design-suite:ui-ux`; Codex pref
 
 The Codex agents are separate files, not part of the plugin install. Copy them once:
 
-```
+```text
 git clone --depth 1 https://github.com/stylusnexus/agent-plugins
 mkdir -p ~/.codex/agents
 cp agent-plugins/plugins/design-suite/codex-agents/*.toml ~/.codex/agents/

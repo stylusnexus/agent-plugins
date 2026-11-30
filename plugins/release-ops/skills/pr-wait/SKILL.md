@@ -52,7 +52,7 @@ Monitor GitHub PR CI checks and wait for them to complete. Optionally auto-merge
 
 **FIRST**: Check if the first argument is `--help`, `-h`, or `help`. If so, display usage and exit:
 
-```
+```text
 pr-wait - Monitor GitHub PR CI checks and optionally auto-merge
 
 Usage:
@@ -114,7 +114,7 @@ Validate that pr_number is provided and is numeric.
 
 ## Output Format
 
-```
+```text
 Monitoring PR #172 CI checks...
 Check interval: 60s | Max wait: 20 minutes | Auto-merge: enabled
 

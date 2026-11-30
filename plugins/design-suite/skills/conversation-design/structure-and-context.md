@@ -7,7 +7,7 @@ Rules for what the bot says, how it asks, and what it remembers. Each rule has a
 Review each reply against these. Mark failures with the line and the reason.
 
 | Check | Fail example | Check by |
-|---|---|---|
+| --- | --- | --- |
 | True | Promises an action the bot cannot do ("I've cancelled it" when it only filed a request) | Compare each claim with what the back end really did |
 | Only as long as needed | Three sentences before the answer | Delete the first sentence; if nothing is lost, it was padding |
 | Relevant | Offers a tip unrelated to the user's last message | Ask: does this serve the goal stated in this flow? |
@@ -44,7 +44,7 @@ The opener should depend on where the user came from (a product page, an order p
 ## 7. Context carry-over
 
 | Rule | Check |
-|---|---|
+| --- | --- |
 | For intent and slot bots: keep the last 1 to 3 turns of key details (recommended range). For language-model assistants, state what is kept and when it is cut or summarised (MISSING INFORMATION if unknown) | Ask "How much is it?" after naming an item; the bot answers about that item |
 | Resolve pronouns to the last named thing | Say "change it to Friday"; "it" binds to the last order or booking, or the bot asks which |
 | Set a timeout and announce it | After the idle limit, the bot says it no longer holds the earlier details instead of guessing |

@@ -29,11 +29,13 @@ Not for: reviewing an existing implementation line by line (that is `review-slop
 1. **Scope in one paragraph.** Name the feature, the assets it touches (user data, credentials, money, model access, reputation), and the actors: anonymous visitor, authenticated user, another tenant, an insider, a compromised dependency, an automated agent. Keep the asset list honest: "the Anthropic API bill" is an asset.
 
 2. **Draw the boundaries.** List every point where data moves between trust levels, and give each an ID (B1, B2, ...). With a spec and no code, read the spec's stories and implementation notes and extract the crossings from the prose: who uploads, who receives, which external services are called, which actions a non-owner can trigger. With code, list the source directories first (`git ls-files | cut -d/ -f1 | sort -u`) and search them for the usual crossings:
+
    ```bash
    # inputs: request handlers, uploads, webhooks, outbound calls, LLM and tool output
    grep -rnE "req\.(body|query|params|json|formData)|request\.(json|formData)|searchParams|multipart|params\.|await .*\.json\(\)" --include='*.js' --include='*.mjs' --include='*.ts' --include='*.tsx' --include='*.py' --include='*.rb' --include='*.go' --exclude-dir=node_modules --exclude-dir=.git .
    grep -rnE "webhook|fetch\(|axios|generateText|streamText|tool\(|sendEmail|s3|putObject" --include='*.js' --include='*.mjs' --include='*.ts' --include='*.tsx' --include='*.py' --include='*.rb' --include='*.go' --exclude-dir=node_modules --exclude-dir=.git .
    ```
+
    Each crossing becomes a boundary. Common ones: browser to API, API to database, API to third-party service, third-party to webhook endpoint, retrieved content to LLM prompt, LLM output to tool call or rendered HTML.
 
 3. **Enumerate threats per boundary with STRIDE.** For each row ask six questions: can someone spoof an identity, tamper with data in flight or at rest, repudiate an action (no audit trail), cause information disclosure, deny service (or run up a bill), or elevate privilege. Write only the threats that are plausible for that boundary; a row with "none" is a legitimate answer when stated.
@@ -43,7 +45,7 @@ Not for: reviewing an existing implementation line by line (that is `review-slop
 5. **Assign a control and an owner skill.** Every threat gets a concrete control, or an explicit accepted risk with a reason and an approver. A blocking threat cannot be accepted by the modeler; if no control is known, or the spec leaves the control undecided (for example whether links need login), its status is OPEN-BLOCKS with the decision that is needed. Map controls to the sibling gate that verifies them:
 
    | Threat class | Control | Verified by |
-   |---|---|---|
+   | --- | --- | --- |
    | Abuse of a paid or auth endpoint | Rate limit keyed on the right dimension | `rate-limit-audit` |
    | Spoofed or over-scoped identity | Per-route authorization, session config | `auth-hardening` |
    | Forged or replayed external event | Signature check, idempotency key | `webhook-reliability` |
@@ -61,7 +63,7 @@ Not for: reviewing an existing implementation line by line (that is `review-slop
 
 A table with these columns:
 
-```
+```text
 | # | Boundary | Actor | Threat (STRIDE letter) | Likelihood | Impact | Control | Verified by | Status |
 ```
 

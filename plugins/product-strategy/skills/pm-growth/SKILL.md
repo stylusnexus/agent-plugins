@@ -8,6 +8,7 @@ description: "This skill should be used when the user asks for product growth, a
 Read [shared principles](references/principles.md) before applying this workflow independently. Use only the sections needed for the current decision.
 
 ## Workflow
+
 1. Establish what growth means for this product and its mission: sustained valuable use, revenue, adoption, contributions, reach, or another appropriate outcome. Do not impose commercial scale on a personal or community tool.
 2. Diagnose the current constraint with evidence across acquisition, activation, retention, referral, and monetization where applicable. Define each event and cohort. For a new product, label the proposed funnel and constraint as hypotheses.
 3. Connect growth to where to play, how to win, and the value proposition. Identify the intended segment, first useful experience, recurring reason to return, buying/adoption process, and plausible distribution channels.
@@ -19,13 +20,16 @@ For each candidate marketing channel (for example search/content, social/communi
 8. Protect product value and user trust. Do not use deceptive urgency, manipulative consent, involuntary invitations, or spam as growth tactics. Planning does not authorize advertising spend, outreach, publication, pricing changes, or production experiments.
 
 ## Output
+
 - Growth objective, current constraint, and evidence status.
 - Recommended motion/channel or loop, alternatives, and trade-offs.
 - Value/retention logic and economic assumptions.
 - Prioritized experiments, metrics/guardrails, and next review decision.
 
 ## Teach while working
+
 Explain the relevant difference between acquisition and retained value, or between a funnel and a loop, using the proposed product behavior. Tie growth to the product strategy rather than a separate list of promotional ideas.
 
 ## Adaptable prompt
+
 “Identify the most plausible growth constraint for this product using the available evidence. Compare suitable growth motions and loops, connect them to customer value and strategy, and recommend small tests with clear measures and economics. Label untested assumptions and avoid unsupported growth forecasts.”

@@ -5,6 +5,7 @@ The central rule: missing data must never look healthy. Absence of a signal is n
 ## 1. Provenance and freshness on every external signal
 
 Show, or make reachable in one step:
+
 - Source: which system provides it (and which team or service owns it).
 - Retrieved at: when the dashboard last got it, as absolute time plus relative ("2026-10-21 09:14, 3 h ago"). Show the time zone, or use local time and say so.
 - As of: when the underlying fact was true, if different from retrieval time.
@@ -17,7 +18,7 @@ Keep this quiet when fresh (small, secondary text) and loud when not. Do not mak
 Define each state per signal. Every signal needs a visible representation for each row.
 
 | State | Meaning | Display | Never |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Loading | request in flight, no value yet | stable placeholder of final shape | show zero or a previous value as current |
 | Normal / confirmed clear | source reported recently and shows no issue | value plus freshness | |
 | Empty (valid) | source reported and there is genuinely nothing | explicit "None" with freshness | blank space |

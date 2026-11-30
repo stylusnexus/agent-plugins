@@ -16,7 +16,7 @@ The rule that governs everything: **a published skill must not assume our conven
 
 ## Layout
 
-```
+```text
 agent-plugins/
 ├── .claude-plugin/marketplace.json    # Claude index
 ├── .agents/plugins/marketplace.json   # Codex index
@@ -32,7 +32,7 @@ Packs may either live in-repo under `plugins/` or in their own repository pinned
 ### Verified manifest contracts
 
 | Host | Index | Source form |
-|---|---|---|
+| --- | --- | --- |
 | Claude Code | `.claude-plugin/marketplace.json` | `"source": "./plugins/<pack>"` |
 | Codex | `.agents/plugins/marketplace.json` | `{"source": "local", "path": "./plugins/<pack>"}` — must start `./` and stay inside the marketplace root |
 | Skills CLI | reads `.claude-plugin/marketplace.json` | discovers `plugins/<pack>/skills/<name>/SKILL.md` |
@@ -80,7 +80,7 @@ npx skills add . --list                    # confirm discovery + descriptions
 ## Packs
 
 | Pack | Status | Contents |
-|---|---|---|
+| --- | --- | --- |
 | **ship-pipeline** | shipped | `start-issue`, `db-truth`, `prove-it`, `review-merge-pipeline`, `deploy`, `db-migration-safety`, `backup-verify` |
 | Reporting & Comms | candidate | Output-readability skills — visual plans, recaps, writing clarity |
 | Codebase Intelligence | candidate | Codebase health, architecture scanning, docs-grounding |

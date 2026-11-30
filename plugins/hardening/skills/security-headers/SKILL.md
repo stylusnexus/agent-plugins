@@ -16,11 +16,13 @@ Status words used throughout: **PASS** (seen in a live response), **FAIL** (seen
 ## Workflow
 
 1. **Capture the deployed response.** Find the real origin (deploy config, README, environment settings), one real page, one real API route, and one real static asset (read its name from the page source). Set `ORIGIN`, `PAGE`, `API`, and `ASSET` to those, then:
+
    ```bash
    for url in "$ORIGIN$PAGE" "$ORIGIN$API" "$ORIGIN$ASSET"; do
      echo "== $url"; curl -sSI "$url" | tr -d '\r' | grep -iE '^(content-security-policy|strict-transport|x-frame|x-content-type|referrer-policy|permissions-policy|cache-control|access-control-|set-cookie|server|x-powered-by)'
    done
    ```
+
    For authenticated API responses, repeat the API request with a session cookie from a test account (`curl -sSI -H "Cookie: $TEST_COOKIE"`); never a real user's cookie. Save the raw output; it is the before-evidence.
 
    **No deployed origin yet?** Run in static mode: read the config (step 3), report every header as FAIL or UNVERIFIED, and state that launch readiness cannot be PASS until a staging capture exists. A locally started production build (`next start`, `npm run preview`) is supplemental evidence only: label it "local, not deployed", because the host or CDN will add, remove, or override headers.
@@ -28,7 +30,7 @@ Status words used throughout: **PASS** (seen in a live response), **FAIL** (seen
 2. **Score each header against the baseline.**
 
    | Header | Baseline | Fail if |
-   |---|---|---|
+   | --- | --- | --- |
    | `Strict-Transport-Security` | `max-age=31536000; includeSubDomains` (add `preload` only once every subdomain is HTTPS) | missing, or `max-age` under 6 months |
    | `Content-Security-Policy` | `default-src 'self'`; explicit `script-src`, `connect-src`, `img-src`, `frame-ancestors 'none'`, `base-uri 'self'`, `form-action 'self'`; nonces or hashes for inline scripts | missing, `script-src` contains `'unsafe-inline'` or a bare scheme or `*`, `img-src *`, or enforcing CSP never reached (see step 4) |
    | `X-Frame-Options` | `DENY` (or `SAMEORIGIN` if the app embeds itself) | missing and CSP has no `frame-ancestors` |
@@ -39,11 +41,13 @@ Status words used throughout: **PASS** (seen in a live response), **FAIL** (seen
    | `Server`, `X-Powered-By` | absent (for example `poweredByHeader: false`) | present with a version string; a bare framework name is a low-severity finding |
 
 3. **Find the owning layer for each header.** Headers can be set in the framework, middleware, route handlers, the platform, a CDN, or a proxy; two layers setting the same header produce duplicates or a silent override. Search the whole repo for every header name in the table, not a fixed file list:
+
    ```bash
    grep -rniE "content-security-policy|frame-ancestors|x-frame-options|strict-transport|x-content-type|referrer-policy|permissions-policy|access-control-|poweredByHeader|headers\.set|setHeader|headers\(\)" \
      --include='*.js' --include='*.mjs' --include='*.cjs' --include='*.ts' --include='*.tsx' --include='*.json' --include='*.toml' --include='*.yaml' --include='*.yml' --include='*.conf' --include=Caddyfile --include=_headers \
      --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=.git .
    ```
+
    Every file in the output is a candidate owner. If the same header appears in two files with different values, that is a conflict to resolve before anything else.
    Pick **one** owner per header and record it. Prefer the layer closest to the app (framework config or middleware) so headers travel with the code and survive a hosting change.
 

@@ -8,6 +8,7 @@ description: "This skill should be used when the user asks for business capabili
 Read [shared principles](references/principles.md) before applying this workflow independently. Use the smallest map that supports the decision; a solo project does not need enterprise ceremony.
 
 ## Define the right thing
+
 Treat a business capability as a stable ability the business or project needs to achieve an outcome: **what it can do**, independent of its current implementation. Use clear noun-based names such as Customer Onboarding or Content Curation. Describe the ability in one sentence with explicit boundaries.
 
 Distinguish a capability from a process (how work flows), a team (who performs it), a software application (what supports it), and a feature (a particular solution). Map those as supporting relationships; do not reproduce the org chart or application inventory as the capability map. For example, Customer Onboarding is an ability; verifying an account is a process step; Customer Success is a team; a CRM is software. Capability ownership does not imply one team performs all the work.
@@ -15,6 +16,7 @@ Distinguish a capability from a process (how work flows), a team (who performs i
 Support commercial products, internal tools, community projects, and personal software. Define the business or project boundary first. Do not mistake the customer's desired outcome for an ability the provider must possess; show their relationship.
 
 ## Workflow
+
 1. Establish the decision, scope, mission/aspiration, accepted strategic choices, target users, desired outcomes, and constraints. Inspect existing maps and project evidence before inventing a taxonomy. Label candidate capabilities as proposed until their relevance and boundaries are checked.
 2. Build a compact L1/L2 hierarchy. Use L1 for broad abilities and L2 for meaningful subdivisions. Give each a stable ID, name, definition, included/excluded scope, and parent where applicable. Keep levels at comparable granularity. Prefer two levels; add L3 only when a concrete decision requires it. Avoid duplicate abilities; represent cross-cutting relationships explicitly rather than copying a capability under multiple parents.
 3. Validate coverage against the strategic choices and end-to-end customer outcomes. Identify missing abilities, overlapping definitions, and unclear ownership. Check both differentiating and essential supporting capabilities; generic industry maps are starting hypotheses, not evidence of need.
@@ -28,7 +30,7 @@ Support commercial products, internal tools, community projects, and personal so
 ## Suggested local maturity rubric
 
 | State | Meaning | Evidence to seek |
-|---|---|---|
+| --- | --- | --- |
 | Unknown | Insufficient evidence to assess | Identify the missing observation or owner |
 | Absent | Evidence shows the ability is unavailable within scope | Failed or unavailable outcome, verified boundary |
 | Ad hoc | The outcome is possible through inconsistent or individual effort | Concrete examples and observed limitations |
@@ -39,7 +41,9 @@ Support commercial products, internal tools, community projects, and personal so
 Do not interpret absent documentation as an absent capability. Mark a partially supported assessment provisional and explain which dimension is uncertain. Choose sufficient target maturity for the strategy and constraints, rather than maximizing all scores. Define performance targets separately; maturity alone does not establish effectiveness or customer value.
 
 ## Deliver useful artifacts
+
 For a substantial assessment, provide:
+
 - Scope, decision, strategic references, evidence limits, and terminology.
 - L1/L2 map with stable IDs, definitions, boundaries, and supporting relationships.
 - Assessment table: capability ID, strategic role, current evidence/state, required target, gap, dependencies, and uncertainty.
@@ -49,12 +53,15 @@ For a substantial assessment, provide:
 Use a table or simple diagram when it clarifies the map. For a narrow question, answer directly with only the relevant capability slice. Keep project artifacts in the existing project documentation when writing is authorized; do not create global project memories.
 
 ## Teach while working
+
 Explain one distinction using the actual project: “Payment Collection is an ability; integrating a payment provider is one way to support it.” Show why the distinction matters: the capability can stay stable while teams, processes, or software change. Explain how an observed gap affects a chosen strategy before suggesting tools. Label illustrative examples clearly and avoid quizzes unless requested.
 
 When acting as a background specialist, return the map, evidence, recommendations, teaching notes, and focused questions to the parent. Keep interactive teaching and unresolved strategic decisions in the main conversation.
 
 ## Adaptable prompt
+
 “Map the business abilities this strategy requires at L1/L2. Define their boundaries, distinguish them from processes, teams, features, and applications, and assess current versus target ability using evidence. Preserve unknowns. Identify strategic gaps and dependencies, compare build/buy/partner or simpler alternatives, and connect recommended changes to measurable outcomes and the roadmap.”
 
 ## Source orientation
+
 The capability definition and restrained hierarchy align with [SAP LeanIX business capability modeling guidance](https://help.sap.com/docs/leanix/ea/business-capability-modeling-guidelines?locale=en-US). The workflow and rubric above are a practical synthesis, not a claim of compliance with or certification in an enterprise architecture standard. Read current primary guidance when a user requests a specific formal method.

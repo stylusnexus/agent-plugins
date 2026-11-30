@@ -38,7 +38,6 @@ therefore runs in local-files privacy mode by default. The hosted Plan MCP
 instructions below (create the recap on the connector and return its URL)
 apply only when the user explicitly asks to publish or share.
 
-
 # Visual Recap
 
 `/visual-recap` creates a visual plan built **from** a diff, not toward one. It

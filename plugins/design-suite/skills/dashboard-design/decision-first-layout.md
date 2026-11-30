@@ -5,7 +5,7 @@
 Before placing anything, write for each user:
 
 | Field | Example form | Status |
-|---|---|---|
+| --- | --- | --- |
 | Decision or question | "Is anything needing my action today?" | supplied or MISSING INFORMATION |
 | Cadence | each morning, per release, on alert | supplied or MISSING INFORMATION |
 | Action it leads to | open, approve, escalate, ignore | |
@@ -33,6 +33,7 @@ Rule: the first screen should let the user decide whether to go deeper, without 
 ## 4. How many top-level numbers
 
 Recommended: about 3 to 6 top-level summary numbers or statuses for a single user and cadence. This is a design guideline, not a measured limit; fewer is better when fewer answer the question. If more seem necessary, check whether:
+
 - some are for a different decision (split into another view or tab);
 - some duplicate each other (keep the one that drives action);
 - some only matter when abnormal (surface them only when abnormal, in the attention layer).
@@ -42,7 +43,7 @@ An aggregate "health score" is allowed only if its inputs and weights are visibl
 ## 5. Summary versus detail
 
 | Question | Summary shows | Detail shows |
-|---|---|---|
+| --- | --- | --- |
 | Is it OK? | status, one number, freshness | history, per-component breakdown |
 | Did it change? | delta with baseline | time series, events that explain it |
 | What do I do? | the next action link | the records, logs, owner |

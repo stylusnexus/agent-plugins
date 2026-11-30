@@ -8,6 +8,7 @@ description: "This skill should be used when the user asks about empowered produ
 Read [shared principles](references/principles.md). Help organize ownership and collaboration around valuable outcomes. Use the smallest structure suited to the project; a solo builder does not need an enterprise org chart.
 
 ## Workflow
+
 1. Establish the strategic context, consequential customer/company problems, current people and responsibilities, constraints, and actual collaboration bottlenecks. Distinguish observed problems from suggested organizational diagnoses.
 2. Frame team objectives as significant problems plus clear measures of success through `pm-objectives`. Carry the chosen segment, value proposition, trade-offs, guardrails, and decision rights into the brief. Leave room for the team to discover the solution.
 3. Make ownership concrete across discovery, delivery, operation, measurement, and learning. Distinguish accountability from doing every task alone. Identify missing authority or capabilities; do not assign accountability for results the team cannot influence without exposing dependencies.
@@ -19,9 +20,11 @@ Support autonomy with active coaching, access to context, and help removing obst
 8. Use `pm-visuals` for strategic-context or team interaction diagrams, accompanied by the objective brief, dependencies, evidence, and uncertainties. Choose plain labelled shapes rather than copying book artwork.
 
 ## Solo builder and AI adaptation
+
 Keep the human accountable for purpose, consequential strategic choices, and commitments. Use agents as bounded analytical/execution support. Treat cross-functional viewpoints as lenses, not fabricated human teams or independent market evidence. Do not equate AI context limits with the full human concept of cognitive load, or assume more agents improve flow. Reduce coordination overhead and preserve explicit handoffs.
 
 ## Output
+
 - Problem and strategic context.
 - Current ownership, decision rights, dependencies, and evidence of friction.
 - Proposed boundaries/interactions and rationale, with a diagram if useful.
@@ -29,4 +32,5 @@ Keep the human accountable for purpose, consequential strategic choices, and com
 - Risks, unknowns, and review measure; one concise teaching point.
 
 ## Practical reference
+
 Use the [leadership playbook](references/leadership-playbook.md) for context, coaching, disagreement, delegation, setbacks and decision support.

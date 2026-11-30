@@ -1,6 +1,6 @@
 # Running community as a flywheel, not a funnel
 
-A funnel treats community as a one-way pipe: push content in, hope some fraction converts, and stop producing anything the moment you stop pushing. HubSpot's flywheel model describes the alternative — a cycle that keeps turning under its own momentum because each stage feeds the next. HubSpot names three stages: **attract** ("using your expertise to create content and conversations that start meaningful relationships with the right people"), **engage** ("building lasting relationships with people by providing insights and solutions that align with their roadblocks and goals"), and **delight** ("providing an outstanding experience that adds real value, empowers people to reach their goals, and become promoters of your company") (HubSpot, "How the Flywheel Killed HubSpot's Funnel" — https://blog.hubspot.com/marketing/our-flywheel).
+A funnel treats community as a one-way pipe: push content in, hope some fraction converts, and stop producing anything the moment you stop pushing. HubSpot's flywheel model describes the alternative — a cycle that keeps turning under its own momentum because each stage feeds the next. HubSpot names three stages: **attract** ("using your expertise to create content and conversations that start meaningful relationships with the right people"), **engage** ("building lasting relationships with people by providing insights and solutions that align with their roadblocks and goals"), and **delight** ("providing an outstanding experience that adds real value, empowers people to reach their goals, and become promoters of your company") (HubSpot, "How the Flywheel Killed HubSpot's Funnel" — <https://blog.hubspot.com/marketing/our-flywheel>).
 
 ## Why the wheel keeps spinning
 
@@ -13,6 +13,7 @@ HubSpot's model also names what works against this: "friction kills flywheels." 
 ## Applying it to community work
 
 The three stages map onto the actual work this skill already tracks:
+
 - **Attract** is genuine participation before any promotion — answering questions, helping with someone else's problem, being visibly useful in the space per [hobby community](hobby-community.md) or [open-source community](opensource-community.md).
 - **Engage** is the follow-through: replying to every reply, actually fixing what gets reported, crediting contributors by name.
 - **Delight** is closing the loop well enough that the person who was helped tells someone else, unprompted — the only part of this cycle that can't be manufactured directly, only earned.

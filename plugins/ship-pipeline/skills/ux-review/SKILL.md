@@ -17,7 +17,7 @@ Read screenshots with the agent's image-reading tool for a UX analysis. Identifi
 
 ## Usage
 
-```
+```text
 /ux-review                     # Review all existing snapshots
 /ux-review --fresh             # Run visual tests first, then review
 /ux-review --diff              # Review only changed snapshots (git diff)
@@ -30,7 +30,7 @@ Read screenshots with the agent's image-reading tool for a UX analysis. Identifi
 
 When the user passes `--help` (or `help`, `-h`), display this summary and stop:
 
-```
+```text
 UX Review — AI-Powered Visual Analysis
 
 USAGE:  /ux-review [scope] [options]
@@ -57,9 +57,11 @@ OUTPUTS:
 ## Dependencies
 
 **axe-core** (optional but recommended for a11y scanning):
+
 ```bash
 node -e "require('@axe-core/playwright')" 2>/dev/null
 ```
+
 If missing: suggest `npm install -D @axe-core/playwright` for automated WCAG validation.
 
 ## Workflow
@@ -71,12 +73,14 @@ Run visual tests to capture current state (project-specific command — check th
 
 **If `--diff` flag is set:**
 Only review screenshots that changed since the last commit:
+
 ```bash
 git diff --name-only HEAD -- '*.png' | grep 'snapshots'
 ```
 
 **Otherwise:**
 Find all snapshot directories:
+
 ```bash
 find . -path '*-snapshots/*.png' -not -path './node_modules/*' | head -50
 ```
@@ -88,28 +92,33 @@ find . -path '*-snapshots/*.png' -not -path './node_modules/*' | head -50
 For each screenshot, use the Read tool to view the image, then evaluate against this checklist:
 
 #### Layout & Spacing
+
 - [ ] Content is properly centered/aligned
 - [ ] Consistent spacing between sections
 - [ ] No overlapping elements
 - [ ] Cards/panels are evenly sized
 
 #### Visual Hierarchy
+
 - [ ] Primary action is prominent
 - [ ] Section headers are distinguishable from body text
 - [ ] Important information is above the fold
 
 #### Consistency
+
 - [ ] Colors match the project's design system
 - [ ] Typography is consistent
 - [ ] Button and card styles are consistent across views
 
 #### Mobile Responsiveness (for screenshots with "mobile" in the file name, such as settings-mobile.png)
+
 - [ ] No horizontal scroll
 - [ ] Touch targets are at least 44px (Apple Human Interface Guidelines recommend 44x44pt; WCAG 2.2 SC 2.5.8 sets a 24x24 CSS px AA minimum)
 - [ ] Text is readable without zooming
 - [ ] Forms stack properly on narrow viewports
 
 #### Accessibility (a11y)
+
 - [ ] Sufficient color contrast (WCAG AA: 4.5:1 text, 3:1 large text — WCAG 2.2 SC 1.4.3)
 - [ ] Focus indicators visible on interactive elements
 - [ ] Form inputs have visible labels (not just placeholders)
@@ -128,7 +137,7 @@ Sources: [WCAG 2.2](https://www.w3.org/TR/WCAG22/) (SC 1.4.1 use of color, 1.4.3
 
 For each screenshot reviewed:
 
-```
+```text
 ## UX Review Report
 
 ### [screenshot-name.png]
@@ -142,6 +151,7 @@ For each screenshot reviewed:
 ```
 
 Severity levels:
+
 - **Critical**: Broken layout, unusable on mobile, accessibility violation
 - **Major**: Inconsistent spacing, unclear hierarchy, poor mobile UX
 - **Minor**: Slight misalignment, could-be-better contrast, polish items
@@ -167,13 +177,14 @@ When filing:
 3. Report each issue URL in the review output
 
 **Do NOT file issues for:**
+
 - 🟢 Good rated screenshots
 - Known, already-tracked issues (check existing GitHub issues first: `gh issue list --search "<keywords>" --state all`)
 - Platform-specific rendering differences
 
 ### Step 5: Summary
 
-```
+```text
 UX Review Complete:
 - Screenshots reviewed: N
 - 🟢 Good: N
@@ -190,7 +201,7 @@ User: `/ux-review tests/visual/__snapshots__/checkout-mobile.png`
 2. Findings: the "Place order" button is a low-contrast grey on white, the email field uses placeholder text instead of a label, and the promo-code row overflows to the right, causing horizontal scroll.
 3. Report:
 
-```
+```text
 ### checkout-mobile.png
 **Rating:** 🔴 Needs Fix
 

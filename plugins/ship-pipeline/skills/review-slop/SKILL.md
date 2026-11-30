@@ -55,7 +55,7 @@ or typed external input with no runtime validation.
 Run the checks that apply. A file can match more than one.
 
 | files | checks |
-|---|---|
+| --- | --- |
 | `.ts` `.tsx` `.js` `.jsx` `.py` `.go` `.rs` | code |
 | `.md` `.mdx` and other prose | prose |
 | migrations, schema files | migration |

@@ -4,13 +4,13 @@ An ideal customer profile (ICP) is a description of the account or person most l
 
 ## What to describe, and with what evidence
 
-**Firmographics** — the company-level facts: industry, size (employee count or revenue), geography, business model. These are the easiest facts to verify and the weakest predictor on their own; they narrow the list, they don't explain the sale. Source: aggregated B2B segmentation guides — https://salesintel.io/blog/firmographic-segmentation/
+**Firmographics** — the company-level facts: industry, size (employee count or revenue), geography, business model. These are the easiest facts to verify and the weakest predictor on their own; they narrow the list, they don't explain the sale. Source: aggregated B2B segmentation guides — <https://salesintel.io/blog/firmographic-segmentation/>
 
-**Technographics** — what the account already uses: their existing tools, stack, or workflow. This matters because it points at integration opportunities, a specific tool being displaced, or a maturity level the product assumes. Source: same aggregated guides — https://ai-ark.com/blog/firmographic-data
+**Technographics** — what the account already uses: their existing tools, stack, or workflow. This matters because it points at integration opportunities, a specific tool being displaced, or a maturity level the product assumes. Source: same aggregated guides — <https://ai-ark.com/blog/firmographic-data>
 
 **Behavioral evidence** — what the account or person has actually done: how they currently solve this problem, what they've tried and abandoned, what they engage with. This is the strongest evidence and the hardest to get without real conversations or a close read of where they already complain about the problem.
 
-**The job, not the demographic** — Jobs to Be Done treats the customer as someone trying to make progress on something, and separates the job into functional, social, and emotional dimensions (the practical task; how the choice looks to others involved; what they're personally trying to feel or avoid feeling). Two people who look identical firmographically can be hiring the product for different jobs; two people in different industries can be hiring it for the same one. Source: Christensen Institute, "Jobs to Be Done Theory" — https://www.christenseninstitute.org/theory/jobs-to-be-done/
+**The job, not the demographic** — Jobs to Be Done treats the customer as someone trying to make progress on something, and separates the job into functional, social, and emotional dimensions (the practical task; how the choice looks to others involved; what they're personally trying to feel or avoid feeling). Two people who look identical firmographically can be hiring the product for different jobs; two people in different industries can be hiring it for the same one. Source: Christensen Institute, "Jobs to Be Done Theory" — <https://www.christenseninstitute.org/theory/jobs-to-be-done/>
 
 ## Buying triggers and disqualifiers (INFERENCE)
 

@@ -11,7 +11,7 @@
 Don't schedule the post until every row here is checked. See [the touchpoint audit](../references/touchpoint-audit.md) for what "checked" means on each row.
 
 | Touchpoint | Ready? | Owner | Fix by |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Landing page / README | | | |
 | Onboarding / first-run flow | | | |
 | Empty states | | | |
@@ -31,7 +31,7 @@ Don't schedule the post until every row here is checked. See [the touchpoint aud
 ## Day-of sequence
 
 | Time | Action | Owner |
-|---|---|---|
+| --- | --- | --- |
 | | | |
 | | | |
 | | | |
@@ -47,15 +47,15 @@ Don't schedule the post until every row here is checked. See [the touchpoint aud
 Name the AARRR-stage numbers this launch is expected to move, and the source of truth for each, before the post goes up — see `mk-measurement`.
 
 | Stage | Metric | Source of truth | Before launch | Target |
-|---|---|---|---|---|
-| | | | | |
+| --- | --- | --- | --- | --- |
+|  |  |  |  |  |
 
 ---
 
 ## Example (fictional)
 
 | Touchpoint | Ready? | Owner | Fix by |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Landing page / README | Not ready | Priya | day before launch |
 | Signup / confirmation email | Ready | Priya | — |
 

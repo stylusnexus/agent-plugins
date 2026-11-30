@@ -11,7 +11,7 @@ Confidence and correctness are only loosely related, and an agent that is wrong 
 ## The skills
 
 | Skill | Use it when |
-|---|---|
+| --- | --- |
 | `llm-council` | A question, idea, or decision is consequential enough to want five advisors analysing it independently before synthesis — rather than one answer delivered confidently. |
 | `plan-arbiter` | Two or more plans are on the table and someone has to compare, cross-review, merge, judge, or arbitrate between them. Picks on reasoning, not on whichever was written last. |
 | `spec-review` | A spec or requirements doc is drafted or about to be implemented. Verifies its claims against the real codebase — catching wrong data-model assumptions before code embeds them. |
@@ -24,7 +24,7 @@ Confidence and correctness are only loosely related, and an agent that is wrong 
 ## Rule ownership
 
 | Skill | Owns |
-|---|---|
+| --- | --- |
 | `llm-council` | Multi-advisor deliberation on an open question, and synthesis of their disagreement |
 | `plan-arbiter` | Adjudication between competing *plans* that already exist |
 | `spec-review` | Checking a written spec's factual claims against the codebase |
@@ -46,7 +46,7 @@ The distinction that matters: **`llm-council` opens a question, `plan-arbiter` c
 <summary>Compatibility at a glance</summary>
 
 | Skill | Claude Code | Claude app | Codex | ChatGPT | Other agents |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | agent-watchdog | ✔ | ◐ | ✔ | ◐ | ✔ |
 | debug-feedback-loop | ✔ | ✖ | ✔ | ✖ | ✔ |
 | efficient-frontier-routing | ✔ | ✖ | ✔ | ✖ | ◐ |
@@ -65,7 +65,7 @@ Which second opinion to ask for:
 What each one hands back:
 
 | Skill | Returns | Scale |
-|---|---|---|
+| --- | --- | --- |
 | `spec-review` | Verdict plus findings with `file:line` evidence | SHIP · SHIP WITH CHANGES · DO NOT SHIP; findings CRITICAL · HIGH · MEDIUM · LOW |
 | `plan-arbiter` | One decision memo | Adopt · Hybrid · Revise first |
 | `agent-watchdog` | A gap report | Each issue is a Gap · Bug · Verification miss · Scope drift · No issue |
@@ -278,7 +278,7 @@ Apply change, rerun tests, reopen      main session        verify, don't forward
 
 ### Claude Code
 
-```
+```text
 /plugin marketplace add stylusnexus/agent-plugins
 /plugin install second-opinion@stylus-nexus
 ```
@@ -287,7 +287,7 @@ Skills are namespaced: `/second-opinion:plan-arbiter`.
 
 ### Codex
 
-```
+```text
 codex plugin marketplace add stylusnexus/agent-plugins
 codex plugin add second-opinion@stylus-nexus
 ```

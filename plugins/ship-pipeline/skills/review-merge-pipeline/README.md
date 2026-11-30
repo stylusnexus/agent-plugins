@@ -22,7 +22,7 @@ Part of the [ship-pipeline](../../README.md) pack.
 What happens to each review finding, by the reviewer's confidence:
 
 | Confidence | Action |
-|---|---|
+| --- | --- |
 | 90-100 (Critical) | Must fix before going further |
 | 80-89 (Important) | Fix, unless it is a pre-existing pattern or out of scope |
 | Below 80 (Minor) | Skip; note it in the PR description if relevant |

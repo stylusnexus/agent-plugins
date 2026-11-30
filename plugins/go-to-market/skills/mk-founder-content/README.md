@@ -20,7 +20,7 @@ Part of the [go-to-market](../../README.md) pack.
 Example output, invented data (fictional product). One substantial piece, then short posts cut from it. Nothing is scheduled until the owner approves.
 
 | Angle | Platform | One-line point | Real fact used | Status |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | The finding | LinkedIn | collectors lose plants after trips, not on normal weeks | 6 of 6 interviews (invented) | drafted |
 | The how | Bluesky | build the schedule per room, not per plant | release notes v0.4 | drafted |
 | The proof | LinkedIn | MISSING INFORMATION: needs a beta result from owner | none yet | blocked |

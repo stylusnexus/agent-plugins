@@ -1,6 +1,6 @@
 # April Dunford's five-component positioning method
 
-April Dunford's positioning framework, explained here in this suite's own words, verified directly against April Dunford, "An Introduction to Positioning" — https://www.aprildunford.com/post/an-introduction-to-positioning
+April Dunford's positioning framework, explained here in this suite's own words, verified directly against April Dunford, "An Introduction to Positioning" — <https://www.aprildunford.com/post/an-introduction-to-positioning>
 
 Positioning is context-setting: it decides what market you're claiming to win, and why, before a single word of copy gets written. There's no single "correct" positioning for a product — most products can be legitimately positioned more than one way, depending on which alternative and which segment you pick. The job is choosing the version that makes the product look strongest against a real alternative for a real buyer, not finding the one "true" positioning.
 
@@ -19,6 +19,7 @@ Work top to bottom, but expect to loop: choosing a different alternative in step
 Write the choice down explicitly at each step, including the alternatives and segments you considered and rejected. That record is what lets you revisit positioning later without re-litigating it from scratch — a new competitor or a new segment might change the answer, but you'll know exactly which of the five components moved.
 
 ## Choosing the alternative deliberately
+
 The same product can honestly have more than one starting point in step 1 — a named competing tool, or an unaided manual process a buyer does instead — and each implies different differentiated capabilities and likely a different segment. Pick one deliberately per launch motion rather than blending several into one pitch; a worked example lives in the [positioning canvas](../templates/positioning-canvas.md) template, not here.
 
 Revisit positioning whenever a competitor is named repeatedly by evaluators, a new segment shows up in signups unprompted, or a launch is coming — not on a fixed schedule.

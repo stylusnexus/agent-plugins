@@ -16,7 +16,7 @@ This skill follows one rule: **Markdown when the idea is still being shaped. HTM
 Reach for an HTML artifact when the output is something a person needs to *read once and understand*:
 
 | Use Markdown for | Use HTML for |
-|---|---|
+| --- | --- |
 | Notes, raw plans, scratch thinking | Reports, explainers |
 | Source-of-truth files Claude re-reads | Code reviews, design comparisons |
 | Project memory, docs edited many times | Decision pages, visual plans, prototypes |

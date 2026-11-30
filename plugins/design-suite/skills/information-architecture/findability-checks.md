@@ -30,6 +30,7 @@ Pitfall: the person writing the structure knows where things are. Describe the f
 ## 3. Tree test (plan; run with real people)
 
 Tests the hierarchy with text labels only, no visual design.
+
 - Needs: the proposed hierarchy as text, 8 to 15 tasks, a way to present them (a tool or a spreadsheet), real participants from the target audience.
 - Participants: the number is a decision for the product owners; larger samples give steadier results. Do not state a number as required here. Recruit people who actually do the task. MISSING INFORMATION until selected.
 - Each task: one question phrased without using menu labels; one or more correct destinations; participants click through the tree and choose where they would look.
@@ -42,6 +43,7 @@ Tests the hierarchy with text labels only, no visual design.
 ## 4. Card sort (plan; run with real people)
 
 Reveals how people group and name things.
+
 - Open sort: participants create and name their own groups. Use when exploring.
 - Closed sort: participants place cards into given categories. Use to validate a draft.
 - Cards: 30 to 60 items is a common range (recommended); too many tire participants. Choose items that represent the content, in plain wording, one concept per card, avoiding labels that give away the group.

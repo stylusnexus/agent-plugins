@@ -12,7 +12,7 @@ This centre-out model is an alternative to the thumb-reach model in `touch-and-n
 ## 2. Target size by zone
 
 | Zone | Recommended physical size | Status |
-|---|---|---|
+| --- | --- | --- |
 | Centre | about 7 mm | Recommended default |
 | Edges and corners | about 12 mm | Recommended default |
 
@@ -44,7 +44,7 @@ This centre-out model is an alternative to the thumb-reach model in `touch-and-n
 ## 7. Disclosure fit
 
 | Pattern | Fit |
-|---|---|
+| --- | --- |
 | Tabs | At the top; 3 to 5 (recommended) |
 | Accordion | One section open at a time |
 | Drawer | Stays docked to its origin |

@@ -7,16 +7,16 @@ Route the write-up through [the question router](../references/question-router.m
 Pull straight from [the scorecard](scorecard.md).
 
 | Stage | Metric | This month | Last month | Change |
-|---|---|---|---|---|
-| | | | | |
+| --- | --- | --- | --- | --- |
+|  |  |  |  |  |
 
 ## Diagnostic — why, where a number actually moved
 
 For each metric that moved enough to ask about: segment by channel, day, or cohort until the movement traces to something specific. Don't skip straight to a prescriptive answer from a descriptive number alone.
 
 | Metric that moved | Segmented by | What the movement traces to |
-|---|---|---|
-| | | |
+| --- | --- | --- |
+|  |  |  |
 
 ## Predictive — only where there's a real trend to read
 
@@ -40,7 +40,7 @@ Match the chart to the message, not the other way round — comparison → bar c
 ## Example (fictional)
 
 | Stage | Metric | This month | Last month | Change |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Acquisition | signups | 340 | 212 | +60% |
 
 Diagnostic: segmented by channel — the increase traces almost entirely to one referral source, not a broad lift. Prescriptive: double down on that one source before assuming the overall funnel improved.

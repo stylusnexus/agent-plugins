@@ -5,7 +5,7 @@ Related criteria: 1.4.1, 1.4.3, 1.4.6 (AAA), 1.4.11, 2.4.7.
 ## Thresholds
 
 | Criterion | Level | What | Minimum |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1.4.3 Contrast (Minimum) | AA | Text and images of text | 4.5:1 normal; 3:1 large |
 | 1.4.6 Contrast (Enhanced) | AAA | Same | 7:1 normal; 4.5:1 large |
 | 1.4.11 Non-text Contrast | AA | UI component boundaries/states needed to identify them, and graphics needed to understand content | 3:1 against adjacent colors |
@@ -22,17 +22,20 @@ Exempt from 1.4.3 and 1.4.11: disabled (inactive) controls, pure decoration, log
 ## How to compute
 
 Relative luminance from sRGB 0-255 channels:
-```
+
+```text
 c = channel / 255
 lin = c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
 L = 0.2126*R_lin + 0.7152*G_lin + 0.0722*B_lin
 ratio = (L_lighter + 0.05) / (L_darker + 0.05)
 ```
+
 ```js
 const lin = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
 const lum = ([r, g, b]) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 ```
+
 Reference points to sanity-check a script: black on white is 21:1; #767676 on white is about 4.54:1 (the lightest neutral grey that passes 4.5:1 on white).
 
 Alpha: composite the foreground over the real backdrop first (`rgba` or Tailwind `text-black/60`, `bg-white/10`), then compute. A semi-transparent color has different contrast on every background it appears over.
@@ -52,6 +55,7 @@ Tools already available without installing: browser DevTools color picker (shows
 ## Non-text contrast (1.4.11)
 
 Needed at 3:1 against the adjacent background:
+
 - Boundary of a text input, select, checkbox, radio, or toggle track when the boundary is what identifies the control. A light-grey 1px border on white commonly fails. If the control has a visible label and a filled background that already meets 3:1, the border is not required.
 - Icon-only buttons: the icon glyph itself (it is the identifier).
 - Focus indicator (see `keyboard-and-focus.md`), against both the component and the page.
@@ -62,6 +66,7 @@ Not required: the text-less shape of a button that has a text label with suffici
 ## Use of colour (1.4.1)
 
 Information carried by color needs a second cue: text, icon, pattern, underline, position, or shape.
+
 - Links inside body text: underline them, or provide at least 3:1 contrast against surrounding text plus a non-color cue on focus and hover. Underline is the simple fix.
 - Form errors: red border alone fails; add an icon plus message text (see `forms-and-errors.md`).
 - Status badges and chart series: text label, icon, or pattern.

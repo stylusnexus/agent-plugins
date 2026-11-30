@@ -22,7 +22,7 @@ Pricing pages to read (open them; do not quote from memory):
 
 Prices are quoted per million tokens (MTok). For one call:
 
-```
+```text
 cost = (uncached_input_tokens × input_price
       + cache_write_tokens    × cache_write_price
       + cache_read_tokens     × cache_read_price
@@ -58,7 +58,7 @@ Take token counts from the API response's usage fields, not from estimates. Mult
 7. **Produce the savings table.** This is the deliverable:
 
    | Finding | Current monthly cost | Action | Estimated savings per month | Price source |
-   |---|---|---|---|---|
+   | --- | --- | --- | --- | --- |
    | ... | ... | ... | ... | URL, date read |
 
    End with a total row, and mark which changes are safe to ship now (routing, caching) and which need a test pass first (moving a job to batch changes its structure).

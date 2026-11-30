@@ -22,7 +22,7 @@ Source names: Material Design 3 (Color system, Dynamic color, Typography, Shape,
 ## 3. Components
 
 | Need | Use | Notes |
-|---|---|---|
+| --- | --- | --- |
 | Screen title, up button, actions | Top app bar (small, centred, medium or large) | A few actions, then an overflow menu. Collapsing bars should keep the title readable at large font scale |
 | Primary action on a screen | One FAB or extended FAB, or a filled button | One primary action per screen. Do not place a FAB over content it hides without a scroll-away behaviour |
 | Choices and filters | Chips, segmented buttons | Keep labels short; filters should show the selected state clearly |

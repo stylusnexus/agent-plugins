@@ -28,7 +28,7 @@ Make a dashboard answer the user's next decision or question quickly. A dashboar
 ## Reference files
 
 | File | Open when |
-|---|---|
+| --- | --- |
 | `decision-first-layout.md` | Starting a design or restructuring one; deciding what goes on top |
 | `data-states.md` | Any signal that can be late, missing, partial or wrong; thresholds and alerts |
 | `metrics-and-charts.md` | Formatting numbers, choosing or critiquing a chart, filters, time ranges, drill-down |

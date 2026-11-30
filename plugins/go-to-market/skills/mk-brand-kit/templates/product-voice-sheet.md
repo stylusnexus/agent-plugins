@@ -20,7 +20,7 @@ Fill-in form for one product's voice, derived from [the product voice sheet meth
 *Pull every entry from evidence — existing copy, an owner-approved example, or real audience language (`mk-audience`, where available). Not a personality brainstorm.*
 
 | Word/phrase | Do or don't | Evidence it's pulled from |
-|---|---|---|
+| --- | --- | --- |
 | | | |
 | | | |
 

@@ -7,6 +7,7 @@ Related criteria: 1.3.4, 1.4.4, 1.4.10, 1.4.12, 2.2.1, 2.2.2, 2.3.1, 2.3.3, 2.5.
 ### Minimum (2.5.8, AA, new in 2.2)
 
 Pointer targets are at least 24 by 24 CSS px, with these exceptions:
+
 - Spacing: an undersized target passes if a 24 CSS px diameter circle centered on its bounding box does not intersect another target or another undersized target's circle. Small icon buttons with at least enough gap pass.
 - Equivalent: the same function is available through another conforming control on the same page.
 - Inline: the target sits within a sentence or its size is constrained by surrounding text (links in a paragraph).
@@ -26,10 +27,12 @@ Apple suggests a 44 by 44 pt minimum and Material Design 48 by 48 dp. These are 
 - Measure rendered size in DevTools (the box that receives the click, including padding), not the icon's size. The hit area can exceed the visible glyph with padding.
 - Tailwind: `size-6` is 24px, `h-6 w-6` is 24px, `p-2` around a 16px icon makes 32px. `min-h-11 min-w-11` is 44px (11 x 4px).
 - Extend hit areas without shifting layout:
+
 ```css
 .icon-btn { position: relative; }
 .icon-btn::after { content: ""; position: absolute; inset: -8px; } /* enlarges hit area; must not overlap neighbours */
 ```
+
 - Overlapping hit areas, adjacent destructive and safe actions with no gap, and dense table row actions are the usual failures.
 - Check at 320 px width and 200 percent zoom, where controls crowd.
 
@@ -84,6 +87,7 @@ html {
   }
 }
 ```
+
 Tailwind: `motion-safe:animate-bounce` (only when no preference) or `motion-reduce:transition-none`. Prefer `motion-safe:` for decorative motion, so default is still.
 JS-driven animation (Framer Motion, GSAP, scroll listeners) ignores the CSS query: check `window.matchMedia("(prefers-reduced-motion: reduce)").matches` or the library's reduced-motion hook. Videos that autoplay should not when this is set.
 

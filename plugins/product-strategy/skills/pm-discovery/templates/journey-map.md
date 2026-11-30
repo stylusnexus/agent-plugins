@@ -5,7 +5,7 @@ Boundary: [start → end] · State: [observed current / hypothesis / proposed fu
 Date: [date] · Decision this supports: [what this map is for]
 
 | Step ID / phase | Action / touchpoint | Thought / emotion (reported, inferred, or unknown) | Time / unknown | Evidence ID | Need or problem | Proposed response / test |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | J1 | [action] | [reported, inferred, unknown] | [time basis] | [source] | [need] | [hypothesis] |
 
 Variants / failure and recovery paths: [steps and supporting evidence]

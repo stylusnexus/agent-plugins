@@ -20,7 +20,7 @@ Part of the [reporting-comms](../../README.md) pack.
 Example output, invented data (fictional project). One row for each change that actually moved.
 
 | Area | Before | After |
-|------|--------|-------|
+| ------ | -------- | ------- |
 | Reminder timing | Fired on a fixed daily timer | Fires at each plant's due time |
 | Travel | Reminders kept firing while away | Paused, then caught up on return |
 | Missed reminder | Silently dropped | Retried up to 3 times |

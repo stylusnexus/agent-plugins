@@ -27,7 +27,7 @@ Design around the user's context and task on small screens: constrained width, t
 ## Reference files
 
 | File | Open when |
-|---|---|
+| --- | --- |
 | `touch-and-navigation.md` | Sizing and spacing controls, thumb reach, choosing navigation pattern, back behaviour, gestures |
 | `responsive-and-input.md` | Writing responsive CSS rules, viewport units, safe areas, forms, input types, keyboards, orientation |
 | `performance-and-offline.md` | Slow or no network, images, tap latency, layout shift, motion and reduced motion |

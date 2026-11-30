@@ -7,6 +7,7 @@ The four types are **stream-aligned** (owns a flow of customer value), **enablin
 The interaction modes are **collaboration**, **X-as-a-Service**, and **facilitating**. Collaboration should have a defined learning purpose and duration. Service consumption needs clear expectations and boundaries. Facilitation builds another team's capability. An indefinite coordination dependency should remain explicitly unresolved rather than being relabelled successful collaboration. [Official interaction-mode clarification](https://teamtopologies.com/news-blogs-newsletters/2025/2/21/team-topologies-interaction-modes-breaking-through-common-misconceptions)
 
 ## Practical workflow
+
 1. Map the actual path from problem to customer value. Record waits, handoffs, rework, and responsibility gaps from evidence.
 2. Draw the present teams as they are; use “unclassified” rather than forcing a type. Add ownership, consumers, dependencies, and interaction intent.
 3. Examine whether responsibility exceeds the team's capabilities or creates excessive coordination. Ask for evidence from the team; do not infer overload from team size alone.

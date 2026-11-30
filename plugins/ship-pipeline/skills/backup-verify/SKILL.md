@@ -27,6 +27,7 @@ This is the mandatory gate referenced by [[db-migration-safety]] before any prod
    - Plain SQL dump (default `pg_dump` output, or `supabase db dump`): `psql -d backup_drill_<date> -f <dump.sql>` — `pg_restore` only reads custom and directory formats. `supabase db dump` writes the schema only by default; a full copy also needs a `--data-only` dump.
 
 4. **Run smoke queries** against the restored copy to confirm data integrity, not just that the restore command exited 0:
+
    ```sql
    -- Row counts on the tables that matter most (auth, billing)
    SELECT 'User' AS table_name, COUNT(*) FROM "User"
@@ -41,6 +42,7 @@ This is the mandatory gate referenced by [[db-migration-safety]] before any prod
    LEFT JOIN "Customer" c ON c.id = s."customerId"
    WHERE c.id IS NULL;  -- should be 0
    ```
+
    Compare row counts against the live database's counts at drill time (they should be close — some drift is expected if traffic occurred between backup and drill).
 
 5. **Tear down the scratch branch/database** after recording evidence — don't leave restore drills lying around accumulating cost or confusion about which environment is "real."

@@ -29,7 +29,7 @@ Not for: platform-neutral touch, offline and responsive-web rules (use mobile-de
 ## Reference files
 
 | File | Open when |
-|---|---|
+| --- | --- |
 | `ios-navigation-and-modality.md` | Tab bar versus other navigation, navigation bars, back gesture, sheets and detents, alerts, action menus, safe areas, permissions |
 | `type-symbols-and-feedback.md` | Dynamic Type, SF Symbols, system colours and dark mode, haptics, Reduce Motion, VoiceOver naming |
 | `ipad-mac-watch.md` | iPad layouts, windowing, sidebars, macOS menu bar, windows, shortcuts, pointer, watchOS screens |

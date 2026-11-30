@@ -28,7 +28,7 @@ Help users understand where they are, what information exists, and how to find o
 ## Reference files
 
 | File | Open when |
-|---|---|
+| --- | --- |
 | `structure-and-navigation.md` | Choosing depth, breadth, navigation model, wayfinding, breadcrumbs, search versus browse |
 | `labels-and-taxonomy.md` | Naming things, removing jargon, designing categories and facets |
 | `findability-checks.md` | Verifying a proposal; planning tests to run with real people; running scenario walkthroughs |

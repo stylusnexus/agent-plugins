@@ -22,7 +22,7 @@ Part of the [ship-pipeline](../../README.md) pack.
 Each phase is its own migration and its own deploy:
 
 | Phase | What ships | Old code still works? |
-|---|---|---|
+| --- | --- | --- |
 | 1. Expand | New column or table, nullable or with a default, additive only | Yes |
 | 2. Backfill | Existing rows filled in small batches, alongside live traffic | Yes |
 | 3. Migrate reads and writes | App code writes to, then reads from, the new shape | Both shapes coexist briefly |

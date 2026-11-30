@@ -51,6 +51,7 @@ Build the right loop and the bug is 90% fixed.
 ## 2. Iterate on the loop itself
 
 Treat the loop as a product. Once you have *a* loop:
+
 - **Faster?** Cache setup, skip unrelated init, narrow scope. (A 2s deterministic loop is a
   superpower; a 30s flaky one is barely better than nothing.)
 - **Sharper?** Assert on the specific symptom, not "didn't crash".
@@ -76,6 +77,7 @@ block on it if the user is AFK; proceed with your ranking.
 ## 5. Instrument with tagged probes
 
 Each probe maps to one prediction from §4. Change one variable at a time.
+
 - Prefer **debugger / REPL** over logs — one breakpoint beats ten logs.
 - **Tag every debug log** with a unique prefix, e.g. `[DBG-a4f2]`. Cleanup at the end is a
   single grep. Untagged probes survive into commits; tagged ones die.

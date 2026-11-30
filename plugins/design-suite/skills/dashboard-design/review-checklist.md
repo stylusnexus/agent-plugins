@@ -5,6 +5,7 @@ This is an expert review by an AI design perspective. It does not replace testin
 ## Checklist
 
 Decisions and layout
+
 - [ ] Each user, decision and cadence is written down (or MISSING INFORMATION).
 - [ ] Every element maps to a decision; unmapped elements are listed.
 - [ ] Attention items, summary and detail are separate layers.
@@ -12,6 +13,7 @@ Decisions and layout
 - [ ] The first screen supports the decision without hunting.
 
 Truthfulness of state
+
 - [ ] Each external signal shows source and retrieval time.
 - [ ] Stale, partial, unavailable, not-configured and unknown are visibly different from OK.
 - [ ] Roll-ups cannot read "all clear" while a child is unknown, stale or unavailable.
@@ -19,6 +21,7 @@ Truthfulness of state
 - [ ] Loading never displays zero or old values as current.
 
 Numbers and charts
+
 - [ ] Units, period and scope are labelled; deltas name their baseline.
 - [ ] Bar charts start at zero; truncated line axes are labelled.
 - [ ] Chart type matches the question; no gauges, 3D, or dual axes without reason.
@@ -29,23 +32,26 @@ Numbers and charts
 - [ ] No looping motion on tiles by default.
 
 Thresholds and alerts
+
 - [ ] Each threshold has an owner and an action, and a source (supplied or MISSING INFORMATION).
 - [ ] Alerts carry what, where, since when, first action.
 - [ ] An alert whose source is down is surfaced.
 
 Interaction and access
+
 - [ ] Filters and time range visible, resettable, applied consistently.
 - [ ] Drill-down preserves context and ends at source.
 - [ ] Keyboard, screen-reader text alternatives, no hover-only information.
 - [ ] Narrow-screen behaviour specified (mobile-design).
 
 Authority
+
 - [ ] Read-only data stays read-only; no write-back without a reviewed design for writes.
 - [ ] Each fact shows its source and freshness.
 
 ## Finding format
 
-```
+```text
 ID: D-<n>
 Location: <screen / widget / file path>
 Type: observation | interpretation | recommendation

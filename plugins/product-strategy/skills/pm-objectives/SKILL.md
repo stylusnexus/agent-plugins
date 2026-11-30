@@ -8,6 +8,7 @@ description: "This skill should be used when the user asks for objectives, OKRs,
 Read [shared principles](references/principles.md) before applying this workflow independently. Use only the sections needed for the current decision.
 
 ## Workflow
+
 1. Trace the requested objective to a strategic choice and user/business outcome. Clarify the period and constraints. If direction is missing, make that dependency explicit; avoid inventing strategy to fill a metrics table.
 2. Select a small number of objectives for the period. Express a meaningful desired change, not a task list. Add two to four measurable key results only where useful, without treating this count as a quota.
 3. Distinguish **outcome** (user or business change), **output** (delivered artifact), **input/leading indicator** (influencing behavior), **lagging indicator** (result), and **guardrail** (harm or deterioration to avoid). Track delivery milestones separately from evidence of product success.
@@ -20,6 +21,7 @@ Read [shared principles](references/principles.md) before applying this workflow
 Use `pm-teams` for empowered-team ownership, collaboration, and operating-model guidance.
 
 ## Embed team objectives in strategic context
+
 Frame each team objective as a consequential customer or business problem plus clear measures of success. Include mission/vision/winning aspiration reference, target segment and job, relevant where-to-play/how-to-win choices, why this problem now, evidence, constraints/trade-offs, guardrails, dependencies, decision rights, and review cadence. State what the team may change independently and which strategic choices require the owner.
 
 Explain why: context lets a team discover better solutions, resolve trade-offs, and avoid improving one metric at the expense of user value or another team. Assign problems and outcomes rather than preselected feature lists disguised as objectives. Align across teams through shared strategic intent and dependencies; do not mechanically cascade arbitrary percentages or assume every team controls a company-level result. For a solo builder or AI-assisted workflow, translate “team” into the responsible person/agent and preserve the same context. AI work completed is not evidence of customer outcomes.
@@ -27,6 +29,7 @@ Explain why: context lets a team discover better solutions, resolve trade-offs, 
 Use the [team objective brief](templates/team-objective-brief.md) for substantial handoffs.
 
 ## Output
+
 - Objective and linked strategy, period, and owner.
 - Key results with baseline, target, evidence status, and deadline/review date.
 - Metric definitions and source availability.
@@ -34,13 +37,17 @@ Use the [team objective brief](templates/team-objective-brief.md) for substantia
 - Unknowns, instrumentation gaps, and decision/review rules.
 
 ## Teach while working
+
 Use the user's own draft to show why “ship onboarding” is an output and successful first use is a candidate outcome. Do not invent the meaning or target of successful first use; define it from actual user value.
 
 ## Adaptable prompt
+
 “Translate this strategy into a small set of objectives and measurable key results. Define key metrics precisely, distinguish delivery from outcomes, preserve unknown baselines, justify provisional targets, and add guardrails and review decisions. Explain the most important measurement choice in plain language.”
 
 ## Working through an OKR cycle
+
 Read [OKR cadence](references/okr-cadence.md) for setup, check-ins, guardrails, end-cycle learning and contextual adaptations.
 
 ## Practical reference
+
 Use [North Star selection and glossary](references/north-star.md) and the [40-entry metric catalog](references/metrics-catalog.md) to choose and define measures. Retrieve candidates with the bundled metrics lookup; do not track all metrics by default.

@@ -18,6 +18,7 @@ REST design for `app/api/**/route.ts` handlers using Zod and Prisma or Supabase.
 3. **Pagination.** Cursor-based for anything that can grow without bound: `?cursor=<opaque>&limit=20`, response includes `nextCursor: string | null`. Offset (`?page=1&limit=20`) only for small, bounded collections where "jump to page 5" is a real need, such as an admin table. Cap `limit` on the server (for example, max 100) whatever the client sends.
 
 4. **One error envelope.** Every error uses the same shape so clients have one parsing path:
+
    ```json
    {
      "error": {
@@ -27,6 +28,7 @@ REST design for `app/api/**/route.ts` handlers using Zod and Prisma or Supabase.
      }
    }
    ```
+
    `code` is a stable string (`VALIDATION_ERROR`, `NOT_FOUND`, `UNAUTHORIZED`, `FORBIDDEN`, `CONFLICT`, `RATE_LIMITED`, `INTERNAL_ERROR`). Clients branch on `code`, never on `message`. `details` never holds stack traces, raw database errors, or file paths. If the codebase already uses RFC 9457 problem details (`application/problem+json`), keep that instead.
 
 5. **Zod on both sides.** Validate params, query, and body with `safeParse` at the top of the handler, before any database call. On failure return `400` with the field errors in `details`: in Zod 4 use `z.flattenError(result.error)` (the `.flatten()` method is deprecated); in Zod 3 use `result.error.flatten()`. Define the response shape as a Zod schema too. It is the documented contract, the OpenAPI source (step 7), and the list of fields allowed to leave the server (step 8). Assert it in tests even if you skip runtime checks in production.

@@ -7,14 +7,14 @@ Log template for the method in [the AI test-question panel](../references/test-q
 *A dozen or so real buyer questions — a direct "what is X," a comparison against the two or three products people actually compare this to, and a couple of specific-use-case questions pulled from real support or sales conversations. Not a keyword-research list.*
 
 | # | Question | Where it came from (real conversation, not invented) |
-|---|---|---|
+| --- | --- | --- |
 | 1 | | |
 | 2 | | |
 
 ## Run log
 
 | Date | Assistant | Question # | Mentioned at all? | Cited as a source, or just described? | Position in answer (first / mid / buried / absent) | Other products named alongside |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | | | | | | | |
 | | | | | | | |
 
@@ -37,7 +37,7 @@ Log template for the method in [the AI test-question panel](../references/test-q
 *Illustrative only — a made-up product and made-up run, no real-world numbers.*
 
 | Date | Assistant | Question # | Mentioned? | Cited or described? | Position | Other products named |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | 2026-09-01 | (assistant name) | 1 | Yes | Described from general knowledge, no link | Mid-answer | Two competitors, both linked |
 
 Follow-up: question 1's answer suggests the product page never states its core feature as a plain, quotable sentence near the top — rewrite the opening section per [citable writing](../references/citable-writing.md).

@@ -30,7 +30,7 @@ Do not invent data. If none is supplied, mark MISSING INFORMATION and specify wh
 Details live in accessibility-review `forms-and-errors.md` and `component-patterns.md`.
 
 | Rule | Check |
-|---|---|
+| --- | --- |
 | New messages are announced politely and do not take focus | Use `role="log"` on the transcript, or one polite `role="status"` region that is always in the page. While a reply streams, do not announce each chunk: announce that the assistant is replying, then the finished reply (see `forms-and-errors.md` in accessibility-review) |
 | Focus after send stays in the input | Send a message; focus remains in the field, and the user can type again |
 | Suggestion chips are reachable by keyboard | Tab reaches each chip; Enter or Space picks it; the chosen text appears in the transcript |

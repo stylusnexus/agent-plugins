@@ -22,7 +22,7 @@ Part of the [ship-pipeline](../../README.md) pack.
 After a squash deploy, the file diff can show work that already shipped. The skill reads both signals together:
 
 | File diff | New commit list | Read it as |
-|---|---|---|
+| --- | --- | --- |
 | Tiny | Huge | Phantom diff; trust the file diff |
 | Huge | Tiny | Trust the commit list; the PR title describes only those commits |
 | Large | Large | Genuinely large |

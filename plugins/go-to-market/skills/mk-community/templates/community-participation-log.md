@@ -5,13 +5,13 @@ One row per community, updated each time there's meaningful activity. Re-fetch a
 ## Rules check (do this first, every time)
 
 | Community (name + URL) | Rules page fetched (URL) | Date fetched | Self-promo allowed? | Notes |
-|---|---|---|---|---|
-| | | | | |
+| --- | --- | --- | --- | --- |
+|  |  |  |  |  |
 
 ## Activity log
 
 | Date | Community | Give (helped, answered, credited someone) | Ask (posted own content/link) | Response / outcome | Give:ask running ratio |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 
 ## Monthly health review
 
@@ -27,8 +27,8 @@ One row per community, updated each time there's meaningful activity. Re-fetch a
 ## Example (fictional)
 
 | Date | Community | Give | Ask | Response | Ratio |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 2026-09-03 | r/FictionalHobby (fictional subreddit) | Answered 2 troubleshooting questions | none | Both got replies, one upvoted | 2:0 |
 | 2026-09-11 | r/FictionalHobby | Answered 1 question | Posted a process update (what we're building) | 4 comments, no complaints | 3:1 |
 
-**Rules check example:** r/FictionalHobby — rules fetched from https://old.reddit.com/r/FictionalHobby/wiki/rules (fictional URL) on 2026-09-01 — self-promotion allowed only in the weekly showcase thread.
+**Rules check example:** r/FictionalHobby — rules fetched from <https://old.reddit.com/r/FictionalHobby/wiki/rules> (fictional URL) on 2026-09-01 — self-promotion allowed only in the weekly showcase thread.

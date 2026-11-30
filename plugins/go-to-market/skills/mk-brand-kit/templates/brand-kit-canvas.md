@@ -5,7 +5,7 @@ Fill-in form derived from [brand kit parts and the design rules behind them](../
 ## Color
 
 | Role (e.g. background, body text, accent, button) | Hex value | Paired against | Contrast ratio (measured) | Passes WCAG? (4.5:1 normal text / 3:1 large text) |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | | | | | |
 | | | | | |
 
@@ -16,7 +16,7 @@ Fill-in form derived from [brand kit parts and the design rules behind them](../
 *Name the roles this team actually needs — two (heading, body) is enough for a small team; don't fill in roles that won't be used.*
 
 | Role | Font name | Weight(s) used | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Heading | | | |
 | Body | | | |
 
@@ -50,4 +50,4 @@ Fill-in form derived from [brand kit parts and the design rules behind them](../
 
 *Illustrative only — a made-up product, no real palette.*
 
-A two-person team building a scheduling app for local service businesses tests a dark-teal-on-off-white palette. Body text at #1A4D4A on #FAFAFA measures 9.13:1, well past the 4.5:1 minimum. A lighter teal accent (#3E8C87) on the same background only measures 3.79:1 — below the 4.5:1 normal-text minimum — so they darken it to #2A6D68 (5.77:1) before it reaches button text. (Ratios computed with the WCAG relative-luminance formula, https://www.w3.org/TR/WCAG21/#dfn-relative-luminance.)
+A two-person team building a scheduling app for local service businesses tests a dark-teal-on-off-white palette. Body text at #1A4D4A on #FAFAFA measures 9.13:1, well past the 4.5:1 minimum. A lighter teal accent (#3E8C87) on the same background only measures 3.79:1 — below the 4.5:1 normal-text minimum — so they darken it to #2A6D68 (5.77:1) before it reaches button text. (Ratios computed with the WCAG relative-luminance formula, <https://www.w3.org/TR/WCAG21/#dfn-relative-luminance>.)

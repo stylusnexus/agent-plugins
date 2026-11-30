@@ -76,7 +76,7 @@ spec-section + verified `file:line` evidence, plus a "Verified OK" list.
 ## Pass / fail
 
 | Exit | Meaning |
-|---|---|
+| --- | --- |
 | `0` | Pass: stdout has a `CODEX SPEC REVIEW:` header followed by Codex's verdict (SHIP / SHIP WITH CHANGES / DO NOT SHIP) and findings. |
 | `1` | Codex returned no verdict — a non-zero Codex exit, or an empty output file. The script prints a hint (stale auth: `codex logout && codex login`; unsupported model: set `SPEC_REVIEW_MODEL`) or the last lines of Codex's stderr. |
 | `2` | No spec to review: nothing matched `TARGET`, auto-detect found no specs, or the resolved folder has no `.md` files. |

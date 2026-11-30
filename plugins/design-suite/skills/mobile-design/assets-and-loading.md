@@ -11,7 +11,7 @@ Complements `performance-and-offline.md` (srcset basics, lazy-load, layout shift
 ## 2. Format decision
 
 | Question | Check |
-|---|---|
+| --- | --- |
 | Photo or illustration? | Photo: lossy raster. Illustration with flat colour: vector or palette PNG |
 | Needs transparency or animation? | Transparency rules out plain JPEG |
 | Logo or icon? | Vector (SVG), not a raster |

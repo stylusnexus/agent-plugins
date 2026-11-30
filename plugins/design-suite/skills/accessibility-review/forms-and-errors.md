@@ -5,12 +5,14 @@ Related criteria: 1.3.1, 1.3.5, 3.3.1, 3.3.2, 3.3.3, 3.3.4, 3.3.7 (new in 2.2), 
 ## Labels and instructions (3.3.2, A)
 
 Every input has a visible, persistent label that is programmatically associated.
+
 ```tsx
 const id = useId();
 <label htmlFor={id}>Email</label>
 <input id={id} name="email" type="email" autoComplete="email" aria-describedby={`${id}-hint`} />
 <p id={`${id}-hint`}>We only use this for receipts.</p>
 ```
+
 - Fail patterns: placeholder as the only label; label not associated (`<label>` with no `htmlFor`/nesting); `aria-label` only on a field whose visible text differs (also 2.5.3); labels positioned so the mapping is ambiguous.
 - No floating labels that shrink into the placeholder; keep the label visible above the field.
 - Instructions (format, limits) go in persistent text linked by `aria-describedby`, before the user needs them. Not in a tooltip alone.
@@ -21,6 +23,7 @@ const id = useId();
 ## Grouping
 
 Related controls (radio sets, checkbox groups, address blocks, date parts) use `fieldset` with `legend`:
+
 ```html
 <fieldset>
   <legend>Notification method</legend>
@@ -28,18 +31,21 @@ Related controls (radio sets, checkbox groups, address blocks, date parts) use `
   <label><input type="radio" name="notify" value="sms"> Text message</label>
 </fieldset>
 ```
+
 Legend text is announced with every control inside, so keep it short. A visible group heading without `fieldset` or `role="group"` plus `aria-labelledby` leaves the group unnamed. A single checkbox does not need a fieldset.
 
 ## Autocomplete (1.3.5, AA)
 
 Fields collecting information about the user must expose their purpose using the HTML `autocomplete` attribute with valid tokens.
 `name`, `given-name`, `family-name`, `email`, `tel`, `username`, `current-password`, `new-password`, `street-address`, `address-line1`, `address-level2` (city), `address-level1` (state), `postal-code`, `country`, `bday`, `organization`, `cc-name`, `cc-number`, `cc-exp`, `cc-csc`, `one-time-code`.
+
 - Wrong or invented tokens (`autocomplete="off"` on a login field, `autocomplete="fname"`) count as failures or defeat password managers.
 - Do not set `autocomplete="off"` on login or identity fields; it works against 3.3.8 and 3.3.7.
 
 ## Error identification (3.3.1, A) and suggestions (3.3.3, AA)
 
 When an error is detected automatically, identify the field and describe the error in text. When a fix is known, suggest it, unless that would compromise security or purpose.
+
 - Text message adjacent to the field, naming the problem and the fix: "Enter a date as DD/MM/YYYY", not "Invalid input".
 - Programmatic link: `aria-invalid="true"` on the input and the message in `aria-describedby`. Set `aria-invalid` only after validation fails, not on first render. Start at `aria-invalid="false"` rather than leaving it unset: some browsers expose an empty `required` field as invalid from page load, so an unset attribute can announce "invalid entry" before the user has touched the field.
 - List the error message in `aria-describedby` only while the field is invalid. Text referenced by `aria-describedby` is read even when hidden, so a reference in the markup reads the hidden message from page load.
@@ -52,6 +58,7 @@ When an error is detected automatically, identify the field and describe the err
 ### On submit with errors
 
 Pattern that works across screen readers:
+
 1. Render an error summary at the top of the form: `<div role="alert" tabIndex={-1} ref={summaryRef}>` containing "There are 2 problems" and a list of links to each field (`<a href="#email">Email: enter a valid address</a>`).
 2. Move focus to the summary (or to the first invalid field if there is one error) after render.
 3. Keep inline messages next to each field.
@@ -69,6 +76,7 @@ Information the user already entered in the same process must be auto-populated 
 ## Accessible authentication (3.3.8, AA, new in 2.2)
 
 A login step must not require a cognitive function test (remembering a password, solving a puzzle, transcribing characters) unless an alternative or assistance exists. Pass if the process supports:
+
 - Password managers and autofill: correct `autocomplete="username"`, `current-password`, `new-password`; no blocked paste; fields not split or masked in ways that break filling.
 - Copy-paste into the field, passkeys/WebAuthn, email link, or SMS/authenticator code that can be pasted or autofilled (`autocomplete="one-time-code"`).
 - Exception: object recognition (select pictures of cats) and recognizing user-provided content are allowed at AA, but any "type the characters", "solve this puzzle", or "rearrange items" CAPTCHA with no alternative fails.
@@ -83,17 +91,20 @@ If a help mechanism (contact link, chat, FAQ link) appears on multiple pages, it
 Status messages that appear without moving focus must be exposed to assistive technology through roles or properties: "Saved", "3 results found", "Item added to cart", "Loading", validation counts.
 
 | Case | Use | Notes |
-|---|---|---|
+| --- | --- | --- |
 | Successful save, result counts, progress, cart updates | `role="status"` (polite, atomic) | Waits for the user to finish speaking |
 | Error that blocks the task, session about to expire | `role="alert"` (assertive) | Interrupts; use sparingly |
 | Persistent visible message the user will encounter by reading | Neither; ordinary text | Do not announce what the user is already focused on |
 | Long, interactive toasts with buttons | Neither alone; move focus or keep them reachable | Live regions cannot be navigated into reliably |
 
 Implementation rules (React):
+
 - The live region container must already exist in the DOM before its text changes. Mounting `<div role="status">Saved</div>` with its content in one render is often not announced.
+
 ```tsx
 <div role="status" aria-live="polite" className="sr-only">{message}</div>  // always rendered; message state changes
 ```
+
 - Keep it in the layout once (a single announcer) rather than one per toast.
 - `aria-atomic="true"` when the whole message must be re-read; `role="status"` and `role="alert"` already imply it.
 - Do not hide the region with `display: none` or `aria-hidden`; use the `sr-only` clip technique.

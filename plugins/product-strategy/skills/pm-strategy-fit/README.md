@@ -22,7 +22,7 @@ Example output, invented data (fictional product). This activity-system diagram 
 ![Segment S1 links to activity A1 and then value V1, each link a hypothesis; activity A2 is in tension with segment S1 because collectors already know their species.](../../assets/strategy-assumption-chain.svg)
 
 | Choice A | Choice B | Link | Mechanism | Evidence |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | S1 Collectors | A1 Room view | reinforcing | big collections span rooms | 31 of 40 beta users set up 2+ rooms |
 | A2 Care guides | S1 Collectors | conflicting | collectors already know their species | 2 interviews; untested |
 

@@ -24,7 +24,7 @@ Every other review path in this ecosystem runs agent→agent: a second model rea
 ## When this fires, and when it doesn't
 
 | Question | Skill |
-|---|---|
+| --- | --- |
 | Does this document say the right thing? | **`redline`** |
 | Does the code work? | `prove-it` |
 | Is the diff sound? | `code-review` / `review-merge-pipeline` |
@@ -38,7 +38,7 @@ Do not reach for this on machine-checkable claims. If a test can answer the ques
 ## The three modes
 
 | Mode | Flag | The human can | Use it for |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **edit + comment** | default | Type over text, comment on selections | Drafts, plans, reports — anything they'd otherwise describe in chat |
 | **comment only** | `--comment-only` | Comment on selections and blocks | Reader-effect passes where rewriting would corrupt the method (see the blind-read note below) |
 | **triage** | `--flags <report>` | Sort pre-flagged spans into violation / exception, plus the above | Acting on a scanner's line-anchored output |
@@ -50,7 +50,7 @@ Edit mode **downgrades itself to comment-only automatically** when the page rend
 Read `template.html` from this skill directory and substitute four things:
 
 | Placeholder | Value |
-|---|---|
+| --- | --- |
 | `DOC_TITLE` | The filename the human will recognise, e.g. `draft.md` |
 | `SOURCE_PATH` | Absolute path to the **source** file — used as the persistence key |
 | `REVIEW_MODE` | `edit` or `comment` |
@@ -80,7 +80,7 @@ Each flagged span becomes a card the human sorts into **violation** or **excepti
 ## Step 2: Open it
 
 | Platform | Command |
-|---|---|
+| --- | --- |
 | macOS | `open <name>.redline.html` |
 | Linux | `xdg-open <name>.redline.html` |
 | Windows | `start <name>.redline.html` |
@@ -97,7 +97,7 @@ Send writes `<name>.redline.md` to their downloads folder. Two ways to pick it u
 The downloads folder is platform-specific — resolve it before you look:
 
 | Platform | Path | Newest review |
-|---|---|---|
+| --- | --- | --- |
 | macOS / Linux | `~/Downloads` | `ls -t ~/Downloads/*.redline.md 2>/dev/null \| head -1` |
 | Windows | `%USERPROFILE%\Downloads` | `dir /b /o-d "%USERPROFILE%\Downloads\*.redline.md"` |
 

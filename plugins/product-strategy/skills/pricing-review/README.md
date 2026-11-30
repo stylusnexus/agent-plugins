@@ -22,7 +22,7 @@ Part of the [product-strategy](../../README.md) pack.
 Example output, invented data (fictional product). There is no willingness-to-pay evidence yet, so these prices are untested proposals.
 
 | Tier | Price | Limits | Who it is for |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Free | $0 | 1 room, 15 plants | trying it out |
 | Collector | $4 / month | unlimited rooms, travel mode | collectors with 20+ plants |
 

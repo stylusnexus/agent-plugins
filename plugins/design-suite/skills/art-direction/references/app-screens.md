@@ -894,6 +894,7 @@ white with a 1px border; a tertiary is text. The controls in one row share one h
 
   A screen uses 4-9 sizes, median 6. The cleanest scales in the study are 12/14/18/24, 12/14/16/30
   and 12/14/16/24.
+
 - **Weights**: a median of 3 per screen; 10 of 23 never go above 600; 700 does one job per screen
   (money, the greeting or the title).
 - **Figures**: tabular on every number in a table, in a KPI, or anywhere it updates. Check that the

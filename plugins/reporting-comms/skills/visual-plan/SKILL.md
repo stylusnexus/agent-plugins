@@ -38,7 +38,6 @@ therefore runs in local-files privacy mode by default. The hosted Plan MCP
 instructions below (create the plan on the connector and return its URL)
 apply only when the user explicitly asks to publish or share.
 
-
 # Agent-Native Plans
 
 Agent-Native Plans is structured visual planning mode for coding agents. Build

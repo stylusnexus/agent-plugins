@@ -9,6 +9,7 @@ NIST's AI Risk Management Framework organizes AI risk into four functions rather
 **Govern:** the [shared principles](principles.md) already set the accountability line — ground recommendations in supplied research and actual context, label evidence versus inference versus hypothesis, and never let a drafted artifact stand in for a decision the user hasn't made. That governs every use below.
 
 **Map, by stage of work:**
+
 - *Structuring a messy problem* — turning a rough discovery brief into candidate job steps, risk categories, or roadmap horizons to react to. Low risk: the user is the one who judges whether the structure fits their actual situation.
 - *Synthesizing supplied evidence* — summarizing interview notes, support tickets, or survey exports the user has provided into themes. Medium risk: a summary can quietly drop a contradictory data point or an outlier that mattered; the source material stays available for the user to check against.
 - *Populating a working sheet or roadmap* — drafting a first pass at the value proposition worksheet, an outcome roadmap, or a risk table from real project material. Medium-high risk: this is where a plausible-sounding but unsupported row is most tempting to write, because the template has a blank waiting for it.

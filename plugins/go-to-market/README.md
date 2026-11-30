@@ -7,7 +7,7 @@ A head of marketing and eleven focused skills for small teams and solo builders.
 ## The skills
 
 | Skill | Use it when |
-|---|---|
+| --- | --- |
 | `marketing-lead` | You want a marketing plan, or don't know why nobody is using the product. Routes to the skills below and teaches as it goes. |
 | `mk-positioning` | Working out who the product is for, what it beats, and how to say it in one line. Built on April Dunford's positioning method. |
 | `mk-audience` | Choosing the first customer, writing an ideal customer profile, and finding who influences the buyer. |
@@ -39,7 +39,7 @@ No skill posts, sends, or publishes anything on your behalf. Plans and drafts co
 <summary>Compatibility at a glance</summary>
 
 | Skill | Claude Code | Claude app | Codex | ChatGPT | Other agents |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | marketing-lead | ✔ | ✔ | ✔ | ✔ | ✔ |
 | mk-audience | ✔ | ✔ | ✔ | ✔ | ✔ |
 | mk-brand-kit | ✔ | ✔ | ✔ | ✔ | ✔ |
@@ -163,7 +163,7 @@ Stakeholder check
 Example output, invented data (fictional product). Colors are exact values, and each pairing has a measured WCAG contrast ratio.
 
 | Role | Hex | Paired against | Contrast | Passes? |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Body text | #1F2A24 | background #F7F5EF | 13.61:1 | yes (4.5:1 normal text) |
 | Accent text, links | #2E6B4F | background #F7F5EF | 5.78:1 | yes |
 | Button label | #FFFFFF | button #2E6B4F | 6.30:1 | yes |
@@ -216,7 +216,7 @@ Persuasion levers used   none. Social proof is left out until a real result exis
 Example output, invented data (fictional product). Questions come from real conversations; one "not cited" result means check again, not give up.
 
 | Date | Assistant | Question | Mentioned? | Cited or described? | Position | Others named |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | 2026-09-01 | assistant A | how do I track watering for 40 plants | no | n/a | absent | two plant apps, both linked |
 | 2026-09-01 | assistant B | watering schedule app for plant collectors | yes | described, no link | mid-answer | one plant app |
 | 2026-09-15 | assistant A | how do I track watering for 40 plants | yes | cited, linked | first | none |
@@ -269,7 +269,7 @@ End of day
 Example output, invented data (fictional community). The rules page is fetched and dated before any post is drafted.
 
 | Date | Community | Give | Ask | Response | Give:ask |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 2026-09-02 | r/ExampleHouseplants (fictional) | rules fetched; answered 3 watering questions | none | 2 thanks, 1 follow-up | 3:0 |
 | 2026-09-09 | r/ExampleHouseplants | shared a free watering-log template | none | 40 upvotes, 6 saves | 4:0 |
 | 2026-09-16 | r/ExampleHouseplants | answered 2 questions | posted a build update in the weekly self-promo thread, per rule 4 | 5 comments, no complaints | 6:1 |
@@ -290,7 +290,7 @@ Example output, invented data (fictional community). The rules page is fetched a
 Example output, invented data (fictional product). One substantial piece, then short posts cut from it. Nothing is scheduled until the owner approves.
 
 | Angle | Platform | One-line point | Real fact used | Status |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | The finding | LinkedIn | collectors lose plants after trips, not on normal weeks | 6 of 6 interviews (invented) | drafted |
 | The how | Bluesky | build the schedule per room, not per plant | release notes v0.4 | drafted |
 | The proof | LinkedIn | MISSING INFORMATION: needs a beta result from owner | none yet | blocked |
@@ -344,13 +344,13 @@ Reply-rate assumption: 1 in 10 (ASSUMPTION until the first batch of 20)
 Example output, invented data (fictional product). Emails fire on what someone did, not on a fixed day count.
 
 | Stage | What moves someone in | Recorded in | Next-stage trigger |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Waitlist | joined the waitlist | email tool | invite accepted |
 | Signed up | account created | product database | adds a second room |
 | Activated | 2+ rooms set up | product database | waters on schedule in week 2 |
 
 | # | Trigger | Goal | The one ask |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1 | signed up | set expectations | add your first room |
 | 2 | no second room after 3 days | remove the blocker | add one more room |
 | 3 | second room added | point at the next win | turn on travel mode |
@@ -373,7 +373,7 @@ Results are read from clicks, replies, and unsubscribes. Open rate is context on
 Example output, invented data (fictional product). Every metric sits on one funnel stage and has a formula you can recompute by hand.
 
 | Stage | Metric | Formula | Source | Something's-wrong trigger | This period |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | Acquisition | waitlist sign-ups by channel | new sign-ups grouped by source tag | email tool | any channel drops 30% week on week | 118 |
 | Activation | second-room rate | users with 2+ rooms ÷ sign-ups, 3-day window | product database | below 40% | 45% |
 | Revenue | trial-to-paid | not yet applicable: pre-launch | none | none | none |
@@ -393,7 +393,7 @@ Checks            no early peeking; traffic split matches the 50/50 setting
 
 ### Claude Code
 
-```
+```text
 /plugin marketplace add stylusnexus/agent-plugins
 /plugin install go-to-market@stylus-nexus
 ```
@@ -402,7 +402,7 @@ Skills are namespaced: `/go-to-market:marketing-lead`.
 
 ### Codex
 
-```
+```text
 codex plugin marketplace add stylusnexus/agent-plugins
 codex plugin add go-to-market@stylus-nexus
 ```

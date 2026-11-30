@@ -14,6 +14,7 @@ Render, Better Stack, Sentry, and PostHog are the example stack. Map each step t
 ## Workflow
 
 1. **Health-check endpoint.** Every service needs one, cheap and dependency-light:
+
    ```ts
    // app/api/health/route.ts (Next.js App Router; Prisma shown as the example DB client)
    export async function GET() {
@@ -25,6 +26,7 @@ Render, Better Stack, Sentry, and PostHog are the example stack. Map each step t
      }
    }
    ```
+
    Set the host's health check path to it (Render: service **Settings > Health Check Path**). A new deploy that cannot reach the database then fails its check and does not receive traffic. Keep the check to the one dependency the service cannot run without; a slow third-party call here turns someone else's outage into yours.
 
 2. **Uptime checks.** One monitor per public-facing service, hitting the health path (or the homepage for a static site) every 1-3 minutes. In Better Stack, set the monitor's **confirmation period** (Configure > Advanced settings) to at least one check interval so a single transient failure does not open an incident, and set a **recovery period** so a flapping service does not auto-resolve. Add maintenance windows around planned work known to cause a blip.
@@ -35,6 +37,7 @@ Render, Better Stack, Sentry, and PostHog are the example stack. Map each step t
    - Pass: a test log line written by the app appears in the log tool within a few minutes.
 
 4. **Error tracking.** Capture unhandled exceptions, plus a curated set of *handled* errors that signal real problems (webhook signature failures, payment exceptions):
+
    ```ts
    import * as Sentry from '@sentry/nextjs';
    try {
@@ -44,6 +47,7 @@ Render, Better Stack, Sentry, and PostHog are the example stack. Map each step t
      return new Response('Payment processing failed', { status: 500 });
    }
    ```
+
    Tag by area (`billing`, `auth`, `llm`) so alert rules and triage (this pack's incident-response skill) can filter quickly.
 
 5. **Product analytics.** Instrument events per the analytics-instrumentation skill in the ship-pipeline pack. Session replay helps show *what the user was doing* when something broke; the error tracker stays the source of truth for the exception itself.
@@ -53,7 +57,7 @@ Render, Better Stack, Sentry, and PostHog are the example stack. Map each step t
 ## Alert thresholds (page vs ticket)
 
 | Signal | Action | Rationale |
-|---|---|---|
+| --- | --- | --- |
 | Uptime check fails past its confirmation period | **Page** | Real, user-facing |
 | 5xx rate > 5% over 5 min | **Page** | Broad impact, likely a bad deploy |
 | Single low-frequency exception | **Ticket** (daily digest) | Individually low impact |

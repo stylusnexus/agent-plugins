@@ -35,7 +35,7 @@ bash <this skill's directory>/scan.sh <command>
 ```
 
 | Command | What it does | Speed |
-|---|---|---|
+| --- | --- | --- |
 | `quick` (default) | Baseline package roots (the standard global/user dirs) | fastest |
 | `deep` | Full `$HOME` walk — catches packages outside standard roots | minutes |
 | `project <path>` | Scan one project/dir tree | seconds–minutes |
@@ -43,6 +43,7 @@ bash <this skill's directory>/scan.sh <command>
 | `catalogs` | Show which catalogs are in use + entry counts | instant |
 
 **Recommended flow:**
+
 1. `scan.sh refresh` — get the catalogs for the pinned commit (do this first).
 2. `scan.sh quick` — fast match against installed packages.
 3. Only escalate to `deep` if quick is clean but you want full `$HOME` coverage, or you're investigating a specific reported compromise.
@@ -59,7 +60,7 @@ Both the bumblebee install command and `refresh` use one upstream commit, pinned
 ## Exit codes
 
 | Exit | Meaning | What to do |
-|---|---|---|
+| --- | --- | --- |
 | `0` | `✅ CLEAN` — no installed package matches a catalog entry | Report clean, with the caveat above |
 | `1` | Error: bumblebee missing, no catalogs, unknown command, `refresh` could not reach GitHub, or the scan ended with no `scan_summary` record and no findings | Fix the setup and rerun; never report this as clean |
 | `2` | `🚨 N EXPOSURE FINDING(S)` | Act on the findings as described above |

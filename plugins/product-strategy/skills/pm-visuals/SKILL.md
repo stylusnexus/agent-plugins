@@ -8,6 +8,7 @@ description: "This skill should be used when product management work needs diagr
 Read [shared principles](references/principles.md). Produce an actual diagram together with decision-relevant analysis when a visual is requested or materially clarifies the work. A prose description of a diagram is not a delivered diagram.
 
 ## Analysis-to-visual contract
+
 1. Identify the decision, audience, scope, date, and relevant PM workflow. Establish the substantive analysis with `pm-canvas`, `pm-value-proposition`, `pm-discovery`, `pm-capabilities`, `pm-strategy-fit`, `pm-roadmap`, `pm-market-analysis`, `pm-teams`, or `pm-strategy` before selecting a visual form. Iterate as the visual exposes gaps.
 2. Create a small underlying table of nodes, factors, values, relationships, horizons, or statements. Assign stable IDs and evidence references. Separate observed evidence, inference, hypothesis, accepted choice, proposed target, and unknown. Accepted choices are not proven outcomes. Label fictional examples prominently.
 3. Preserve those distinctions in the diagram using text and shape/line patterns as well as color. Do not convert unknowns to zero, connect lines across missing observations, imply causal proof with an unsupported arrow, invent numeric scales, or present proposed dates as commitments. Add legends, units, scope, source/date, and scoring anchors where relevant.
@@ -15,6 +16,7 @@ Read [shared principles](references/principles.md). Produce an actual diagram to
 5. Validate labels, counts, plotted positions, hierarchy, missing data, attribution, and legibility. Inspect the rendered result when tools permit. State accurately which artifacts were created and what was checked; a structural HTML check is not a visual inspection.
 
 ## Choose the artifact
+
 - **Default to Mermaid** for static relationships, capability hierarchies, activity systems, and decision flows when the host renders it — it needs no external connector and stays fully text-portable. Label relationship types; provide a table fallback. Do not depend on a remote Mermaid CDN in an offline artifact.
 - **Lucid is an optional connector**, not a default. Read [Lucid and Mermaid routing](references/lucid-mermaid.md) for when it's worth using instead — mainly editable workshop boards a static diagram can't represent. Inspect live tool capabilities before relying on it, and never assume it exists on a given host. Do not silently drop a diagram type the user specifically asked for because the preferred tool isn't available — fall back and say so.
 - Use editable standalone HTML with inline SVG/CSS for canvases, plotted curves, discovery diagrams, or multi-panel reports. Keep essential content usable without scripts or network access. Include semantic headings, SVG titles/descriptions, accessible data tables, readable contrast, and print styles. Editable source does not imply a drag-and-drop editor.
@@ -24,7 +26,7 @@ Read [shared principles](references/principles.md). Produce an actual diagram to
 ## Match the diagram to the analysis
 
 | Diagram | Required visual | Required analysis |
-|---|---|---|
+| --- | --- | --- |
 | Product Strategy Canvas | Five labeled sections from Roger Martin and A.G. Lafley's *Playing to Win* choice cascade — Winning Aspiration, Where to Play, How to Win, Capabilities, Management Systems — plus a Key Measures & Open Assumptions section | Explain reinforcing choices, trade-offs, assumptions, and decisions; show who could copy this and why they wouldn't. Distinguish this from a value curve. |
 | Value curve | Factors on horizontal axis; explicitly anchored offering level vertically; current alternatives as observed series; proposed targets visibly distinct; breaks at unknowns | Define segment, factor relevance, rating method, evidence, and what divergence sacrifices or improves. Never claim the highest total is the best strategy. |
 | Double Diamond discovery | Discover/Define (problem space) and Develop/Deliver (solution space) as two divergent/convergent diamonds; uncertainty and iteration visible | Link research to problem framing, then competing solutions and tests. Show evidence/decision gates; diamonds do not mandate a waterfall or prove validation. |
@@ -38,15 +40,19 @@ Read [shared principles](references/principles.md). Produce an actual diagram to
 | SWOT | Strengths/Weaknesses internal; Opportunities/Threats external in a labeled 2×2 | Support each item and convert consequential combinations into choices/tests. A wish is not a strength; a feature idea alone is not an external opportunity. |
 
 ## Reuse without copying conclusions
+
 Read [templates](references/templates.md) for input contracts and reusable layouts. Open [offline gallery](examples/diagram-gallery.html) as a worked visual example. Every example is fictional; replace data and evidence before project use. Do not merely link the gallery as if it were the user's finished analysis. Generate the requested project-specific artifact and link it.
 
 For narrow work create only the useful view. For larger work keep stable IDs across strategy, capability gaps, objectives, discovery tests, and roadmap bets so the user can follow the reasoning. Do not build a generic rendering framework to satisfy a one-off diagram request.
 
 ## Artifact creation and human review
+
 Read the [artifact and redline workflow](../product-manager/references/artifacts.md) when creating, rendering, editing, or reviewing deliverables, including browser inspection requirements. For standalone HTML beyond the diagrams covered here, or an editorial redline pass on wording, use the host's `html`/`redline` skills, or the `html`/`redline` skills from the `reporting-comms` plugin when installed.
 
 ## Kano model
+
 Use the [Kano workflow](../pm-discovery/references/kano.md) when assessing expected basics, performance attributes and delighters. It covers paired questions, response classification, mixed findings, conceptual diagrams and strategy-aware prioritization. Do not infer survey findings from team opinion.
 
 ## Journey maps
+
 Use the [guided journey workflow](../pm-discovery/references/journey-mapping.md) for evidence-linked lanes, variants, Lucid setup, Mermaid fallback, browser checks and redline feedback. Do not fabricate numeric emotions to satisfy chart syntax.

@@ -9,7 +9,7 @@ None of this is exotic. A missing rate limit on an endpoint that calls a paid AP
 ## The skills
 
 | Skill | Use it when |
-|---|---|
+| --- | --- |
 | `rate-limit-audit` | Before launch, or after adding an endpoint that calls a paid API (LLM, email, SMS) or handles auth. Inventories every such endpoint and checks each actually has a limit. |
 | `exposure-scan` | Periodically, and after any dependency change. Checks installed packages across npm, Go, PyPI, RubyGems, and MCP servers against threat-intelligence catalogs for known-compromised releases. |
 | `auth-hardening` | Auth is in place and needs auditing — session and cookie configuration, CSRF, OAuth scopes, per-route protection. |
@@ -28,7 +28,7 @@ None of this is exotic. A missing rate limit on an endpoint that calls a paid AP
 ## Rule ownership
 
 | Skill | Owns |
-|---|---|
+| --- | --- |
 | `rate-limit-audit` | Abuse and cost ceilings on endpoints |
 | `exposure-scan` | Supply chain — what you installed and whether it's known-compromised |
 | `auth-hardening` | Identity, sessions, and per-route access control |
@@ -56,7 +56,7 @@ The one worth running first is `privacy-audit`, because it's the only one whose 
 <summary>Compatibility at a glance</summary>
 
 | Skill | Claude Code | Claude app | Codex | ChatGPT | Other agents |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | agent-tooling-review | ✔ | ◐ | ✔ | ◐ | ✔ |
 | auth-hardening | ✔ | ◐ | ✔ | ◐ | ✔ |
 | exposure-scan | ✔ | ✖ | ✔ | ✖ | ✔ |
@@ -81,7 +81,7 @@ When to reach for which skill, from design to launch:
 Each check reports in its own words, and none of them counts a check that did not run as a pass:
 
 | Skill | Status words | What never counts as a pass |
-|---|---|---|
+| --- | --- | --- |
 | `threat-model` | OPEN-BLOCKS · OPEN · MITIGATED · ACCEPTED | A blocking threat accepted by the person writing the model |
 | `security-headers` | PASS · FAIL · UNVERIFIED · CONDITIONAL (CSP still report-only) | A header read from config with no live capture |
 | `secrets-leak-audit` | LEAK · CLEAN · UNVERIFIED | A door that could not be checked |
@@ -484,7 +484,7 @@ no export flow exists, so the draft says "contact us".
 
 ### Claude Code
 
-```
+```text
 /plugin marketplace add stylusnexus/agent-plugins
 /plugin install hardening@stylus-nexus
 ```
@@ -493,7 +493,7 @@ Skills are namespaced: `/hardening:rate-limit-audit`.
 
 ### Codex
 
-```
+```text
 codex plugin marketplace add stylusnexus/agent-plugins
 codex plugin add hardening@stylus-nexus
 ```

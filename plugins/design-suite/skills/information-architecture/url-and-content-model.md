@@ -3,6 +3,7 @@
 ## 1. URL structure
 
 URLs are part of the interface: people read, share, bookmark and return to them.
+
 - Readable and predictable: lowercase, hyphens between words, words from the user's vocabulary (match the label; see labels-and-taxonomy.md).
 - Reflect the hierarchy where it is stable: `/projects/northwind/invoices`.
 - Stable identifiers in the path or query so titles can change without breaking links: `/projects/1234-northwind` (id first or alongside; slug is decorative).
@@ -21,7 +22,7 @@ URLs are part of the interface: people read, share, bookmark and return to them.
 A content type is a repeatable kind of content with defined fields. For each, document:
 
 | Field | Meaning |
-|---|---|
+| --- | --- |
 | Name | Plain label ("Guide", "Release note") |
 | Purpose | The task or question it serves |
 | Fields | Required and optional, with type, limits, and who supplies each |
@@ -32,6 +33,7 @@ A content type is a repeatable kind of content with defined fields. For each, do
 | Source of truth | Where the authoritative copy lives |
 
 Rules:
+
 - Create a new type only when structure, layout, or lifecycle truly differ; otherwise add a field or a tag.
 - Fields hold one kind of thing; avoid a free-text field that mixes several.
 - Separate content from presentation so one item can appear in several places (list, search result, related links).
@@ -42,6 +44,7 @@ Rules:
 ## 3. Relationships
 
 Document how types relate:
+
 - One-to-many: project has many tasks.
 - Many-to-many: article has many tags; tag has many articles.
 - Hierarchy: parent and child.
@@ -57,6 +60,7 @@ Check that every item has at least one route in (from navigation, search or a pa
 ## 4. Moving, renaming and retiring pages
 
 Before changing any URL:
+
 1. Inventory old URLs (from the sitemap, routes, analytics if supplied, backlinks if available, internal links, docs, emails, bookmarks).
 2. Define each old-to-new mapping in a redirect map.
 3. Prefer the most specific match; avoid sending everything to the home page.

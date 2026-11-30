@@ -685,10 +685,6 @@ they leave, a heading scrubbed from 140 to 60 px, a title card that scales down 
 readers called it quiet and the page "one sheet". Travel stays under 8%; the overlay is a flat ink at
 up to 35%, not a gradient. Static where unsupported or reduced.
 
-
-
-
-
 ### Page to page
 
 Navigation between pages of the site with the browser's own view transitions: the old page fades

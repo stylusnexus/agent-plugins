@@ -26,14 +26,14 @@ The examples below use a fictional package, `acme-sdk` — substitute the real r
 ### Pre-1.0 Rules (current package version starts with 0.x)
 
 | Bump | Trigger |
-|---|---|
+| --- | --- |
 | **Minor** (0.x.0 -> 0.(x+1).0) | Any breaking change: renamed/removed exports from `src/index.ts`, changed required fields in `src/types/index.ts`, removed or renamed public methods in `src/client.ts` |
 | **Patch** (0.x.y -> 0.x.(y+1)) | Bug fixes, new entries in `src/config/default-config.ts`, new eval samples, documentation, non-breaking additions |
 
 ### Post-1.0 Rules (package version >= 1.0.0)
 
 | Bump | Trigger |
-|---|---|
+| --- | --- |
 | **Major** (x.0.0 -> (x+1).0.0) | Breaking changes: renamed/removed exports, changed required fields in types, removed/renamed public methods |
 | **Minor** (x.y.0 -> x.(y+1).0) | New features: new resource adapters, new config options, new public methods (backward-compatible) |
 | **Patch** (x.y.z -> x.y.(z+1)) | Bug fixes, config updates, documentation changes |
@@ -41,6 +41,7 @@ The examples below use a fictional package, `acme-sdk` — substitute the real r
 ### Breaking Change Signals
 
 Look for these in the diff:
+
 - Removed or renamed `export` statements in the package entry point
 - Changed `interface`/`type` definitions with new required fields, removed fields, or type changes
 - Renamed or removed public methods on the main exported class
@@ -55,7 +56,7 @@ Look for these in the diff:
 
 ## Output Format
 
-```
+```text
 Version Check Report
 ====================
 Current version: 0.2.0
