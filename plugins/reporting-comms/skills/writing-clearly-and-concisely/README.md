@@ -1,7 +1,7 @@
 <!-- skill-readme:begin -->
 # writing-clearly-and-concisely
 
-Apply Strunk's timeless writing rules to ANY prose humans will read—documentation, commit messages, error messages, explanations, reports, or UI text. Makes your writing clearer, stronger, and more professional.
+Applies the usage and composition rules from William Strunk Jr.'s 1918 The Elements of Style to make any prose a person will read clearer and shorter. Use for documentation, commit and PR text, interface strings, errors, code comments, reports, explanations, and any other human-facing text you draft or edit.
 
 [![Claude: Code full, app full](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%9C%94-brightgreen)](../../../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT full](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%9C%94-brightgreen)](../../../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../../../README.md#compatibility)
 

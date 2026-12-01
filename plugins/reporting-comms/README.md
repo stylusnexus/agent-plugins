@@ -226,11 +226,11 @@ You:    humanize this: "We're thrilled to announce Travel Mode, a pivotal
 
 Agent:  Travel mode pauses your watering reminders while you're away.
 
-        What changed:
+        Change log:
         - cut "We're thrilled to announce" (enthusiastic opening)
         - cut "pivotal" and "seamlessly" (AI vocabulary, promotional)
-        - cut "highlighting our commitment..." (trailing pseudo-analysis)
-        - "Travel Mode" to "Travel mode" (title case)
+        - cut "highlighting our commitment..." (trailing interpretation)
+        - "Travel Mode" to "Travel mode" (Title Case Headings)
         Kept: the one claim, unchanged. Nothing added.
 ```
 

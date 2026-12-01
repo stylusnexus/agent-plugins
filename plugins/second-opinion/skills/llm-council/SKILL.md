@@ -11,6 +11,8 @@ The council fixes this. It runs your question through 5 independent advisors, ea
 
 This is adapted from Andrej Karpathy's LLM Council. He dispatches queries to multiple models, has them peer-review each other anonymously, then a chairman produces the final answer. We do the same thing inside Claude using sub-agents with different thinking lenses instead of different models.
 
+Credit: this skill is adapted, mostly word for word, from public versions of it: [tenfoldmarc/llm-council-skill](https://github.com/tenfoldmarc/llm-council-skill), whose README states MIT, and [aiwithremy/claude-skills-llm-council](https://github.com/aiwithremy/claude-skills-llm-council), where no license was found. Both credit Ole Lehmann.
+
 ---
 
 ## When to run the council

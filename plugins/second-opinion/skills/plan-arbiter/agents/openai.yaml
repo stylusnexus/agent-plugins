@@ -1,4 +1,4 @@
 interface:
   display_name: "Plan Arbiter"
-  short_description: "Compare competing agent plans and pick one."
-  default_prompt: "Use $plan-arbiter to compare competing plans, cross-review them, and choose an execution plan."
+  short_description: "Compare rival plans and pick one to run"
+  default_prompt: "Use $plan-arbiter to compare these plans and tell me which one to execute."

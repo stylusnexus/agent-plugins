@@ -1,114 +1,141 @@
 ---
 name: plan-arbiter
-description: Use when asked to compare, cross-review, merge, judge, choose, or arbitrate competing plans from multiple agents such as Codex and Claude Code; when given two or more proposed plans, session IDs, transcripts, plan documents, PR descriptions, or pasted strategies; or when the user wants one recommended execution plan after agents review each other's proposals.
+description: >
+  Judge two or more competing implementation plans and return one plan to
+  execute. Use when asked to compare, cross-review, merge, rank or choose
+  between plans, including plans written by different agents such as Codex
+  and Claude Code, supplied as session IDs, transcripts, plan files, PR
+  descriptions or pasted text. Returns a short decision memo with a verdict
+  of Adopt, Hybrid or Revise first.
 ---
 
 # Plan Arbiter
 
-Turn competing plans into one executable direction. Preserve the best ideas,
-reject weak assumptions, and produce a clear handoff instead of a blended mush.
+Several plans exist for the same job. Your task is to decide which one the
+user should run, or which parts to combine, and to say why in a memo the user
+can act on. You arbitrate; you do not implement unless the user already asked
+for execution (see [Approval](#approval)).
 
-## Workflow
+With only one plan, this skill is the wrong tool: review that plan on its own
+merits instead.
 
-1. Collect the source plans.
-2. Normalize each plan into comparable claims.
-3. Cross-review the plans against each other and the real codebase or task
-   context.
-4. Choose a winner, merge a better hybrid, or send the plans back for revision.
-5. Produce one execution handoff with verification gates and rejected
-   alternatives.
+## 1. Gather every plan
 
-Planning is read-only unless the user explicitly asks you to implement after the
-decision.
+A plan may be a file on disk, text in the chat (including earlier messages), or a
+reference to a session, transcript, pull request, review comment or visual plan.
 
-## Collect Source Plans
+- Go to the original source when you can reach it. Summaries drop
+  assumptions, and dropped assumptions are where plans differ most.
+- If a source cannot be reached, work with what you have and list the
+  missing piece as a risk in the memo.
+- When the user wants you to hold off until an unfinished plan is complete,
+  keep checking until it is finished or clearly stuck.
+- Pasted text alone is enough to produce a verdict. Say which claims you
+  could not check against real code.
 
-Accept plans as pasted text, local files, session IDs, transcript paths, PRs,
-comments, visual-plan links, or chat history. Resolve the original artifacts
-when possible so you can see prompt changes and assumptions that may be missing
-from a final summary.
+## 2. Extract comparable facts
 
-If a plan is still being written and the user asked you to wait, monitor it
-until it is done or blocked. If a plan cannot be resolved, continue with the
-available plan text and mark the missing source as a risk.
+Reduce each plan to the same set of facts so they can be lined up side by
+side:
 
-## Normalize
+| Fact | What to record |
+| --- | --- |
+| Goal and boundaries | What it sets out to deliver and what it leaves out |
+| Assumptions | What it takes as true; open questions it raises or ignores |
+| Surfaces touched | Files, modules, APIs, data, UI, user flows |
+| Order | The sequence of steps and what each depends on |
+| Testing | How it proves the change works |
+| Exposure | Migrations, irreversible steps, rollback path |
+| Cost | Size, complexity, and what kind of executor it needs |
 
-For each plan, extract:
+Length earns nothing. A plan scores higher when it names real code, states
+its tradeoffs openly, and has steps someone could start on today.
 
-- Objective and scope.
-- Key assumptions and unresolved questions.
-- Proposed files, modules, APIs, data shapes, UI states, or workflows.
-- Implementation sequence.
-- Validation strategy.
-- Rollback or migration concerns.
-- Cost, complexity, and expected executor fit.
+## 3. Cross-check
 
-Do not reward verbosity. Prefer plans that are concrete, grounded in real code,
-and honest about tradeoffs.
+Test each plan against four things:
 
-## Cross-Review
+1. **The request.** Does it solve what the user asked, not a neighbouring
+   problem?
+2. **Reality.** Check claims against whatever you can open, including the code, its docs and tests,
+   screenshots or external systems the plan relies on. Note claims that do
+   not match.
+3. **Weak spots.** Hidden dependencies, missing tests, risky ordering, vague
+   steps, added scope, choices that cannot be undone.
+4. **Complements.** Strengths one plan has that another lacks, such as a
+   cleaner design in one and a better test path in the other.
 
-Review each plan as if another capable agent wrote it:
+For large plans or a large codebase, you may hand independent checks to
+subagents, for example a technical pass and a product-fit pass, then
+reconcile their findings yourself.
 
-- Check whether it satisfies the user's actual request.
-- Verify claims against the repo, docs, tests, screenshots, or external systems
-  when those are relevant and available.
-- Identify hidden dependencies, missing tests, risky sequencing, vague steps,
-  unnecessary scope, and hard-to-reverse decisions.
-- Notice complementary strengths: one plan may have the better architecture
-  while another has the better migration or validation path.
-- Separate plan quality from executor preference. A cheaper/faster executor can
-  be the right choice for implementation even when another model produced the
-  best critique.
+## 4. Rank
 
-Use subagents for independent review when the plans are large, the codebase is
-wide, or the decision would benefit from separate technical and product passes.
+Apply these criteria in this order. A later criterion only breaks ties left
+by the earlier ones:
 
-## Decide
+1. Correct, and fits the request.
+2. Rests on things that exist in the project, not assumed ones.
+3. Simplest first implementation that keeps later options open.
+4. Stronger validation and rollback.
+5. Lower execution cost in time and tokens, considered only once quality is
+   acceptable.
 
-Choose one of three outcomes:
+Keep two questions apart: which plan is best, and who should carry it out. A
+strong plan can be fine for a cheaper executor to run.
 
-- **Adopt:** pick one plan mostly as written.
-- **Hybrid:** combine specific pieces into a stronger execution plan.
-- **Revise first:** request another planning pass because both plans miss a
-  key constraint or depend on an unresolved decision.
+## 5. Decide
 
-Use this tie-break order:
+Pick exactly one verdict:
 
-1. Correctness and fit to the user's request.
-2. Grounding in real files, APIs, tests, data, and UI behavior.
-3. Simpler first implementation that does not block the intended future.
-4. Better validation and rollback story.
-5. Lower token/time cost for execution once quality is acceptable.
+- **Adopt**: one plan wins and runs mostly as written.
+- **Hybrid**: build from named parts of more than one plan.
+- **Revise first**: every plan misses a key constraint or depends on a
+  decision nobody has made. Send it back with the specific gap.
 
-## Handoff
+## 6. Write the memo
 
-Return a compact decision memo:
+One short memo, using these labels so it lines up with the pack's example:
 
-```md
-Decision
-- Adopt Plan A / Hybrid / Revise first.
+- **Decision**: the verdict, and which plan or parts.
+- **Why**: the evidence that decided it and the tradeoffs accepted.
+- **Execution**: ordered steps, each naming the files or surfaces it touches.
+- **Borrowed**: pieces kept from the plans that lost.
+- **Rejected**: ideas dropped, each with its reason.
+- **Verification**: checks required before calling it done: tests, browser
+  checks, screenshots, CI, review, deploy.
+- **Executor**: the recommended agent or model tier, and why.
 
-Why
-- The deciding evidence and tradeoffs.
+## Approval
 
-Execution Plan
-- Ordered steps with files or surfaces to touch.
+Arbitration is read-only. Do not edit files while comparing plans.
 
-Borrowed From Other Plans
-- Useful pieces kept from non-winning plans.
+- If the user already asked for the work to be carried out and the chosen
+  path is unambiguous, state the verdict in a line or two, then proceed.
+- Otherwise stop at the memo and wait for the user to approve.
 
-Rejected
-- Ideas intentionally not taking, with reasons.
+## Example
 
-Verification
-- Tests, browser checks, screenshots, CI, review, or deploy checks needed.
+The user pastes two plans for adding CSV export to a reports page. Plan A
+(from Codex) adds a server endpoint that streams rows and reuses the existing
+report query. Plan B (from Claude Code) builds the CSV in the browser and has
+a thorough test list, but loads every row into memory.
 
-Executor Recommendation
-- Which agent/model should implement and why.
+A short check of the repo shows reports can reach 200,000 rows, so Plan B's
+browser approach will stall on large reports.
+
+```text
+Decision: Hybrid. Plan A's server streaming, Plan B's test list.
+Why: Plan B holds every row in memory; real reports reach 200k rows.
+  Plan A reuses reportQuery() in src/reports/query.ts, so no new SQL.
+Execution:
+  1. Add GET /reports/:id/export.csv in src/reports/routes.ts (Plan A).
+  2. Stream rows via reportQuery() with a cursor (Plan A).
+  3. Add the Export button in src/reports/ReportPage.tsx.
+  4. Add tests for quoting, empty reports and permissions (Plan B).
+Borrowed: Plan B's edge-case tests and its button placement.
+Rejected: Plan B's in-browser CSV builder (memory); Plan A's new
+  export-jobs table (not needed for a first version).
+Verification: unit tests, one 200k-row export timed locally, CI green.
+Executor: a mid-tier coding model; the hard choice is already made.
 ```
-
-When the user already asked for execution and the chosen path is clear, proceed
-with the selected plan after reporting the decision briefly. Otherwise stop at
-the handoff and ask for approval.

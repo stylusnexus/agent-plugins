@@ -1,7 +1,7 @@
 <!-- skill-readme:begin -->
 # plan-arbiter
 
-Use when asked to compare, cross-review, merge, judge, choose, or arbitrate competing plans from multiple agents such as Codex and Claude Code; when given two or more proposed plans, session IDs, transcripts, plan documents, PR descriptions, or pasted strategies; or when the user wants one recommended execution plan after agents review each other's proposals.
+Judge two or more competing implementation plans and return one plan to execute. Use when asked to compare, cross-review, merge, rank or choose between plans, including plans written by different agents such as Codex and Claude Code, supplied as session IDs, transcripts, plan files, PR descriptions or pasted text. Returns a short decision memo with a verdict of Adopt, Hybrid or Revise first.
 
 [![Claude: Code full, app partial](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%97%90-brightgreen)](../../../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT partial](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%97%90-brightgreen)](../../../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../../../README.md#compatibility)
 

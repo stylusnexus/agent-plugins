@@ -1,7 +1,7 @@
 <!-- skill-readme:begin -->
 # human-writing
 
-Write content that sounds natural, conversational, and authentically human - avoiding AI-generated patterns, corporate speak, and generic phrasing. Also handles the "humanize this" / "humanise this" trigger - a meaning-preserving rewrite that strips signs of AI writing.
+Drafts prose that reads as written by a particular knowledgeable person with a point of view, not a generic model or corporate voice. Also runs a meaning-preserving rewrite that strips machine-writing residue from supplied text when the user says 'humanize this' or 'humanise this'.
 
 [![Claude: Code full, app full](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%9C%94-brightgreen)](../../../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT full](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%9C%94-brightgreen)](../../../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../../../README.md#compatibility)
 
@@ -26,11 +26,11 @@ You:    humanize this: "We're thrilled to announce Travel Mode, a pivotal
 
 Agent:  Travel mode pauses your watering reminders while you're away.
 
-        What changed:
+        Change log:
         - cut "We're thrilled to announce" (enthusiastic opening)
         - cut "pivotal" and "seamlessly" (AI vocabulary, promotional)
-        - cut "highlighting our commitment..." (trailing pseudo-analysis)
-        - "Travel Mode" to "Travel mode" (title case)
+        - cut "highlighting our commitment..." (trailing interpretation)
+        - "Travel Mode" to "Travel mode" (Title Case Headings)
         Kept: the one claim, unchanged. Nothing added.
 ```
 
