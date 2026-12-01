@@ -30,8 +30,22 @@ Read inputs only from local files and the shell. The block-catalog fetch is allo
 1. Pick the folder: `plans/<slug>/` if it should be committed, otherwise a git-ignored or temporary folder such as `.agent-native/plans/<slug>/`.
 2. Gather the change. These helpers read local files only and write nothing to a database: `npx @agent-native/core@0.200.0 recap collect-diff`, `npx @agent-native/core@0.200.0 recap scan`, and `npx @agent-native/core@0.200.0 recap build-prompt --local-files`. Run each with `--help` for its flags. `git diff`, `git log` and `gh pr diff` work too.
 3. Fetch the block catalog: `npx @agent-native/core@0.200.0 plan blocks --out plan-blocks.md` (add `--format schema` for full JSON Schema and examples).
-4. Write `plan.mdx`, and optionally `canvas.mdx`, `prototype.mdx` and `.plan-state.json`. Set `kind: "recap"` and `localOnly: true` in the frontmatter or state.
+4. Write `plan.mdx`, and optionally `canvas.mdx`, `prototype.mdx` and `.plan-state.json`. `plan.mdx` starts with this frontmatter:
+
+   ```yaml
+   ---
+   title: "<recap title>"
+   brief: "<one-line summary>"
+   kind: "recap"
+   localOnly: true
+   ---
+   ```
+
+   To generate a starter folder with this header and `.plan-state.json`, run `npx @agent-native/core@0.200.0 plan local init --title "<title>" --brief "<summary>" --kind recap --dir <recap-dir>`, then replace the placeholder body.
 5. Validate: `npx @agent-native/core@0.200.0 plan local check --dir <recap-dir>`. Always run this before serving.
+
+   **A pass does not prove the recap will display.** `check` is a quick offline lint, not the Plan app's full schema. In local mode, `verify` can also exit successfully while `validation.ran` is `false`: it skips the hosted validator so the source stays on this machine. Read `validation` and `warnings` in its output. For full validation without sending the source out, run a local Plan app that offers `validate-local-plan-source` and pass `--app-url http://localhost:8096`. Without one, tell the user that only the offline lint ran, and open the page to confirm it displays before calling it checked.
+
 6. Serve: `npx @agent-native/core@0.200.0 plan local serve --dir <recap-dir> --kind recap --open`. Report the URL it prints, or the one in `<recap-dir>/.plan-url`. To test without a browser: `npx @agent-native/core@0.200.0 plan local verify --dir <recap-dir> --kind recap`.
 
 Never invent a hosted URL, and never publish just to get a link. Tell the user:

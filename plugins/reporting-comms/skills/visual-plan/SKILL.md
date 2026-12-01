@@ -39,8 +39,22 @@ Read context only from local files and the shell. Plan content never goes to the
 2. Fetch the block catalog:
    `npx @agent-native/core@0.200.0 plan blocks --out plan-blocks.md`
    Add `--format schema` when you need full per-block JSON Schema and examples. If the machine is offline, author from this skill's references and rely on the check step to catch bad tags.
-3. Write the files. The tool fixes these names: `plan.mdx` (frontmatter and document blocks), and optionally `canvas.mdx` (top canvas), `prototype.mdx` and `.plan-state.json`.
+3. Write the files. The tool fixes these names: `plan.mdx` (frontmatter and document blocks), and optionally `canvas.mdx` (top canvas), `prototype.mdx` and `.plan-state.json`. `plan.mdx` starts with this frontmatter:
+
+   ```yaml
+   ---
+   title: "<plan title>"
+   brief: "<one-line summary>"
+   kind: "plan"
+   localOnly: true
+   ---
+   ```
+
+   To generate a starter folder with this header and `.plan-state.json`, run `npx @agent-native/core@0.200.0 plan local init --title "<title>" --brief "<summary>" --kind plan --dir <plan-dir>`, then replace the placeholder body.
 4. Validate: `npx @agent-native/core@0.200.0 plan local check --dir <plan-dir>`. Fix every unknown tag and missing field.
+
+   **A pass does not prove the plan will display.** `check` is a quick offline lint, not the Plan app's full schema. In local mode, `verify` can also exit successfully while `validation.ran` is `false`: it skips the hosted validator so the source stays on this machine. Read `validation` and `warnings` in its output. For full validation without sending the source out, run a local Plan app that offers `validate-local-plan-source` and pass `--app-url http://localhost:8096`. Without one, tell the user that only the offline lint ran, and open the page to confirm it displays before calling it checked.
+
 5. Serve: `npx @agent-native/core@0.200.0 plan local serve --dir <plan-dir> --kind plan --open`. It prints a URL and writes it to `<plan-dir>/.plan-url`. Report that URL.
    To test the bridge without a browser, run `npx @agent-native/core@0.200.0 plan local verify --dir <plan-dir> --kind plan`; it prints diagnostics, including a `bridgeUrl`, and exits.
 6. Feedback arrives in chat or in files. Edit the MDX directly, serve again, and report the new URL.
