@@ -56,7 +56,7 @@ Nine packs, grouped by the job rather than the technology. Each pack's README ca
 <summary><b>ship-pipeline</b> · 16 skills</summary>
 
 | Skill | What it covers |
-| --- | --- |
+|---|---|
 | `analytics-instrumentation` | PostHog event taxonomy — `object_verb` naming, property schemas, identify/reset/group calls, PII exclusion, LLM usage events, and the starter dashboards |
 | `api-design` | Route handler conventions — resource naming, versioning, pagination, the error envelope, Zod request/response validation, status codes, generated OpenAPI, and response scrubbing |
 | `backup-verify` | Backup existence and restore-testing; the go/no-go before a risky mutation |
@@ -82,7 +82,7 @@ Nine packs, grouped by the job rather than the technology. Each pack's README ca
 <summary><b>reporting-comms</b> · 7 skills</summary>
 
 | Skill | What it covers |
-| --- | --- |
+|---|---|
 | `html` | Output is complex enough that a wall of terminal text loses it — plans, code reviews, research, comparisons, configs, reports. Produces one self-contained, reading-first HTML file. |
 | `human-writing` | Text reads as machine-generated: corporate speak, generic phrasing, the familiar AI cadence. Rewrites toward something conversational and specific. |
 | `recap-table` | Someone asks "what did you change?" or wants a before/after comparison. Produces the table, not another paragraph. |
@@ -99,7 +99,7 @@ Nine packs, grouped by the job rather than the technology. Each pack's README ca
 <summary><b>second-opinion</b> · 6 skills</summary>
 
 | Skill | What it covers |
-| --- | --- |
+|---|---|
 | `agent-watchdog` | Another agent's work needs watching, auditing, comparing, or fixing, from a session ID or transcript. |
 | `debug-feedback-loop` | A bug needs a fast, deterministic pass/fail signal before hypothesising about causes — the step most debugging skips. |
 | `efficient-frontier-routing` | Any task in Claude Code or Codex where the model should match the work: small tasks stay local, routine work goes to cheaper subagents, and difficult decisions or risky reviews go to a stronger one. |
@@ -115,7 +115,7 @@ Nine packs, grouped by the job rather than the technology. Each pack's README ca
 <summary><b>hardening</b> · 12 skills</summary>
 
 | Skill | What it covers |
-| --- | --- |
+|---|---|
 | `agent-tooling-review` | An MCP server, plugin, or token is being connected to an agent, or an agent will run unattended. Applies least privilege and a human gate on irreversible actions. |
 | `auth-hardening` | Auth is in place and needs auditing — session and cookie configuration, CSRF, OAuth scopes, per-route protection. |
 | `exposure-scan` | Periodically, and after any dependency change. Checks installed packages across npm, Go, PyPI, RubyGems, and MCP servers against threat-intelligence catalogs for known-compromised releases. |
@@ -137,7 +137,7 @@ Nine packs, grouped by the job rather than the technology. Each pack's README ca
 <summary><b>release-ops</b> · 10 skills</summary>
 
 | Skill | What it covers |
-| --- | --- |
+|---|---|
 | `customer-support-triage` | A support email or ticket needs handling. Classifies it, tries to reproduce bugs, sets severity, files a GitHub issue with no customer PII, checks refunds against the written policy, and drafts the reply for a person to send. |
 | `dependency-upgrade` | Bulk dependency bumps. Treats them as a gated pipeline — inventory, batch, then type check, test, and E2E between batches — rather than one update command and hope. |
 | `incident-response` | A service is down, erroring, or degraded in production. Sets severity, runs a fixed triage order, decides on rollback first, drafts user comms, and writes a one-page blameless postmortem. |
@@ -157,7 +157,7 @@ Nine packs, grouped by the job rather than the technology. Each pack's README ca
 <summary><b>product-strategy</b> · 15 skills · 2 agents</summary>
 
 | Skill | What it covers |
-| --- | --- |
+|---|---|
 | `pm-canvas` | Filling in, teaching, or reviewing a one-page product strategy canvas. |
 | `pm-capabilities` | Mapping the business capabilities a strategy needs, and the gaps. |
 | `pm-discovery` | Planning interviews, testing assumptions, Kano surveys, journey maps, or A/B tests. |
@@ -184,7 +184,7 @@ Agents (Claude Code): `business-capability-modeler` `product-manager`
 <summary><b>go-to-market</b> · 12 skills · 2 agents</summary>
 
 | Skill | What it covers |
-| --- | --- |
+|---|---|
 | `marketing-lead` | You want a marketing plan, or don't know why nobody is using the product. Routes to the skills below and teaches as it goes. |
 | `mk-audience` | Choosing the first customer, writing an ideal customer profile, and finding who influences the buyer. |
 | `mk-brand-kit` | Settling a product's voice, palette, fonts, and logo use, and picking a design tool. |
@@ -208,7 +208,7 @@ Agents (Claude Code): `audience-scout` `marketing-lead`
 <summary><b>design-suite</b> · 10 skills · 12 agents</summary>
 
 | Skill | What it covers |
-| --- | --- |
+|---|---|
 | `accessibility-review` | You want a keyboard, screen-reader, contrast, reflow, target-size or motion review against WCAG 2.2 AA, with prioritised findings and fixes. |
 | `android-platform-design` | A screen ships on Android and must follow Material 3 and platform behaviour: navigation bar, rail and drawer by window size, edge-to-edge, predictive back, dynamic color, 48dp targets, TalkBack and font scaling. |
 | `apple-platform-design` | A screen ships on iOS, iPadOS, macOS or watchOS and must follow Apple conventions: tab bars and sheets, Dynamic Type, SF Symbols, safe areas, haptics, the Mac menu bar, VoiceOver and Reduce Motion handling. |
@@ -230,7 +230,7 @@ Agents (Claude Code): `accessibility-expert` `android-design-expert` `apple-desi
 <summary><b>codebase-intel</b> · 5 skills</summary>
 
 | Skill | What it covers |
-| --- | --- |
+|---|---|
 | `codebase-architecture-scanner` | You need architecture documentation that doesn't exist yet — layered high-level and detailed docs, with C4 context and sequence diagrams. |
 | `codebase-health` | Onboarding somewhere unfamiliar, planning a refactor, or diagnosing why one area keeps breaking. Reports complexity hotspots, churn, bus factor, and velocity from git history. |
 | `grill-with-docs` | A plan is drafted and needs challenging against the domain model that's already there, sharpening terminology and updating docs rather than inventing parallel vocabulary. |
@@ -245,7 +245,7 @@ Agents (Claude Code): `accessibility-expert` `android-design-expert` `apple-desi
 <summary><b>A–Z index</b> · every skill and its pack</summary>
 
 | Skill | Pack |
-| --- | --- |
+|---|---|
 | `accessibility-review` | [design-suite](./plugins/design-suite) |
 | `agent-tooling-review` | [hardening](./plugins/hardening) |
 | `agent-watchdog` | [second-opinion](./plugins/second-opinion) |
