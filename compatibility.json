@@ -651,6 +651,31 @@
         "level": "full"
       }
     },
+    "handoff": {
+      "pack": "reporting-comms",
+      "claude": {
+        "code": {
+          "level": "full"
+        },
+        "app": {
+          "level": "partial",
+          "note": "Writes the handoff from the conversation or what you paste; cannot probe your local repo with git or gh."
+        }
+      },
+      "codex_chatgpt": {
+        "codex": {
+          "level": "full",
+          "note": "The `gh pr status` probe needs network approval; if it fails, the open-PR line is left out."
+        },
+        "chatgpt": {
+          "level": "partial",
+          "note": "Writes the handoff from the conversation or what you paste; cannot probe your local repo with git or gh."
+        }
+      },
+      "other": {
+        "level": "full"
+      }
+    },
     "html": {
       "pack": "reporting-comms",
       "claude": {
@@ -1686,6 +1711,30 @@
         "level": "full"
       }
     },
+    "quick-recap": {
+      "pack": "reporting-comms",
+      "claude": {
+        "code": {
+          "level": "full"
+        },
+        "app": {
+          "level": "partial",
+          "note": "Writes the status line; cannot add the standing instruction to the AGENTS.md or CLAUDE.md on your machine."
+        }
+      },
+      "codex_chatgpt": {
+        "codex": {
+          "level": "full"
+        },
+        "chatgpt": {
+          "level": "partial",
+          "note": "Writes the status line; cannot add the standing instruction to the AGENTS.md or CLAUDE.md on your machine."
+        }
+      },
+      "other": {
+        "level": "full"
+      }
+    },
     "rate-limit-audit": {
       "pack": "hardening",
       "claude": {
@@ -1860,6 +1909,33 @@
         "level": "full"
       }
     },
+    "scrub-ai-tells": {
+      "pack": "reporting-comms",
+      "claude": {
+        "code": {
+          "level": "full",
+          "note": "The script needs Python 3."
+        },
+        "app": {
+          "level": "partial",
+          "note": "Runs the script on pasted text or uploaded files when code execution is available; cannot scan or rewrite files on your machine."
+        }
+      },
+      "codex_chatgpt": {
+        "codex": {
+          "level": "full",
+          "note": "The script needs Python 3."
+        },
+        "chatgpt": {
+          "level": "partial",
+          "note": "Runs the script on pasted text or uploaded files when code execution is available; cannot scan or rewrite files on your machine."
+        }
+      },
+      "other": {
+        "level": "full",
+        "note": "The script needs Python 3."
+      }
+    },
     "secrets-leak-audit": {
       "pack": "hardening",
       "claude": {
@@ -2006,6 +2082,28 @@
         "chatgpt": {
           "level": "partial",
           "note": "Writes billing code from pasted code; the Stripe CLI webhook test and database proof cannot run."
+        }
+      },
+      "other": {
+        "level": "full"
+      }
+    },
+    "table": {
+      "pack": "reporting-comms",
+      "claude": {
+        "code": {
+          "level": "full"
+        },
+        "app": {
+          "level": "full"
+        }
+      },
+      "codex_chatgpt": {
+        "codex": {
+          "level": "full"
+        },
+        "chatgpt": {
+          "level": "full"
         }
       },
       "other": {

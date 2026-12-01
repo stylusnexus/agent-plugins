@@ -145,7 +145,10 @@ The list below comes from the Wikipedia page's markup subpage:
 - `:contentReference[oaicite:N]{index=N}` and `[oai_citation:N‡domain]`
 - `citeturn0search0`, `citeturn0news0`, `citeturn1file0`, and image runs
   like `iturn0image0turn0image1`, often wrapped in invisible
-  private-use Unicode characters (search for them and remove them too)
+  private-use Unicode characters (search for them and remove them too).
+  For other character-level cleanup, such as zero-width characters, use
+  `scrub-ai-tells` if it is installed. Its script does not remove
+  private-use characters, and this skill does not require it
 - A bare source tally such as `+1` or `+3` glued to a site name
 - JSON fragments like `({"attribution":{"attributableIndex":"3-5"}})`
 - `[cite: 2, 6]` and bare numeric markers like `[1, 2]` with no matching

@@ -1,6 +1,6 @@
 ---
 name: recap-table
-description: Use when the user asks to recap, summarize, or show work as a table; wants a before/after or what-changed comparison; asks "what did you change", "recap that", "show me a table"; or invokes /recap-table. Works in any project.
+description: Use when the user asks to recap, summarize, or show work as a table; wants a before/after or what-changed comparison; asks "what did you change", "recap that"; or invokes /recap-table. Not for the one-line status line at the end of a reply; that is quick-recap. Works in any project.
 ---
 
 # Recap Table

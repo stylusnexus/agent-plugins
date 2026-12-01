@@ -28,10 +28,14 @@
       "title": "reporting-comms",
       "description": "The last mile — turning agent output into something a person wants to read, and getting their judgment back.",
       "skills": [
+        "handoff",
         "html",
         "human-writing",
+        "quick-recap",
         "recap-table",
         "redline",
+        "scrub-ai-tells",
+        "table",
         "writing-clearly-and-concisely"
       ]
     },
