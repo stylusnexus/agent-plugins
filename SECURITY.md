@@ -75,7 +75,11 @@ Each statement below can be checked in this repository or its GitHub settings.
   `BUMBLEBEE_CATALOG_DIR`). `readiness-review` writes its report (owner-only, never
   inside the reviewed repo). `npm-publish`'s `preflight.sh` bumps the version in local files,
   `release.sh` commits and pushes, `publish.sh` publishes to npm, and `setup-token.sh`
-  replaces one line in `~/.npmrc` and sets it to owner-only.
+  replaces one line in `~/.npmrc` and sets it to owner-only. `scrub-ai-tells`'s
+  `scrub_ai_tells.py` only reports unless run with `--write`, which rewrites the files
+  it is given (including text files under a given folder). Before each change it saves
+  the current content as `FILE.bak`, or the next free `FILE.bak.N`, unless
+  `--no-backup` is set. It never writes through a symlink.
 - No script sends telemetry. Data leaves the machine only through a step the skill
   names: `git push`, PRs and merges through `gh`, `npm publish`, GitHub API reads,
   `exposure-scan refresh` (downloads catalogs), and `spec-review` (sends the spec and

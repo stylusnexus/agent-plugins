@@ -21,7 +21,9 @@ Atlason
 Balthasar
 Bastow
 behaviour
+bidi
 blockquotes
+burstiness
 BYOK
 Cagan
 Cagan's
@@ -52,6 +54,7 @@ Doerr
 Doerr's
 Drucker's
 Dunford
+editorialise
 Edmondson
 Edmondson's
 Excalifont
@@ -86,6 +89,7 @@ hypergrowth
 hypothesise
 hypothesising
 inspectable
+invisibles
 Itamar
 itamargilad
 Jeffries
@@ -221,6 +225,7 @@ Wissam
 Wodtke's
 workstream
 Worktrees
+xclip
 xhigh
 Yaacoub
 Yaacoub's

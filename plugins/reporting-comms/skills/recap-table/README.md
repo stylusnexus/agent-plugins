@@ -1,7 +1,7 @@
 <!-- skill-readme:begin -->
 # recap-table
 
-Use when the user asks to recap, summarize, or show work as a table; wants a before/after or what-changed comparison; asks "what did you change", "recap that", "show me a table"; or invokes /recap-table. Works in any project.
+Use when the user asks to recap, summarize, or show work as a table; wants a before/after or what-changed comparison; asks "what did you change", "recap that"; or invokes /recap-table. Not for the one-line status line at the end of a reply; that is quick-recap. Works in any project.
 
 [![Claude: Code full, app full](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%9C%94-brightgreen)](../../../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT full](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%9C%94-brightgreen)](../../../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../../../README.md#compatibility)
 
@@ -37,7 +37,7 @@ claude plugin marketplace add stylusnexus/agent-plugins
 claude plugin install reporting-comms@stylus-nexus
 ```
 
-Inside a session, `/plugin marketplace add stylusnexus/agent-plugins` and `/plugin install reporting-comms@stylus-nexus` do the same. This installs the whole reporting-comms pack, so html, human-writing, redline and writing-clearly-and-concisely come with it.
+Inside a session, `/plugin marketplace add stylusnexus/agent-plugins` and `/plugin install reporting-comms@stylus-nexus` do the same. This installs the whole reporting-comms pack, so handoff, html, human-writing, quick-recap, redline, scrub-ai-tells, table and writing-clearly-and-concisely come with it.
 
 Call it as `/reporting-comms:recap-table`, or let it start on its own when your request matches.
 
@@ -60,7 +60,7 @@ codex plugin marketplace add stylusnexus/agent-plugins
 codex plugin add reporting-comms@stylus-nexus
 ```
 
-This installs the whole reporting-comms pack, so html, human-writing, redline and writing-clearly-and-concisely come with it. In Codex, type `$` and the skill name (`$reporting-comms:recap-table`), or run `/skills` to pick it.
+This installs the whole reporting-comms pack, so handoff, html, human-writing, quick-recap, redline, scrub-ai-tells, table and writing-clearly-and-concisely come with it. In Codex, type `$` and the skill name (`$reporting-comms:recap-table`), or run `/skills` to pick it.
 
 </details>
 
