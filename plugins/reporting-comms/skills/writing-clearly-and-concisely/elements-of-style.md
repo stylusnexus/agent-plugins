@@ -1,6 +1,6 @@
 # The Elements of Style (1918)
 
-_Public domain text by William Strunk Jr._
+_Public domain text by William Strunk Jr. Markdown adaptation: the introduction is abridged, and Chapters IV and VI and the exercises are omitted. Checked against [Project Gutenberg eBook 37134](https://www.gutenberg.org/ebooks/37134), the 1920 Harcourt printing._
 
 ## Contents
 
@@ -29,7 +29,9 @@ _Public domain text by William Strunk Jr._
 
 ## I. Introductory
 
-This handbook summarizes the essentials of plain English style. It focuses on the rules of usage and principles of composition most often broken, offering a compact alternative to exhaustive manuals. Master the guidance here, then look to the best authors for finer points of style.
+This book aims to give in brief space the principal requirements of plain English style. It aims to lighten the task of instructor and student by concentrating attention (in Chapters II and III) on a few essentials, the rules of usage and principles of composition most commonly violated. In accordance with this plan it lays down three rules for the use of the comma, instead of a score or more, and one for the use of the semicolon, in the belief that these four rules provide for all the internal punctuation that is required by nineteen sentences out of twenty. Similarly, it gives in Chapter III only those principles of the paragraph and the sentence which are of the widest application. The book thus covers only a small portion of the field of English style. The experience of its writer has been that once past the essentials, students profit most by individual instruction based on the problems of their own work, and that each instructor has his own body of theory, which he may prefer to that offered by any textbook.
+
+It is an old observation that the best writers sometimes disregard the rules of rhetoric. When they do so, however, the reader will usually find in the sentence some compensating merit, attained at the cost of the violation. Unless he is certain of doing as well, he will probably do best to follow the rules. After he has learned, by their guidance, to write plain English adequate for everyday uses, let him look, for the secrets of style, to the study of the masters of literature.
 
 ## II. Elementary Rules Of Usage
 

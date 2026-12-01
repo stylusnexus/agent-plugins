@@ -1,476 +1,297 @@
 ---
 name: human-writing
-description: Write content that sounds natural, conversational, and authentically human - avoiding AI-generated patterns, corporate speak, and generic phrasing. Also handles the "humanize this" / "humanise this" trigger - a meaning-preserving rewrite that strips signs of AI writing.
+description: "Drafts prose that reads as written by a particular knowledgeable person with a point of view, not a generic model or corporate voice. Also runs a meaning-preserving rewrite that strips machine-writing residue from supplied text when the user says 'humanize this' or 'humanise this'."
 ---
 
-# Human-Style Writing
-
-This skill helps you write content that reads like it was written by a real person with opinions, personality, and specific knowledge—not a corporate blog generator or AI assistant trying to sound helpful.
-
-## Core Principle
-
-**Write like you're explaining something to a colleague over coffee, not presenting to a board room.**
-
-Good writing is specific, opinionated, and conversational. Bad writing is generic, safe, and sounds like every other tech blog.
-
-## The "humanize this" Trigger
-
-**Triggers: "humanize this" or "humanise this."** Both spellings. If no text follows the trigger, ask what should be humanized before doing anything else.
-
-This is a *rewrite* mode, distinct from the rest of this skill. The sections below teach you to write well from scratch. This one takes existing text and subtracts machine residue from it.
-
-### The contract
-
-**Do:**
-
-- Remove every tell in the checklist below that isn't doing genuine work in its sentence.
-- Preserve meaning, facts, figures, names, dates, quotations, citations, and the order of claims exactly.
-- Preserve hedges that reflect real uncertainty. An unsupported claim stated flatly is the worse failure.
-- Return the rewritten text, then a short list of what changed and why.
-
-**Don't:**
-
-- Add new claims, examples, statistics, sources, or transitions that carry new information.
-- Strengthen a claim past what the original supported. Cutting "arguably" from a genuinely arguable claim is a factual edit wearing a style edit's clothes.
-- Flatten voice into neutral prose. You're removing machine residue, not personality.
-- Guess. If removing a tell requires knowing something the text doesn't state, flag the passage and leave it.
-
-### The checklist
-
-From the Wikipedia editors' guide, [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing).
-
-**Content**
-
-- Significance and legacy inflation: "pivotal moment," "represents a shift," "left an indelible mark," "stands as a testament," "deeply rooted"
-- Canned notability: "widely regarded," "has garnered attention," "profiled in"
-- Trailing present-participle pseudo-analysis that asserts a connection without earning it: "highlighting the importance of...," "reflecting a broader trend...," "underscoring the need for..."
-- Promotional register: "boasts a," "vibrant," "nestled in the heart of," "groundbreaking," "rich tapestry," "seamless," "cutting-edge"
-- Vague attribution with no attributable party: "experts argue," "observers have noted," "industry reports suggest," "it is widely believed"
-- The formulaic close: "Despite its success, X faces several challenges..." followed by speculative resolution
-
-**Language**
-
-- AI vocabulary at density: additionally, align with, bolster, crucial, delve, emphasize, enduring, foster, garner, highlight, intricate, leverage, meticulous, pivotal, realm, robust, showcase, streamline, tapestry, testament, underscore, vibrant. Any one is fine. Six in a page is a tell.
-- Copulative avoidance: "is" inflated to "serves as" / "stands as" / "functions as"; "has" inflated to "boasts" / "features" / "maintains"
-- Negative parallelism, all three shapes: "not only X but also Y," "it's not X, it's Y," "X rather than Y"
-- Reflexive rule-of-three
-- Elegant variation: synonym-swapping to dodge a repetition that was correct
-
-**Style**
-
-- Title Case Headings
-- Mechanical boldface and "key takeaways" bolding
-- Lists where every bullet is a **bold header:** plus an explanatory clause
-- Em dashes as default subordinate-clause punctuation
-- Emoji as formatting; tables for content that wasn't tabular; curly quotes; skipped heading levels
-
-**Leakage to the user**
-
-- "I hope this helps," "let me know if you'd like me to expand," "great question"
-- Knowledge-cutoff disclaimers; unsubstituted placeholders (`[Company Name]`, `[citation needed]`)
-
-**Model residue** — always cut, never stylistic
-
-- ChatGPT: `contentReference`, `oaicite`, `turn0search0`
-- Gemini: `[cite: 1]`, `[span_1]`
-- Grok: `grok_card`, `grok_render_citation_card_json`
-- DeepSeek: lenticular brackets, dagger symbols
-- Perplexity: `attached_file`, `ppl-ai-file-upload`
-
-### Guards against over-scrubbing
-
-The guide's own caveats constrain how hard you scrub: AI detectors have non-trivial error rates, and humans distinguish AI text at roughly chance. **These are tells, not proof.** The signal is density and co-occurrence, never a single instance — most items above appear in good human prose at low frequency.
-
-- **Rule-of-three** targets padding triples, not three-part structures doing analytical work. Cut the third adjective that was filler; keep the third cause that was a cause.
-- **Protect the signs of human writing:** irregular syntax, fragments that land, a long sentence followed by three words, specific choices the writer could defend. These are the target state, not defects.
-- **A load-bearing tell stays.** Flag it in the change list with the reason. Flagged retention is a correct outcome, not a failure.
-- The output is not detector-proof, and that isn't the standard being met. Say so if asked.
-
-## What Makes Writing Sound AI-Generated
-
-### ❌ Patterns to Avoid
-
-#### 1. Over-Enthusiastic Openings
-
-```markdown
-❌ "We're thrilled to announce..."
-❌ "Today, we're excited to share..."
-❌ "I'm delighted to introduce..."
-❌ "Join us on this exciting journey..."
-
-✅ "We built X because Y kept breaking."
-✅ "Here's what we learned shipping X to production."
-✅ "Most migration tools get you 70% of the way. Here's how we get to 95%."
-```
-
-#### 2. Vague Claims Without Evidence
-
-```markdown
-❌ "This revolutionary approach transforms how developers work."
-❌ "Leveraging cutting-edge AI technology..."
-❌ "A game-changing solution for modern development."
-❌ "Unlock the full potential of your workflow."
-
-✅ "Nango used this to migrate 47 repos in 3 days."
-✅ "We tested this on Next.js App Router migration—reduced manual fixes from 800 to 40."
-✅ "Stripe's migration guide is 12,000 words. This gets it down to 200 lines of code."
-```
-
-#### 3. Corporate Buzzword Soup
-
-```markdown
-❌ "Empowering developers to leverage synergies..."
-❌ "Best-in-class solutions for enterprise-grade..."
-❌ "Seamlessly integrate with your existing ecosystem..."
-❌ "Drive innovation through collaborative paradigms..."
-
-✅ "Works with whatever you're already using."
-✅ "Detects edge cases your regex won't catch."
-✅ "One command. No config file. No surprises."
-```
-
-#### 4. Unnecessary Hedging
-
-```markdown
-❌ "This might help you potentially improve..."
-❌ "You could possibly consider..."
-❌ "This may or may not be useful..."
-❌ "Some users have reported that..."
-
-✅ "This cuts migration time in half."
-✅ "Use this when codemods aren't enough."
-✅ "Three users reported this edge case. We fixed it."
-```
-
-#### 5. Generic Transitions
-
-```markdown
-❌ "Let's dive deep into..."
-❌ "Without further ado..."
-❌ "At the end of the day..."
-❌ "It goes without saying..."
-
-✅ Just start the next section. You don't need a transition.
-✅ Or use a specific connector: "Here's why that matters:"
-```
-
-#### 6. Robotic Lists
-
-```markdown
-❌ "Here are 5 key benefits:
-1. Enhanced productivity
-2. Improved efficiency
-3. Better collaboration
-4. Increased flexibility
-5. Streamlined workflows"
-
-✅ "This saves you time in three ways:
-- No more searching docs for edge cases—they're encoded in the package
-- AI applies patterns consistently—you don't chase style violations
-- Tests are generated, not written—coverage without the grind"
-```
-
-## What Makes Writing Sound Human
-
-### ✅ Patterns to Use
-
-#### 1. Specific Details
-
-```markdown
-❌ "Many developers struggle with migrations."
-✅ "We've all copy-pasted from a migration guide, missed an edge case, and spent 2 hours debugging why tests fail."
-
-❌ "Performance is significantly improved."
-✅ "Query time dropped from 847ms to 12ms after adding the index."
-
-❌ "Works with popular frameworks."
-✅ "Tested on Next.js, Remix, SvelteKit, and Astro."
-```
-
-#### 2. Direct, Confident Language
-
-```markdown
-❌ "This approach may help you potentially improve your workflow."
-✅ "This cuts your migration time in half."
-
-❌ "You might want to consider using this feature."
-✅ "Use this feature when you have more than 10 files to update."
-
-❌ "Some users have found this useful."
-✅ "Three teams adopted this last week. All three shipped in under 2 days."
-```
-
-#### 3. Honest Limitations
-
-```markdown
-❌ "Our comprehensive solution handles all use cases."
-✅ "This won't catch dynamic imports or string templates. You'll need to fix those manually."
-
-❌ "Perfectly seamless migration experience."
-✅ "Expect about 5% of edge cases to need manual review. That's down from 30%."
-
-❌ "Works with any codebase."
-✅ "Works if you're on TypeScript 4.5+. Earlier versions need a polyfill."
-```
-
-#### 4. Conversational Asides
-
-```markdown
-✅ "You could write a 400-line script for this. We did. It broke on Unicode."
-✅ "Turns out, most projects have 3-5 edge cases that codemods can't handle."
-✅ "We tried docs. Developers don't read them. We tried linting. They ignore the warnings."
-```
-
-#### 5. Active Voice, Present Tense
-
-```markdown
-❌ "The package can be installed by running the command."
-✅ "Install the package: prpm install @vendor/migration"
-
-❌ "Improvements were made to the conversion quality."
-✅ "We improved conversion quality from 78% to 94%."
-
-❌ "It has been observed that users prefer..."
-✅ "Users prefer X over Y by a 4:1 margin."
-```
-
-#### 6. Strong Opening Sentences
-
-```markdown
-❌ "In this post, we will discuss how migrations work."
-✅ "Codemods automate 70% of migrations. This gets you to 95%."
-
-❌ "Let me tell you about a new feature we've added."
-✅ "You can now install an entire framework migration as a single package."
-
-❌ "Today, I want to talk about our vision for the future."
-✅ "Package managers changed how we ship code. We're doing the same for AI instructions."
-```
-
-## Tone Calibration
-
-### Technical Posts
-
-- **Voice**: Knowledgeable peer, not teacher
-- **Assumptions**: Reader knows basics, wants specifics
-- **Evidence**: Code examples, performance numbers, real packages
-- **Length**: As long as needed to be complete, as short as possible to respect time
-
-**Example:**
-
-```markdown
-# Converting Copilot Rules to Claude Format
-
-GitHub Copilot uses a single `.github/copilot-instructions.md` file with YAML frontmatter. Claude uses separate skills in `.claude/skills/`.
-
-Here's how we handle the conversion:
-
-1. Parse the YAML frontmatter with js-yaml
-2. Extract the `applyTo` glob patterns
-3. Convert to Claude's `fileMatch` format
-4. Split multi-concern rules into separate skills
-
-Edge case: Copilot's `applyTo` supports negation patterns (`!**/*.test.ts`). Claude doesn't. We preserve these as comments and log a warning.
-
-Conversion quality: 94% (6% requires manual review for negation patterns).
-```
-
-### Vision Posts
-
-- **Voice**: Opinionated builder with receipts
-- **Assumptions**: Reader is skeptical, needs convincing
-- **Evidence**: Real-world examples, before/after, objections addressed
-- **Length**: Long enough to make the case, tight enough to stay focused
-
-**Example:**
-
-```markdown
-# Why Docs Aren't Enough
-
-Stripe's migration guide is 12,000 words. It's comprehensive, well-written, and most developers skim it.
-
-Why? Because reading docs requires:
-1. Find the right section (3-5 minutes)
-2. Understand the pattern (5-10 minutes)
-3. Apply to your specific case (10-30 minutes)
-4. Repeat 20-50 times per migration
-
-That's 6-15 hours. And you'll still miss edge cases.
-
-PRPM packages encode those patterns once. AI applies them consistently. Total time: 20 minutes.
-```
-
-### Tutorial Posts
-
-- **Voice**: Experienced guide who's made the mistakes
-- **Assumptions**: Reader wants to follow along, copy/paste, learn
-- **Evidence**: Runnable examples, expected output, common pitfalls
-- **Length**: Complete walkthrough with no missing steps
-
-**Example:**
-
-```markdown
-# Publishing Your First PRPM Package
-
-## What You'll Build
-
-A Cursor rule that enforces "no default exports" across your TypeScript codebase. By the end, you'll have published it to the registry.
-
-## Prerequisites
-
-- Node.js 18+ (check: `node --version`)
-- PRPM CLI installed (`npm install -g prpm`)
-- GitHub account (for publishing)
-
-## Step 1: Initialize the Package
-
-```bash
-$ mkdir no-default-exports
-$ cd no-default-exports
-$ prpm init
-
-Format: cursor
-Subtype: rule
-Name: no-default-exports
-Description: Enforce named exports in TypeScript
-```
-
-This creates `prpm.json` and `.cursorrules`.
-
-## Step 2: Write the Rule
-
-Edit `.cursorrules`:
-[... full example ...]
-
-```text
-
-## Structural Techniques
-
-### 1. Start With The Punchline
-```markdown
-❌ "In this article, we'll explore the challenges of API migrations, discuss various approaches, and ultimately present a solution."
-
-✅ "API migrations fail because docs explain the 'what' but not the 'why.' Here's how to ship the reasoning with the code."
-```
-
-### 2. Use Subheadings as Scannable Statements
-
-```markdown
-❌ ## Introduction
-❌ ## Background
-❌ ## Methodology
-❌ ## Results
-
-✅ ## The Problem: Docs Go Stale
-✅ ## Why Codemods Aren't Enough
-✅ ## What PRPM Packages Add
-✅ ## Real Example: Next.js App Router
-```
-
-### 3. Show, Don't Just Tell
-
-```markdown
-❌ "The conversion process is simple and efficient."
-
-✅ "Here's the entire conversion:
-```bash
-$ prpm install @nextjs/app-router-migration --as cursor
-$ cursor apply @nextjs/app-router-migration
-✓ Migrated 47 files
-⚠ 3 files need manual review (dynamic imports)
-```
-
-Done in 90 seconds."
-
-```text
-
-### 4. Break Up Walls of Text
-- Use subheadings every 2-3 paragraphs
-- Insert code blocks to give eyes a break
-- Use bullet lists for 3+ related items
-- Add horizontal rules for major section breaks
-- Use blockquotes for important callouts
-
-### 5. End With Action, Not Summary
-```markdown
-❌ "In conclusion, we've discussed how PRPM packages work and why they're useful for migrations."
-
-✅ "Try it:
-```bash
-prpm install @popular/package-name
-```
-
-Have questions? Follow [@prpmdev](https://twitter.com/prpmdev) or [open an issue](https://github.com/pr-pm/prpm/issues)."
-
-```text
-
-## Voice Examples from PRPM
-
-### Good (from VISION.md):
-> "Codemods automate the first 60–80% of migrations. Docs explain the rest. Developers still wrestle with edge cases, conventions, and tests."
-
-**Why it works:** Specific percentages, clear problem statement, no fluff.
-
-> "You could read 47 migration guides. Or install one package."
-
-**Why it works:** Concrete number, stark contrast, confident.
-
-> "We tried this on Nango's SDK migration. 47 repos, 3 days, zero regressions."
-
-**Why it works:** Real company, real numbers, honest outcome.
-
-### Bad (AI-generated style):
-> "Our innovative platform leverages cutting-edge AI to streamline your development workflow."
-
-**Why it fails:** Buzzwords, vague, could describe anything.
-
-> "We're excited to announce a revolutionary new approach to migrations."
-
-**Why it fails:** Over-enthusiastic, no specifics, marketing speak.
-
-> "This powerful solution empowers teams to unlock their full potential."
-
-**Why it fails:** Empty claims, corporate jargon, meaningless.
-
-## Self-Check Questions
-
-Before publishing, ask:
-
-1. **Would a human say this out loud?** If not, rewrite.
-2. **Is every claim backed by evidence?** If not, add specifics or remove the claim.
-3. **Could this sentence appear in any other company's blog?** If yes, make it specific to PRPM.
-4. **Does this assume the reader is dumb?** If yes, trust them more.
-5. **Am I hedging because I'm uncertain?** If yes, verify facts or own the uncertainty.
-6. **Is this a transition I can delete?** If yes, delete it.
-7. **Does this open with enthusiasm instead of information?** If yes, lead with the info.
-
-## Quick Fixes
-
-### If it sounds too formal:
-- Replace "utilize" → "use"
-- Replace "in order to" → "to"
-- Replace "at this point in time" → "now"
-- Replace "for the purpose of" → "for" or "to"
-- Cut "very," "really," "quite," "actually"
-
-### If it sounds too generic:
-- Add a specific number
-- Name a real company/project
-- Include a code example
-- Mention a concrete edge case
-- Quote user feedback
-
-### If it sounds too salesy:
-- Replace superlatives with comparisons
-- Replace "revolutionary" with "different because"
-- Replace "amazing" with specific benefits
-- Remove exclamation points (except in code comments where appropriate)
-- Cut the first paragraph (usually marketing fluff)
-
-## Remember
-
-PRPM users are developers. They have good bullshit detectors. Write like you respect their intelligence and their time.
-
-**Good writing is revision.** First draft: get ideas down. Second draft: cut 30%. Third draft: add specifics. Fourth draft: read it out loud.
-
-If you wouldn't say it in a GitHub issue comment, don't put it in a blog post.
+# Human writing
+
+This skill handles register and voice. It has two modes:
+
+- Compose mode, for writing new prose that sounds like a specific,
+  informed person wrote it.
+- Rewrite mode, for taking text someone hands you and removing the residue
+  of machine writing without changing what the text says.
+
+Cutting for length and fixing structure belong to the sibling skill
+`writing-clearly-and-concisely`. When a piece needs both, run the clarity
+pass first and this voice pass second. Voice work on a bloated draft gets
+thrown away when the draft is cut.
+
+## Picking the mode
+
+Use rewrite mode when the request contains `humanize this` or
+`humanise this` in any letter case, usually followed by a colon and
+pasted text. Use compose mode for every other drafting request.
+
+If the trigger arrives with no text, ask for the text and do nothing else.
+Do not guess at a draft, and do not explain the method first.
+
+## Rewrite mode
+
+### What must survive
+
+- The meaning, and the order in which claims appear.
+- Every fact, number, proper noun, date, direct quote, citation, and link.
+- Hedges that record real uncertainty. Deleting "probably" from a claim
+  the author was unsure of changes the content, not the style.
+- The author's personality. The job is to subtract residue, not to sand
+  the text down to a neutral house voice.
+
+### What you must not add
+
+- New claims, examples, figures, or sources.
+- Bridging sentences that carry information the original did not.
+- Extra confidence. If the source says "may reduce", the rewrite does not
+  say "reduces".
+
+If fixing a passage would need a fact the text does not contain (a vague
+"significant gains" with no number anywhere), leave the passage as it is
+and flag it in the change log. Do not invent the number.
+
+### Output
+
+Return three things, in this order:
+
+1. The revised text.
+2. A change log, one line per edit, naming what was removed or changed and
+   which pattern below it matched.
+3. Any patterns you deliberately kept, each with the reason, plus any
+   passages flagged because a fix needed missing facts.
+
+### Pattern catalogue
+
+The families below draw on the Wikipedia editors' field guide
+[Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing),
+described here in this skill's own words and grouping.
+
+#### Inflated significance
+
+- Puffed-up stakes. Ordinary facts framed as historic, pivotal,
+  transformative, or of enduring legacy. A routine release "marks a new
+  chapter". State what happened and stop.
+- Reputation with no owner. "Widely regarded", "much discussed", "well
+  known in the field", with nobody named. Name the source or delete it.
+- Weasel attribution. "Experts note", "observers point out", "reports
+  suggest". If the text names no one, the claim belongs to the author;
+  say it plainly or cut it.
+- Trailing interpretation. A present-participle clause bolted onto the
+  end of a sentence to claim meaning the facts do not show: "...,
+  underscoring the team's commitment to quality", "..., reflecting a
+  broader shift in the industry". Usually delete the clause.
+- Brochure register. Scenic, vibrant, world-class, seamless, effortless,
+  cutting-edge, nestled, boasting. Replace with the plain fact or drop it.
+- The stock ending. A closing paragraph that lists "challenges" and then
+  pivots to a hopeful outlook ("Despite these hurdles, the future looks
+  bright"). Cut it, or end on the last real point.
+
+#### Word habits
+
+- Model vocabulary. Words that show up far more in generated text than in
+  human writing, for example: delve, tapestry, multifaceted, paramount,
+  pivotal, nuanced, landscape, realm, navigate, empower, holistic,
+  synergy, elevate, unlock, testament. One occurrence is fine. Several in
+  a paragraph is the signal.
+- Avoiding "is" and "has". "Serves as", "stands as", "acts as",
+  "functions as", "boasts", "features", "offers". Most of the time "is"
+  or "has" is the honest verb.
+- Contrast templates used as filler. "Not just A, but B." "It isn't A,
+  it's B." "A rather than B" when nobody had suggested A. Keep the
+  contrast only if A is a real alternative a reader might hold.
+- Padding triplets. Three adjectives or three parallel phrases where one
+  would do ("fast, reliable, and scalable" about a config file). Remove
+  only filler triplets. A three-item list where each item says something
+  different stays.
+- Synonym cycling. Calling the same thing "the tool", then "the
+  solution", then "the platform", then "the offering" to avoid repeating
+  a noun. Pick one name and repeat it.
+
+#### Formatting tells
+
+- Title Case Headings in prose that otherwise uses sentence case.
+- Bold scattered for emphasis, or a bolded "Key takeaway" line.
+- Bullet lists where every item opens with a bold label and a colon,
+  especially when the items are really sentences that belong in a
+  paragraph.
+- The em dash as the default way to join clauses. One is fine; a dash in
+  every sentence is a pattern. Use a comma, a colon, parentheses, or a
+  full stop.
+- Decorative emoji on headings or bullets.
+- Tables holding content that has no rows and columns in reality.
+- Curly quotes and apostrophes in plain-text contexts (commit messages,
+  code comments, config files) where straight ones are expected.
+- Skipped heading levels, such as a level-four heading under a level two.
+
+#### Chat leakage
+
+Text written to the person who asked, not to the eventual reader:
+
+- Offers of more help ("Let me know if you'd like me to expand on this").
+- Compliments on the question ("Great question!").
+- Training-cutoff caveats ("As of my last update...").
+- Unfilled placeholders such as `[Company Name]`, `[Year]`,
+  `INSERT_URL_HERE`, or dates like `2025-XX-XX`.
+
+Delete these. A placeholder with no value available gets flagged, not
+filled with a guess.
+
+#### Tool and citation residue
+
+<!-- cspell:ignore oaicite citeturn iturn attributable attributableIndex ppl -->
+
+Markers left behind when text is copied out of a chat product. These are
+never style. Delete every one, and note in the change log that you did.
+The list below comes from the Wikipedia page's markup subpage:
+
+- `:contentReference[oaicite:N]{index=N}` and `[oai_citation:N‡domain]`
+- `citeturn0search0`, `citeturn0news0`, `citeturn1file0`, and image runs
+  like `iturn0image0turn0image1`, often wrapped in invisible
+  private-use Unicode characters (search for them and remove them too)
+- A bare source tally such as `+1` or `+3` glued to a site name
+- JSON fragments like `({"attribution":{"attributableIndex":"3-5"}})`
+- `[cite: 2, 6]` and bare numeric markers like `[1, 2]` with no matching
+  reference list
+- `[span_1](start_span)` and `[span_1](end_span)`
+- HTML `<mark>` tags wrapping pasted text
+- `grok_card` tags and `grok_render_citation_card_json`
+- Lenticular brackets with daggers, such as `【85†L261-269】`
+- `[attached_file:1]`, `[web:1]`, and links containing
+  `ppl-ai-file-upload`
+- `:::writing{variant="document" id="12345"}` wrappers
+- Tracking parameters on source links: `utm_source=openai`,
+  `utm_source=chatgpt.com`, `utm_source=copilot.com`,
+  `referrer=grok.com`. Strip the parameter and keep the link.
+
+If a marker stood in for a real link and the link itself is gone, keep the
+claim, remove the marker, and flag the missing source.
+
+### Restraint
+
+- These patterns are hints, not proof. One instance means little;
+  frequency and clustering are what matter. The Wikipedia page itself
+  warns that automated detectors have real error rates and that people
+  do about as well as a coin flip at telling machine text from human
+  text. Do not accuse the author of anything.
+- Keep human texture: uneven sentence lengths, deliberate fragments,
+  odd but defensible word choices, a joke that lands.
+- A pattern doing real work may stay. A triplet of three distinct
+  findings, a bolded warning in a runbook, an em dash that sets off a
+  genuine aside. List it as kept, with the reason. A rewrite that changes
+  little is a valid result.
+- Never promise the output will pass an AI detector. If asked, say that
+  is not the goal and nobody can guarantee it.
+
+### Worked example
+
+Input:
+
+> humanize this: Our new caching layer stands as a testament to the
+> team's commitment to excellence — reducing p95 latency from 840 ms to
+> 310 ms, showcasing our dedication to performance. It's not just faster,
+> it's smarter. Experts agree this represents a pivotal shift in how we
+> approach scale. Let me know if you'd like more detail!
+
+Output:
+
+> Our new caching layer cut p95 latency from 840 ms to 310 ms.
+
+Change log:
+
+- Replaced "stands as a testament to the team's commitment to
+  excellence" with "cut" (avoiding "is"/"has", inflated significance).
+- Removed ", showcasing our dedication to performance" (trailing
+  interpretation).
+- Removed "It's not just faster, it's smarter." (contrast template; the
+  text gives no evidence for "smarter").
+- Removed "Experts agree this represents a pivotal shift..." (weasel
+  attribution, inflated significance, model vocabulary).
+- Removed "Let me know if you'd like more detail!" (chat leakage).
+- Replaced the em dash by restructuring the sentence (formatting tell).
+
+Kept: both latency figures and the p95 label, unchanged. Nothing added.
+
+## Compose mode
+
+### Defaults
+
+- Open with the substance. No "Exciting news!" and no "In this post we
+  will explore". The first sentence should already tell the reader
+  something.
+- Swap vague praise for detail a reader could check: a number, a named
+  component, a version, a before-and-after measurement.
+- Say what you know directly. Hedge only where you are actually unsure,
+  and say what the uncertainty is ("we have only tested this on Linux").
+- State limits and known failure cases in plain words, not in a footnote.
+- Prefer active voice and present tense. Name who does what.
+- Drop filler transitions ("Moreover", "Additionally", "That said").
+  Start the next point.
+- No buzzword stacks ("leverage synergistic, AI-driven workflows").
+- List items carry specific content. "Faster" is not a list item;
+  "cold start drops from 4 s to 900 ms" is.
+- Headings state a claim or name a concrete topic: "Retries hide the real
+  error", not "Background".
+- Show the artefact instead of asserting ease. A command, its output, a
+  short code block. "It's easy to set up" persuades nobody; three lines of
+  setup do.
+- End with a next action or a pointer, not a recap of what the reader just
+  read.
+
+### By genre
+
+- Technical write-up. Write as one peer to another. Evidence is code,
+  logs, numbers, and links to the change. Skip the motivation the reader
+  already shares.
+- Argument or opinion piece. Assume the reader is skeptical and smart.
+  State the claim early, give the strongest objection a fair hearing, and
+  answer it.
+- Step-by-step tutorial. List prerequisites up front. Every step must run
+  as written. Show the expected output after any step where a reader
+  could go wrong, so they can tell they are on track.
+
+### Self-review before publishing
+
+Ask of the draft:
+
+- Would a person say this sentence out loud to a colleague?
+- Is every claim backed by something on the page?
+- Could a rival company paste this paragraph onto its own site unchanged?
+- Does any line explain something the reader obviously knows?
+- Is each hedge honest, or is it there to sound careful?
+- Can this transition go, with the next sentence starting cold?
+- Does the piece open with a feeling ("We're thrilled") instead of
+  information?
+
+### Quick substitutions
+
+| Stiff | Plain |
+| --- | --- |
+| utilize | use |
+| in order to | to |
+| facilitate | help, let |
+| commence | start |
+| prior to | before |
+| a number of | some, or the number |
+| at this point in time | now |
+| leverage (verb) | use |
+| is able to | can |
+
+### When a draft reads generic or salesy
+
+- Add one number that matters.
+- Replace "our solution" with the thing's actual name.
+- Cut every superlative and every exclamation mark, then put back only
+  the ones you miss.
+- Try deleting the first paragraph. The piece often starts at the second.
+
+### Compose example
+
+Generic:
+
+> We're excited to announce a powerful new export feature that makes it
+> seamless to get your data where it needs to go!
+
+Rewritten:
+
+> Projects can now export to CSV and Parquet from the Share menu. Exports
+> over 2 GB run in the background and email a download link when done.
+> Nested comments are flattened to one row each; tell us if that loses
+> something you need.

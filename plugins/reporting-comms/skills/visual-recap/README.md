@@ -1,7 +1,7 @@
 <!-- skill-readme:begin -->
 # visual-recap
 
-Turn a PR, branch, commit, or git diff into an interactive visual recap with diagrams, file maps, API/schema summaries, annotated diffs, and focused review notes.
+Turn a pull request, branch, commit or diff into an interactive visual summary of what changed, with diagrams, a file map, API and schema summaries, annotated diffs, UI wireframes and review notes. Use after large, multi-file, schema, API or architecture changes. Runs locally by default and publishes to the hosted Plan service only on request.
 
 [![Claude: Code full, app partial](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%97%90-brightgreen)](../../../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT partial](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%97%90-brightgreen)](../../../../README.md#compatibility) [![Other agents: partial](https://img.shields.io/badge/Other%20agents-%E2%97%90-yellow)](../../../../README.md#compatibility)
 

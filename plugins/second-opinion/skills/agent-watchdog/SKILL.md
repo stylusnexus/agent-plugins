@@ -1,110 +1,129 @@
 ---
 name: agent-watchdog
-description: Use when asked to watch, babysit, audit, review, compare, or fix another agent's work from a Codex session ID, Claude Code session/transcript, chat/thread link, PR, branch, log, or pasted run summary. Monitor until the other agent is done or blocked, reconstruct what the user asked, inspect what the agent actually changed and verified, report gaps, and optionally make scoped fixes when the user authorizes repair.
+description: >
+  Watch, babysit, audit, review, compare or repair another agent's work.
+  Use when given a Codex session ID, a Claude Code session or transcript, a
+  chat or thread link, a PR, a branch, a log, or a pasted run summary.
+  Monitors the run until it is done or blocked, reconstructs what the user
+  actually asked for, checks the real changes and verification, reports gaps
+  with labels, and fixes only when the user authorizes it.
 ---
 
 # Agent Watchdog
 
-Watch another agent's work like a reviewer with a pager: wait for completion
-when needed, reconstruct the request, verify the evidence, and close the gap
-between what was asked and what actually happened.
+Another agent did, or is doing, some work. Your job is to find out what it
+was asked to do, what it really did, and where the two differ. The user's
+request is the yardstick. The agent's own summary of its work is a claim to
+check, not evidence.
 
-## Choose The Mode
+This skill is for someone else's run. To review your own current work, use a
+normal review instead.
 
-Infer the mode from the user's wording:
+## Pick a mode
 
-- **Watch only:** monitor a session, PR, branch, CI run, or transcript until it
-  reaches a terminal state. Do not edit files.
-- **Audit:** read the prompt, transcript, diff, tests, CI, comments, screenshots,
-  or final claims and return a gap report. Do not edit files.
-- **Audit and fix:** audit first, then make narrow fixes for clear gaps. Avoid
-  broad rewrites, branch movement, or speculative changes.
-- **Compare:** when given multiple sessions or agents, compare their work against
-  the same original request and reconcile the important differences.
+Read the user's wording and choose one:
 
-If authority is unclear, default to audit-only and say what you would fix.
+| Mode | When the user says | Edits allowed |
+| --- | --- | --- |
+| Watch | "keep an eye on", "babysit", "tell me when it finishes" | None |
+| Audit | "check", "review", "did it do what I asked" | None |
+| Audit + fix | "check and fix", "clean up after it" | Narrow fixes for clear gaps only |
+| Compare | several sessions or agents on one request | None unless also asked to fix |
 
-## Resolve The Target
+If it is unclear whether you may edit, audit only and list what you would
+fix.
 
-1. Identify every artifact the user supplied: session ID, transcript path,
-   thread URL, PR, branch, commit, CI run, issue, Slack link, or pasted summary.
-2. Use the host's native thread/history tools, local transcript files, repo
-   logs, GitHub tools, or pasted content to resolve the artifact. Prefer the
-   most direct source over summaries.
-3. If the artifact is still running and the user asked to watch, poll at a
-   reasonable interval until it is done, blocked, stale, or clearly waiting on a
-   human/external system.
-4. If the artifact cannot be resolved, ask for the missing identifier or path.
+## 1. Find the target
 
-## Reconstruct The Contract
+List every artifact you were given: session IDs, transcript paths, thread
+URLs, PRs, branches, commits, CI runs, issues, chat links, pasted text.
 
-Build a compact contract before judging the work:
+Resolve each one with whatever the host offers: thread or history tools,
+local transcript files, git logs, GitHub tooling, or the pasted content.
+Prefer the primary source to someone's summary of it.
 
-- Original user request and any later changes in scope.
-- Explicit constraints: branch rules, no-edit requests, deadlines, package
-  versions, validation expectations, design requirements, or security/privacy
-  limits.
-- Implied acceptance criteria: user-visible behavior, tests, CI, docs, deploys,
-  screenshots, review replies, or status updates.
-- The other agent's final claims and any "could not do" caveats.
+- **Still running, and the user wants it watched**: check back at a sensible
+  interval until it finishes, gets blocked, goes stale, or waits on a person
+  or outside system.
+- **Cannot resolve an artifact**: ask the user for the missing ID or path.
+- **Only pasted text available** (for example in a chat app without repo
+  access): audit the text you have and mark every claim you could not check.
 
-Treat the user's request as the source of truth, not the other agent's summary.
+## 2. Reconstruct what was owed
 
-## Audit The Evidence
+Before judging anything, write down:
 
-Inspect evidence, not vibes:
+- The original request, and any scope changes the user made later.
+- Stated constraints: branch rules, "do not edit" instructions, deadlines,
+  versions, required checks, design, security or privacy limits.
+- Unstated expectations a user would still hold, for example passing checks, working behavior,
+  screenshots, review replies, status updates.
+- What the agent finally claimed, and any limits it admitted.
 
-- Read changed files and relevant unchanged files around the touched paths.
-- Check git status/diff without reverting unrelated work.
-- Compare commands the agent claimed to run with actual output when available.
-- Inspect failed or skipped tests, CI logs, browser screenshots, review
-  comments, deploy output, and error traces.
-- For PR/review work, verify unresolved threads and CI state from the source
-  system when tools are available.
-- For UI work, prefer screenshots or browser checks over prose claims.
+## 3. Check the evidence
 
-Classify each issue as:
+- Read the changed files and the unchanged code around them.
+- Inspect `git status` and the diff. Never revert work that is not yours to
+  touch.
+- Compare commands the agent says it ran with their real output, where you
+  can see it.
+- Look at failing or skipped tests, CI logs, screenshots, review comments,
+  deploy output and stack traces.
+- For PR or review work, confirm open threads and CI state in the source
+  system when your tools allow it.
+- For UI work, prefer a screenshot or browser check over a description.
 
-- **Gap:** requested behavior is missing or incomplete.
-- **Bug:** the implementation likely fails or regresses behavior.
-- **Verification miss:** the work may be right but the evidence is weak.
-- **Scope drift:** the agent changed something unrelated or skipped a constraint.
-- **No issue:** the concern is already handled, with evidence.
+Label every finding with exactly one of:
 
-## Fix Narrowly
+- **Gap**: requested behavior is missing or partial.
+- **Bug**: likely broken, or a regression.
+- **Verification miss**: could be correct, yet nothing solid shows it.
+- **Scope drift**: an unrelated change, or a constraint that was ignored.
+- **No issue**: a concern you checked that is already handled, with the
+  evidence.
 
-When the user authorized repair:
+## 4. Repair (only when authorized)
 
-1. Fix only gaps with clear evidence.
-2. Preserve unrelated local changes and do not move branches unless explicitly
-   asked for that branch operation.
-3. Use existing repo patterns and targeted tests.
-4. Re-run the smallest useful validation after each meaningful fix.
-5. If a fix would require a product decision, credential, destructive action, or
-   broad rewrite, stop and report the decision instead of guessing.
+- Fix only gaps the evidence supports.
+- Leave unrelated local changes alone. No branch operations unless the user
+  asked for that specific one.
+- Follow the repo's existing patterns and add targeted tests.
+- After each meaningful fix, rerun the smallest check that proves it.
+- If a fix needs a product decision, credentials, a destructive step or a
+  large rewrite, stop and report it instead of guessing.
 
-## Report
+## 5. Report
 
-Lead with the outcome. Keep the report short enough to scan:
+Lead with the outcome. Keep it short and easy to scan, and name exact files,
+commands, PRs and thread IDs. Use these labels:
 
-```md
-Status
-- Done, blocked, stale, or still running.
+- **Status**: done, blocked, stale, or still running.
+- **Requested**: what the user asked for, including later changes.
+- **Observed**: what the agent changed, claimed and verified.
+- **Gaps**: findings, each with its label.
+- **Fixes made**: files changed and how each fix was validated. Leave this
+  out for an audit with no edits.
+- **Remaining risk**: anything unverified, and anything waiting on CI,
+  review, deploy or a person.
 
-Requested
-- What the user asked the watched agent to do.
+For Compare mode, add one line per session on how it measured against the
+shared request, then the differences that matter and which result to keep.
 
-Observed
-- What the watched agent changed, claimed, and verified.
+## Example
 
-Gaps
-- Missing behavior, bugs, weak verification, or scope drift.
+The user writes: "Codex session 7f3c… was meant to add rate limiting to the
+login endpoint. It says it's done. Check it."
 
-Fixes made
-- Files changed and validation run. Omit this section for audit-only work.
-
-Remaining risk
-- Anything still unverified or waiting on CI/review/deploy/human input.
+```text
+Status: done (session ended), but the request is not fully met.
+Requested: rate-limit POST /login to 5 tries per minute per IP, with a test.
+Observed: added middleware in src/auth/limit.ts and wired it in
+  src/auth/routes.ts. Claimed "all tests pass".
+Gaps:
+  - Gap: limit applies per user name, not per IP as asked.
+  - Verification miss: no new test; the run log shows `npm test` was
+    never executed after the last edit.
+  - Scope drift: reformatted src/auth/session.ts (unrelated).
+  - No issue: 429 response body matches the API style guide.
+Remaining risk: CI has not run on the branch; per-IP behavior unproven.
 ```
-
-Name exact files, commands, PRs, or thread IDs when they matter.

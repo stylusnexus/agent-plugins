@@ -1,176 +1,186 @@
 ---
 name: efficient-frontier-routing
-description: Routes each task to a suitable model tier in Claude Code, Codex, or another agent that can start subagents on a chosen model (for example Gemini CLI or Antigravity CLI), following the user's routing preferences. Keeps small tasks local, delegates discovery, routine coding, and testing to cheaper subagents, and sends difficult decisions and risky reviews to a stronger one. Use when deciding whether to delegate, writing subagent handoffs, or setting routing preferences, or when asked to "save tokens", "use cheaper models", "fan out subagents", "stay inside my quota", or "efficient-frontier-routing help".
+description: >
+  Pick a model tier for each piece of work in Claude Code, Codex, or any
+  agent that can start subagents on a chosen model (for example Gemini CLI
+  or Antigravity CLI), following the user's routing preferences. Small tasks
+  stay in the main session; discovery, routine coding and test runs go to
+  cheaper subagents; hard decisions and risky reviews go to a stronger one.
+  Use when deciding whether to delegate, writing a subagent handoff, setting
+  routing preferences, or when the user wants to save tokens, use cheaper
+  models, fan out subagents or stay within quota. Also handles
+  "efficient-frontier-routing help".
 ---
 
 # Efficient Frontier Routing
 
-Match the model to the work in Claude Code, Codex, or another agent that can
-start subagents on a chosen model (for example Gemini CLI or Antigravity CLI),
-regardless of the main session's model. A cheaper main session can coordinate
-routine work and consult a stronger agent; a stronger main session can
-delegate routine work to cheaper agents.
-Keep small tasks local when a handoff would cost more than doing the work.
+Spend the strongest model only where its judgment changes the outcome, and
+hand the rest to the cheapest worker that can do it well. This skill guides
+your choices; the host launches the workers. It is not a runtime router and
+cannot guarantee that a cheaper model notices every hard case.
 
-## Help And Configuration
+## Help mode
 
-When invoked with `help` or `--help`, read [configuration help](references/configuration.md),
-explain the controls and examples, then stop. Do not start delegated work or
-change settings for a help request. For configuration questions, read the same
-reference; for ordinary tasks, skip it.
+If the argument is `help` or `--help`, read
+[references/configuration.md](references/configuration.md), explain the
+controls and examples it describes, and stop. Do not launch agents or change
+any settings in help mode.
 
-Apply routing preferences from the user's request and applicable instruction
-files. For this skill's preferences, use explicit task instructions first,
-then project preferences, then global preferences, then the defaults below.
-Host permissions, model availability, and enforced limits still apply.
-Users can choose the discovery, implementation, and review models; per-agent
-effort; escalation triggers and retry count; a maximum number of concurrent
-subagents; and whether escalation requires approval. Honor a configured model
-ceiling or no-delegation preference. If a required review cannot run within
-those limits, report the unmet review instead of silently substituting it.
-These are instructions interpreted by the assistant, not JSON settings or a
-hard spending cap. Do not edit persistent preferences unless requested.
+Read that file too when the user asks how to configure routing. For ordinary
+tasks, do not load it.
 
-## Workflow
+## Preferences
 
-1. Identify decisions requiring stronger judgment: architecture, ambiguity,
-   risk, conflicting evidence, and final technical review. Handle them in the
-   main session when it is suited to the task; otherwise delegate upward.
-2. Identify delegable work: research scans, repository inventory, search, docs
-   extraction, browser/testing passes, log reduction, test failure clustering,
-   narrow coding, and mechanical edits.
-3. Spawn subagents for justified handoffs, parallelizing independent slices
-   with clear ownership, bounded scope, verification gates, and evidence.
-4. Require compact returns: findings, changed files, commands run, residual
-   risk, stop conditions hit, and decisions needing synthesis or escalation.
-5. Integrate and review centrally before presenting the result.
+Apply preferences in this order, highest first:
 
-## Handoff Packets
+1. An explicit instruction for the current task.
+2. Project preferences (the repo's `CLAUDE.md`, or `AGENTS.md` in Codex).
+3. Global preferences (`~/.claude/CLAUDE.md`, or `~/.codex/AGENTS.md`).
+4. The defaults in this skill.
 
-Write delegated prompts as self-contained packets. Assume the receiving agent
-has not seen the conversation. Include the repo path, objective, scope,
-out-of-scope areas, relevant files or search targets, expected return format,
-verification commands, and stop conditions.
+Host permissions, model availability and enforced limits beat all of these.
 
-Useful stop conditions:
+Users can set:
 
-- The live code does not match the assumption in the handoff.
-- A verification command reaches the configured retry limit (default: two
-  failed attempts after reasonable fixes).
-- The work appears to require files outside the assigned scope.
-- The agent cannot produce concrete evidence for its claim.
+- the model for discovery, implementation and review;
+- effort per worker;
+- escalation triggers, the failed-attempt threshold (default: 2 reasonable
+  attempts), and whether escalating needs their approval;
+- the maximum number of concurrent subagents, counting background workers;
+- a model ceiling, and whether exceptional effort is allowed;
+- whether delegation is allowed at all. If it is off, keep everything in the
+  main session.
 
-## Review Loop
+Preferences are prose instructions you follow. They are not JSON settings,
+nothing parses them, and they are not a hard spending cap. Do not edit
+preference files unless the user asks.
 
-Treat delegated output as evidence to inspect, not a verdict to forward. Reopen
-important cited files, skim high-risk diffs, and rerun or spot-check the
-verification that matters before claiming completion. If delegated agents
-disagree on a difficult technical question, use a stronger reviewer with the
-evidence. Keep product choices and scope changes with the user.
+If a restriction or limit blocks a review the task requires, report that
+review as outstanding. Never claim it happened, and never quietly run a
+weaker one in its place.
 
-## Common Scenarios
+## Classify the work
 
-Use these as soft suggestions:
+**Needs strong judgment**: architecture, ambiguous requirements, risky
+changes, conflicting evidence, the final technical review. Keep it in the
+main session if that model is capable enough; otherwise delegate upward.
 
-- Research: delegate broad repo scans, docs extraction, and source comparison;
-  the main session prioritizes the results and escalates difficult judgments.
-- Coding: delegate bounded patches, refactors, or mechanical edits when file
-  ownership is clear; integrate and review centrally.
-- Testing: choose the validation strategy at the appropriate reasoning tier,
-  then use cheaper agents to run unit checks, browser flows, screenshots, and
-  log reduction. Ask them to return exact commands, failures, likely causes, and
-  whether the signal looks flaky, environmental, or product-relevant.
-- Debugging: send independent agents after separate theories, logs, or repro
-  paths; escalate the diagnosis when the evidence remains conflicting.
+**Delegable**: research scans, repo inventory, searching, pulling facts from
+docs, browser or test passes, shrinking logs, grouping failures, narrow
+coding tasks, mechanical edits.
 
-## Worked Example
+Small tasks stay local. Delegate only when the handoff costs less than doing
+the work yourself.
 
-A Sonnet main session gets "fix the failing checkout tests and tighten the
-refund rule while you're there", with project preferences of Haiku for
-discovery, Sonnet for implementation, Opus at high effort for risky review,
-and at most two concurrent subagents.
+## Choose a tier
 
-1. Discovery goes to a Haiku subagent: run the test suite, cluster the
-   failures, and return the failing tests, the files they touch, and the exact
-   commands. A second Haiku subagent maps where refund logic lives.
-2. The failures cluster on a stale fixture. That is a bounded, mechanical fix,
-   so the main session makes it locally rather than paying for a handoff.
-3. The refund rule touches billing, which is high-risk. Before editing, the
-   main session sends Opus (requested explicitly, `effort: high`) a packet
-   with the refund files, the proposed change, the current tests, and one
-   question: does this change break any existing refund path?
-4. The main session applies the change, reruns the tests itself, reopens the
-   two files Opus flagged, and reports which model ran each step, so the user
-   can see that the stronger review actually happened.
+Use the cheapest tier that suits the work. It may sit above or below the
+main model.
 
-## Tier Matching
+| Work | Tier | Claude example |
+| --- | --- | --- |
+| Discovery, summaries, fact checks | Fast extraction | Haiku |
+| Scoped implementation and tests | Reliable coding | Sonnet |
+| Architecture, deep debugging, risky review | Strongest reasoning | Opus, or Fable where available |
 
-Use the host's available models and the user's mappings to choose the cheapest
-suitable tier, above or below the main session's model:
+On other hosts, choose the equivalent available model for each role.
+Claude names are not Codex model IDs. Never invent model IDs or assume a
+fixed mapping between vendors; use names the host actually lists.
 
-| Work | Required capability | Claude examples | Codex and other hosts |
-| --- | --- | --- | --- |
-| Discovery, summaries, factual checks | Fast, accurate extraction | Haiku | A fast available model suited to factual work |
-| Scoped implementation and tests | Reliable coding within established patterns | Sonnet | An available coding model suited to the scope |
-| Architecture, deep debugging, risky review | Strong reasoning across systems | Opus, or Fable where available | A stronger available reasoning model |
+Stay with the current provider for ordinary routing. If the user requires a
+review from a different vendor for high-risk work, run it as an extra
+perspective, not a replacement.
 
-Claude names are examples for Claude sessions, not aliases to pass to Codex.
-Do not invent Codex model IDs or assume a permanent one-to-one mapping between
-vendors. Inspect the host's available model choices and use explicit valid
-names. Stay with the current provider for ordinary routing unless the user
-asks otherwise; apply the separate different-vendor review rule when needed.
-Select effort independently from the model and honor the user's effort limits.
-Do not default all agents to the highest effort.
+Choose effort separately from the model. Honor effort limits and do not set
+every worker to maximum effort. Raising effort is not moving up a tier.
 
-A stronger main session can make difficult decisions directly. From a cheaper
-session, delegate the difficult decision or review with a compact evidence
-packet, then integrate the result and run the required checks. If the host
-exposes only one model, keep work on it and report any unmet stronger-review
-requirement. Do not claim a higher model tier merely because effort increased.
+If the host offers only one model, stay on it and report any stronger review
+the task needed but did not get.
 
-## Escalation From A Cheaper Main Session
+## Delegate well
 
-Escalate before implementing an unfamiliar architectural change or a change to
-a high-risk invariant, subject to the user's escalation policy. Also escalate
-when evidence conflicts or the retry limit is reached (default: two reasonable
-attempts on the same technical problem). Reuse gathered evidence;
-do not pay for another broad exploration of the same files.
+- Split independent slices across parallel workers, each with clear
+  ownership, a bounded scope and a verification gate. Respect the
+  concurrency limit.
+- Never let two agents edit the same file at the same time.
+- For a blocker you need right now, usually do it yourself, unless stronger
+  expertise or a clean context justifies a sequential handoff. Do
+  independent work while waiting.
+- Do not promise savings. They depend on how much of the work can run in
+  parallel.
 
-Treat auth, billing, permissions, security, migrations, data loss, shared
-state, caching, concurrency, cross-module behavior, public APIs, and
-user-visible workflows as high-risk. Use the strongest suitable tier for
-the decision or technical review. When the user requires a review by a
-different vendor's model for high-risk work, keep that review; it adds a
-different model's perspective.
+### The handoff
 
-In Claude Code, explicitly request the subagent's `model` in the Agent call or
-use a custom agent with `model: opus` (and `effort: high` when appropriate).
-An unspecified model can inherit the cheaper main model. Use an ordinary
-subagent with a focused handoff; a conversation fork uses the main model.
-Check the reported model, using `/tasks` when available. In Codex or another
-host, explicitly set the model and reasoning effort through the host's
-supported per-agent selector. Use a focused task handoff if inheriting the
-full conversation would prevent a model override. Check the reported
-selection; if the host cannot select models per agent, report that limitation
-instead of simulating routing.
+The worker has none of your conversation. Give it:
 
-Keep the main session on its chosen model. This is a routing instruction, not
-an automatic runtime router or a guarantee that the cheaper model will detect
-every hard case. If the required model is unavailable or restricted, report
-the limitation instead of silently claiming a stronger review occurred.
+- the repo path and the goal;
+- what is in scope and what is out;
+- files or search targets to start from;
+- verification commands to run;
+- the return format;
+- stop conditions: stop and report if the live code contradicts an
+  assumption in the handoff, verification hits the retry limit, the work
+  needs files outside scope, or a claim has no concrete evidence.
 
-## Guardrails
+Ask for a compact return: findings, files changed, commands run, remaining
+risk, stop conditions hit, and anything needing your synthesis or
+escalation.
 
-- For an immediate blocker, work locally unless stronger expertise or context
-  isolation justifies a sequential handoff. Do independent work while waiting
-  when available.
-- Do not ask multiple agents to edit the same files at the same time.
-- Do not trust subagent conclusions blindly when the risk is high; inspect the
-  important evidence yourself.
-- Do not claim universal savings. The pattern works best when exploration and
-  implementation, testing, or research can be parallelized.
+### Treat returns as evidence
 
-## Default Framing
+Before you call anything done, reopen the key files a worker cited, skim
+risky diffs, and rerun or spot-check the important verification. If workers
+disagree on a hard technical point, send the evidence to a stronger
+reviewer. Product and scope choices go to the user.
 
-"I will keep routine work on the current or a cheaper model and delegate
-difficult decisions or risky reviews to a stronger agent when needed."
+## Escalate from a cheaper main session
+
+Following the user's escalation policy, escalate before unfamiliar
+architectural changes or changes to high-risk invariants, and when evidence
+conflicts or you reach the retry limit. Pass along what you already
+gathered; do not repeat broad exploration.
+
+Send decisions and reviews in these areas to the strongest suitable tier:
+auth, billing, permissions, security, migrations, data loss, shared state,
+caching, concurrency, behavior that crosses modules, public APIs, and
+user-visible workflows.
+
+**Claude Code.** Set `model` explicitly on the Agent call, or use a custom
+agent with `model: opus` (and `effort: high` when warranted). A worker with
+no model set may inherit the cheaper main model. A fork always uses the main
+model, so route upward with an ordinary subagent and a focused handoff.
+Check the model the worker reports, with `/tasks` where available.
+
+**Codex and other hosts.** Set the model and reasoning effort with the
+host's per-agent selector. If inheriting the full context would block a
+model override, use a focused handoff instead. Check the selection the host
+reports. If the host cannot choose a model per agent, say so; do not pretend
+to route.
+
+The main session keeps the model the user chose. If a model is unavailable
+or restricted, report it, and never claim the stronger review took place.
+
+## Report
+
+End with which model ran each step and why, plus any review that remains
+outstanding.
+
+## Example
+
+Task: "Fix the flaky checkout test and tidy the billing retry logic." The
+user's preferences: Haiku for discovery, Sonnet for implementation, Opus at
+high effort for risky reviews, at most 2 subagents.
+
+```text
+| Step                                  | Ran on      | Why                         |
+| ------------------------------------- | ----------- | --------------------------- |
+| Find the flaky test and its fixtures  | Haiku       | Search and summary          |
+| Cluster 40 CI failures by cause       | Haiku       | Log reduction, parallel     |
+| Fix the test's clock dependency       | Sonnet      | Scoped code change          |
+| Review the billing retry change       | Opus, high  | Billing is high risk        |
+| Recheck cited files, rerun tests      | Main session | Verify before claiming done |
+```
+
+## Credit
+
+The ideas here draw on the `efficient-frontier` skill in [BuilderIO/skills](https://github.com/BuilderIO/skills) (since renamed `efficient-orchestrator`).
