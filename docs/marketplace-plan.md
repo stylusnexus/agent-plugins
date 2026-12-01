@@ -67,6 +67,8 @@ npx skills add . --list                    # confirm discovery + descriptions
 
 ## What is never published
 
+**Copied text.** Never copy another author's text. Original writing based on public work is fine when the skill credits the source, in its text or in a `references/` file.
+
 **Third-party skills.** The planning and TDD primitives — `brainstorming`, `writing-plans`, `test-driven-development`, `subagent-driven-development`, `systematic-debugging` — belong to the superpowers plugin. Packs that need them declare a dependency in their README; they are never copied. The same holds for Anthropic's `mcp-builder`, Supabase's `supabase-postgres-best-practices`, and the PostHog and Neon vendor skills. `defect-scan` and `work-plan` are already published from their own repositories and are referenced, not re-shipped.
 
 **Persona-pack templates.** Roughly sixteen skills and ten agents sharing a `tools: ["*"]` signature are widely-circulated public packs, not original work.
@@ -77,18 +79,32 @@ npx skills add . --list                    # confirm discovery + descriptions
 
 ---
 
-## Packs
+## Roadmap
 
-| Pack | Status | Contents |
+**Planned** means people cannot install it yet. **Shipped** means people can install it from the marketplace as it is on `main`; an npm release is not required.
+
+Fill **Next step** only from open GitHub issues. For skill lists, see the [README](../README.md).
+
+### Packs
+
+| Pack | Status | Next step |
 | --- | --- | --- |
-| **ship-pipeline** | shipped | `start-issue`, `db-truth`, `prove-it`, `review-merge-pipeline`, `deploy`, `db-migration-safety`, `backup-verify` |
-| Reporting & Comms | candidate | Output-readability skills — visual plans, recaps, writing clarity |
-| Codebase Intelligence | candidate | Codebase health, architecture scanning, docs-grounding |
-| Second Opinion | candidate | Multi-model review and adjudication |
-| Hardening | candidate | Rate limits, exposure scanning, auth review |
-| Release Ops | candidate | Versioning, publishing, changelog |
+| [ship-pipeline](../plugins/ship-pipeline/README.md) | shipped | None filed |
+| [reporting-comms](../plugins/reporting-comms/README.md) | shipped | None filed |
+| [second-opinion](../plugins/second-opinion/README.md) | shipped | None filed |
+| [hardening](../plugins/hardening/README.md) | shipped | None filed |
+| [release-ops](../plugins/release-ops/README.md) | shipped | None filed |
+| [codebase-intel](../plugins/codebase-intel/README.md) | shipped | None filed |
+| [product-strategy](../plugins/product-strategy/README.md) | shipped | None filed |
+| [go-to-market](../plugins/go-to-market/README.md) | shipped | None filed |
+| [design-suite](../plugins/design-suite/README.md) | shipped | [#153](https://github.com/stylusnexus/agent-plugins/issues/153): review app screens in the direction reviewer |
 
-Candidates are ordered by how little rework they need, not by ambition. Each needs an assumption audit before it ships.
+### Tool plugins
+
+| Tool plugin | Status | Next step |
+| --- | --- | --- |
+| [work-plan](https://github.com/stylusnexus/work-plan-toolkit) | shipped | [Open issues](https://github.com/stylusnexus/work-plan-toolkit/issues) |
+| [defect-scan](https://github.com/stylusnexus/defect-scan) | shipped | [Open issues](https://github.com/stylusnexus/defect-scan/issues) |
 
 ---
 
