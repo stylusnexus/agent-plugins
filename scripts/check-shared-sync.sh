@@ -27,9 +27,6 @@ same() {
   fi
 }
 
-# visual-plan and visual-recap each ship the wireframe reference, so either installs alone.
-same "plugins/reporting-comms/skills/visual-plan/references/wireframe.md" "plugins/reporting-comms/skills/visual-recap/references/wireframe.md"
-
 PM=plugins/product-strategy/skills/product-manager/references/principles.md
 for s in pm-canvas pm-capabilities pm-discovery pm-growth pm-market-analysis pm-objectives \
          pm-roadmap pm-strategy pm-strategy-fit pm-teams pm-value-proposition pm-vision pm-visuals; do

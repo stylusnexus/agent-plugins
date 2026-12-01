@@ -78,9 +78,8 @@ Each statement below can be checked in this repository or its GitHub settings.
   replaces one line in `~/.npmrc` and sets it to owner-only.
 - No script sends telemetry. Data leaves the machine only through a step the skill
   names: `git push`, PRs and merges through `gh`, `npm publish`, GitHub API reads,
-  `exposure-scan refresh` (downloads catalogs), `spec-review` (sends the spec and
-  repo context to the Codex model), and `visual-plan`/`visual-recap` (download their
-  CLI from npm, and publish to the hosted Plan service only when the user asks).
+  `exposure-scan refresh` (downloads catalogs), and `spec-review` (sends the spec and
+  repo context to the Codex model).
 
 ### Where a skill pushes, merges, deploys or publishes
 
@@ -116,7 +115,7 @@ for the user at these points:
   instructions.
 - **`npx` and other installs.** In `SKILL.md` text and scripts, commands that fetch a
   tool from outside the project being worked on name exact versions:
-  `@agent-native/core@0.200.0` in `visual-plan` and `visual-recap`, `skills@1.7.0`
+  `skills@1.7.0`
   in the launcher, `agent-browser@0.38.2` for `npm-publish`, and a bumblebee commit
   SHA for `exposure-scan`. The pinned version is the protection: a new upstream
   publish cannot change what runs. npx does not ask before installing when an agent

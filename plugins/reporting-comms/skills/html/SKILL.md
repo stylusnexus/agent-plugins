@@ -19,7 +19,7 @@ Reach for an HTML artifact when the output is something a person needs to *read 
 | --- | --- |
 | Notes, raw plans, scratch thinking | Reports, explainers |
 | Source-of-truth files Claude re-reads | Code reviews, design comparisons |
-| Project memory, docs edited many times | Decision pages, visual plans, prototypes |
+| Project memory, docs edited many times | Decision pages, plan documents, prototypes |
 | Anything still being shaped | Stakeholder summaries, anything someone else reads |
 
 Do **not** turn everything into HTML — that gets messy. Write the source clearly (Markdown), then produce HTML when the output needs to be read, reviewed, or shared. When work belongs in a repo, keep the Markdown source and treat HTML as the presentation layer.
@@ -61,7 +61,7 @@ Pick the one that fits. Each maps to a section layout in `template.html`.
 - **Code review page** — from a git diff. Include: short summary of the change, files changed, a **risk level per file**, key code snippets with inline explanations beside them, possible bugs, missing tests, suggested fixes, and a final merge checklist. Make it readable for a developer who has 10 minutes. Make the risk *visible*, not pretty.
 - **Decision page** — comparing options. For each option: what it means, when it's useful, cost, risk, complexity, what could go wrong, best use case. Add a comparison table, a final recommendation, and a **"What I would do first"** section. The page makes the decision easier to *see* — it does not make it for them.
 - **Report / research summary** — summary, key findings, comparison table where relevant, and clear takeaways.
-- **Summary page** — a recap of a conversation, working tree, or set of instructions that someone should take in at a glance. For a branch or PR with annotated code, use `visual-recap` instead. Read the real target first: for a working tree, `git status`, `git log --oneline -20`, `git diff --stat` and the changed files; for a conversation, the transcript; for instructions, the actual file. Never summarize from memory, and show unknown values as unknown. Lay it out in this order:
+- **Summary page** — a recap of a conversation, working tree, or set of instructions that someone should take in at a glance. Read the real target first: for a working tree, `git status`, `git log --oneline -20`, `git diff --stat` and the changed files; for a conversation, the transcript; for instructions, the actual file. Never summarize from memory, and show unknown values as unknown. Lay it out in this order:
   1. **Title plus one line** saying what this is.
   2. **At a glance** — three to five numbers or states, set large.
   3. **The body** — the shape of the work, carried by drawings. This is most of the page.
