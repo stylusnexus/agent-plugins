@@ -22,7 +22,7 @@ merits instead.
 ## 1. Gather every plan
 
 A plan may be a file on disk, text in the chat (including earlier messages), or a
-reference to a session, transcript, pull request, review comment or visual plan.
+reference to a session, transcript, pull request or review comment.
 
 - Go to the original source when you can reach it. Summaries drop
   assumptions, and dropped assumptions are where plans differ most.

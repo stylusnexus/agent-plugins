@@ -47,7 +47,7 @@ claude plugin marketplace add stylusnexus/agent-plugins
 claude plugin install reporting-comms@stylus-nexus
 ```
 
-Inside a session, `/plugin marketplace add stylusnexus/agent-plugins` and `/plugin install reporting-comms@stylus-nexus` do the same. This installs the whole reporting-comms pack, so human-writing, recap-table, redline, visual-plan, visual-recap and writing-clearly-and-concisely come with it.
+Inside a session, `/plugin marketplace add stylusnexus/agent-plugins` and `/plugin install reporting-comms@stylus-nexus` do the same. This installs the whole reporting-comms pack, so human-writing, recap-table, redline and writing-clearly-and-concisely come with it.
 
 Call it as `/reporting-comms:html`, or let it start on its own when your request matches.
 
@@ -70,7 +70,7 @@ codex plugin marketplace add stylusnexus/agent-plugins
 codex plugin add reporting-comms@stylus-nexus
 ```
 
-This installs the whole reporting-comms pack, so human-writing, recap-table, redline, visual-plan, visual-recap and writing-clearly-and-concisely come with it. In Codex, type `$` and the skill name (`$reporting-comms:html`), or run `/skills` to pick it.
+This installs the whole reporting-comms pack, so human-writing, recap-table, redline and writing-clearly-and-concisely come with it. In Codex, type `$` and the skill name (`$reporting-comms:html`), or run `/skills` to pick it.
 
 </details>
 

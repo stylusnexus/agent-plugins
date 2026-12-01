@@ -2160,60 +2160,6 @@
         "level": "full"
       }
     },
-    "visual-plan": {
-      "pack": "reporting-comms",
-      "claude": {
-        "code": {
-          "level": "full",
-          "note": "Needs npx and network (local mode) or the hosted Plan MCP."
-        },
-        "app": {
-          "level": "partial",
-          "note": "Hosted mode may work if the Plan MCP is added as a custom connector (unverified); no repo access, so the source must be pasted."
-        }
-      },
-      "codex_chatgpt": {
-        "codex": {
-          "level": "full",
-          "note": "Needs npx and network (local mode) or the hosted Plan MCP."
-        },
-        "chatgpt": {
-          "level": "partial",
-          "note": "Hosted mode only if the Plan MCP can be added as a ChatGPT connector (unverified); no repo access."
-        }
-      },
-      "other": {
-        "level": "partial",
-        "note": "Local mode needs a shell, npx, network and a browser; hosted mode needs the Plan MCP set up by hand, and the skill has no inline fallback."
-      }
-    },
-    "visual-recap": {
-      "pack": "reporting-comms",
-      "claude": {
-        "code": {
-          "level": "full",
-          "note": "Needs npx and network (local mode) or the hosted Plan MCP."
-        },
-        "app": {
-          "level": "partial",
-          "note": "Hosted mode may work if the Plan MCP is added as a custom connector (unverified); no repo access, so the source must be pasted."
-        }
-      },
-      "codex_chatgpt": {
-        "codex": {
-          "level": "full",
-          "note": "Needs npx and network (local mode) or the hosted Plan MCP."
-        },
-        "chatgpt": {
-          "level": "partial",
-          "note": "Hosted mode only if the Plan MCP can be added as a ChatGPT connector (unverified); no repo access."
-        }
-      },
-      "other": {
-        "level": "partial",
-        "note": "Local mode needs a shell, npx, network and a browser; hosted mode needs the Plan MCP set up by hand, and the skill has no inline fallback."
-      }
-    },
     "vscode-marketplace-publish": {
       "pack": "release-ops",
       "claude": {
