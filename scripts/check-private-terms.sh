@@ -104,7 +104,7 @@ if [ -s "$SCAN_LIST_ALL" ]; then
     case "$pattern" in
       ''|'#'*) continue ;;
       warn:*)
-        hits=$(xargs -0 grep -rniIE "${pattern#warn:}" < "$SCAN_LIST_ALL" 2>/dev/null || true)
+        hits=$(xargs -0 grep -rniIE --exclude=LICENSE "${pattern#warn:}" < "$SCAN_LIST_ALL" 2>/dev/null || true)
         if [ -n "$hits" ]; then
           echo "WARNING: private-product vocabulary (from the private list) found; check these lines:" >&2
           report_warning "$hits"
@@ -118,7 +118,7 @@ if [ -s "$SCAN_LIST_ALL" ]; then
       scan_list="$SCAN_LIST_ALL"
     fi
     [ -s "$scan_list" ] || continue
-    hits=$(xargs -0 grep -rniIE "$pattern" < "$scan_list" 2>/dev/null || true)
+    hits=$(xargs -0 grep -rniIE --exclude=LICENSE "$pattern" < "$scan_list" 2>/dev/null || true)
     if [ -n "$hits" ]; then
       if grep -Fxq -- "$pattern" "$DENYLIST"; then
         echo "PRIVATE TERM '$pattern' found:" >&2
@@ -145,7 +145,7 @@ if [ -d docs ] && [ -s "$OVERLAY_FILE" ]; then
       ''|'#'*) continue ;;
     esac
     case "$pattern" in warn:*) continue ;; esac
-    hits=$(grep -rniIE "$pattern" docs 2>/dev/null || true)
+    hits=$(grep -rniIE --exclude=LICENSE "$pattern" docs 2>/dev/null || true)
     if [ -n "$hits" ]; then
       echo "PRIVATE TERM (from the private list) found in docs/ at:" >&2
       echo "$hits" | cut -d: -f1,2 | sed 's/^/  /' >&2

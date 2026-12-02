@@ -204,6 +204,8 @@ Preparation, not legal advice. Every legal reading is a question for counsel.
 4. Keep owner-only notes in the work folder. The build warns about any file in the package folder that is not part of the layout.
 5. Send counsel a zip of the folder without `manifest.json`.
 
+**License.** MIT, the same as this repository. The license text ships inside the skill folder ([`LICENSE`](skills/counsel-brief/LICENSE)), so it travels with a skill-only install. The sample business, Hartwell Bakery, is invented.
+
 **Limits.** No lawyer has tested this layout yet. The read-time rate (200 words a minute) is a guess. The conflict-check line holds the owners' names, so the skill asks for the owner's yes before filling it.
 
 ## How it works
