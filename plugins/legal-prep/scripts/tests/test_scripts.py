@@ -192,6 +192,15 @@ class StatusMismatch(unittest.TestCase):
             self.assertEqual(tracker_evidence.stated_statuses([d])[11430], [("s.md", "OPEN")])
 
 
+class RelatedWords(unittest.TestCase):
+    def test_years_come_first_and_generic_words_are_skipped(self):
+        titles = ["fix(legal): the 2014 table has no source", "fix(legal): calculator budget", "feat: calculator export notice", "fix: legal pages"]
+        words = tracker_evidence.title_words(titles, 5)
+        self.assertEqual(words[0], "2014")
+        self.assertIn("calculator", words)
+        self.assertNotIn("legal", words)
+
+
 class ScanPack(unittest.TestCase):
     def test_small_pack_with_no_signals_is_lean(self):
         self.assertEqual(scan_pack.decide({"chars": 40000})[0], "lean")

@@ -2,7 +2,7 @@
 """List every tracker item the documents name, with its status and its evidence.
 
     tracker_evidence.py --repo <path-or-owner/name> [--since YYYY-MM-DD]
-                        [--search "words"]... [--digest DIR] FILE_OR_DIR...
+                        [--search "words"]... [--related N] [--digest DIR] FILE_OR_DIR...
 
 Reads the documents, collects every "#123" reference, and asks GitHub (through the
 `gh` command) for each one: state, close date, number of comments, and number of
@@ -10,7 +10,7 @@ linked changes that closed it. A closed item with no comment and no linked chang
 flagged NO FIX EVIDENCE. With --since it also lists items and merged changes updated
 after that date, because a change can ship with no item at all. --search lists items that
 match a topic (for example "license", "privacy", "terms") and that the documents never
-name: old closed work the documents forgot. --digest writes each named item's text and
+name: old closed work the documents forgot. --related N searches for N words taken from the named items' own titles (years first), which finds sibling items the documents forgot, such as another item about the same 2014 table. --digest writes each named item's text and
 comments into files of about 60,000 characters, each item cut to its first 1,200 characters and its six newest comments, ready for a cheap reader to pull out the
 decisions (who, when) and any "not live yet" notes.
 
@@ -24,6 +24,22 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+
+STOP = {"legal", "feat", "fix", "docs", "chore", "research", "security", "privacy", "terms", "issue", "update", "campaign", "campaigns", "should", "needs", "check", "after", "content", "account", "accounts", "launch", "their", "about", "before", "when", "users", "whether"}
+SEARCH_SHOWN = 40       # topic-search rows printed per search; the rest are only counted
+
+
+def title_words(titles, limit):
+    """Pick words from the named items' titles worth searching: years and numbers, and words in 2 to 4 titles."""
+    counts = {}
+    for t in titles:
+        for w in set(re.findall(r"[A-Za-z0-9][A-Za-z0-9'-]{3,}", t.lower())):
+            counts[w] = counts.get(w, 0) + 1
+    nums = sorted(w for w in counts if re.fullmatch(r"(19|20)\d\d", w))
+    words = sorted((w for w, c in counts.items() if 2 <= c <= 4 and w not in STOP and not w.isdigit() and len(w) >= 5),
+                   key=lambda w: (-counts[w], w))
+    return (nums + words)[:limit]
+
 
 REF = re.compile(r"(?<![\w&/])#(\d{1,6})\b")
 # "#123 OPEN", "#123 (closed ...", "#123 is done": the status a document states next to a reference
@@ -140,6 +156,7 @@ def main(argv=None):
     ap.add_argument("--since", help="also list items and merged changes since YYYY-MM-DD")
     ap.add_argument("--search", action="append", default=[], help="topic words; repeatable")
     ap.add_argument("--digest", help="folder for item text and comments, in batches")
+    ap.add_argument("--related", type=int, default=0, help="also search the tracker for this many words taken from the named items' titles")
     a = ap.parse_args(argv)
 
     refs = collect_refs(a.paths)
@@ -149,7 +166,7 @@ def main(argv=None):
     print("{} item(s) named in the documents.\n".format(len(refs)))
     print("| Item | State | Closed | Comments | Linked changes | Evidence | Title (named in) |")
     print("|---|---|---|---|---|---|---|")
-    missing, batch, batches = [], [], 0
+    missing, batch, batches, titles = [], [], 0, []
     fields = FIELDS + (",body" if a.digest else "")
     if a.digest:
         Path(a.digest).mkdir(parents=True, exist_ok=True)
@@ -174,6 +191,7 @@ def main(argv=None):
         for fname, word in stated.get(n, []):
             if word != item.get("state"):
                 mismatches.append((n, fname, word, item.get("state")))
+        titles.append(item.get("title") or "")
         print(row(item, files))
         if a.digest:
             batch.append(digest_text(item))
@@ -185,7 +203,8 @@ def main(argv=None):
     if missing:
         print("\nNot found in the tracker: " + ", ".join("#%d" % n for n in missing))
 
-    for words in a.search:
+    related = [w + " in:title" for w in title_words(titles, a.related)] if a.related else []
+    for words in a.search + related:
         code, out, _ = gh(["issue", "list", "--state", "all", "--limit", "200", "--search", words,
                            "--json", FIELDS], a.repo)
         found = [i for i in (json.loads(out) if code == 0 else []) if i["number"] not in refs]
@@ -194,8 +213,10 @@ def main(argv=None):
         if found:
             print("| Item | State | Closed | Comments | Linked changes | Evidence | Title (named in) |")
             print("|---|---|---|---|---|---|---|")
-        for i in sorted(found, key=lambda x: x["number"]):
+        for i in sorted(found, key=lambda x: x["number"])[:SEARCH_SHOWN]:
             print(row(i, []))
+        if len(found) > SEARCH_SHOWN:
+            print("\n{} more not shown; narrow the words.".format(len(found) - SEARCH_SHOWN))
 
     if a.since:
         print("\n## Updated since {}\n".format(a.since))
