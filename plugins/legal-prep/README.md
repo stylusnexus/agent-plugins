@@ -46,6 +46,8 @@ Measured on test runs on December 2, 2026. Tokens are the total across the lead 
 | Same large case, few helpers: the lead reads all 11 chunks itself, one helper for the site and tracker | 1 | About 9 minutes | About 470,000 | 9 |
 | A 33-file software repository (open-source tool), 400 tracker items, with reviews | 14 | About 14 minutes | About 2,000,000 | Not scored (no answer key) |
 
+**Three settings.** A free scan (`scan_pack.py`) picks the starting point from the size of your documents and tracker. **Lean**: the lead reads everything, no reader helpers (documents under about 100,000 characters). **Middle** (the default): three readers, one facts helper. **Full**: a reader per chunk, plus a code check and an independent review. When the scan finds strong signals (many done items with no linked change, many tracker items the documents never name, or many stated statuses that differ from the tracker) the skill asks you once whether to run Full. Middle has not yet been measured; the Full and Lean figures below are from test runs.
+
 **The trade-off.** On the large case, cutting helpers cut the cost by about two thirds and the time by about half, and also dropped the facts found from 14 or 15 to 9. The lead, reading everything itself, skipped the items the old documents did not name and missed several status changes. A cheap run is a shallow run. The skill therefore offers the extra checks to you with their cost, and the package lists every check that did not run.
 
 Writing both documents and any optional check (fix-confirmer, cold review, specialists, general-counsel ranking) add about 100,000 tokens each on top of these figures. Set a token limit at intake; the lead reports the running total after each batch of helpers.
