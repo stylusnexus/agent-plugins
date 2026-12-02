@@ -22,10 +22,10 @@ Rules rest on the country and state. Say which jurisdictions the business sells 
 | 9 | Children | Does any user have to be a minimum age, and is there an age line or gate? | Age wording in Terms | Child-privacy law that applies |
 | 10 | Special data | Does the product touch health, finance, education or employment data? | Keywords in docs and schema | Sector rules |
 | 11 | AI use | Is AI used on user data, does it make decisions about people, and does a vendor train on the data? | AI vendor names in manifests | Disclosure and risk rules |
-| 12 | Open-source licence of the product | Is there a LICENSE file, and does it match what the README says? | LICENSE present and named | What the licence requires of you |
-| 13 | Dependency licences | Is every dependency's licence known, and is any unknown, source-available (SSPL, BUSL) or copyleft (GPL, AGPL)? | Licence field in package manifests | Copyleft triggers, for example network use |
+| 12 | Open-source license of the product | Is there a LICENSE file, and does it match what the README says? | LICENSE present and named | What the license requires of you |
+| 13 | Dependency licenses | Is every dependency's license known, and is any unknown, source-available (SSPL, BUSL) or copyleft (GPL, AGPL)? | License field in package manifests | Copyleft triggers, for example network use |
 | 14 | Notices | Is there a NOTICE or credits file for third-party attributions? | NOTICE or credits file present | Whether attribution is complete |
-| 15 | User content | Who owns what users upload or generate, and what licence does the service take? | Ownership wording in Terms | Whether the licence is enough |
+| 15 | User content | Who owns what users upload or generate, and what license does the service take? | Ownership wording in Terms | Whether the license is enough |
 | 16 | Takedowns | Is a copyright agent designated and listed, and is there a notice page and a process? | Notice page present; agent listing is manual (copyright.gov directory) | Counter-notice decisions; US-only rule |
 | 17 | Brand | Is the product name cleared, and is the mark used correctly? | Trademark symbols in docs | Likelihood of confusion |
 | 18 | Marketing claims | Is each factual, comparative, absolute or security claim backed by evidence on file? | Claim strings in docs | Whether evidence is enough |

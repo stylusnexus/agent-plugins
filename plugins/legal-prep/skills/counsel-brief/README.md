@@ -1,7 +1,7 @@
 > [!IMPORTANT]
 > **What this is, and what it is not.**
 >
-> **It is** preparation for a lawyer: it gathers what is live, what changed and what your old documents now get wrong, flags where your documents, your product and your tracker disagree, then writes a brief for counsel and a plain-words summary for founders, with every legal question laid out, its evidence and its status. It also checks a standard list of topics (privacy and GDPR, VAT, the EU AI Act, licences, takedowns and more) and tells you which ones your own documents never raise.
+> **It is** preparation for a lawyer: it gathers what is live, what changed and what your old documents now get wrong, flags where your documents, your product and your tracker disagree, then writes a brief for counsel and a plain-words summary for founders, with every legal question laid out, its evidence and its status. It also checks a standard list of topics (privacy and GDPR, VAT, the EU AI Act, licenses, takedowns and more) and tells you which ones your own documents never raise.
 >
 > **It is not** legal advice or a replacement for a lawyer. It is not a compliance check, a certification, or a guarantee that nothing was missed (our best test run still missed 3 of 17 known facts). It flags a disagreement but never says whether it is unlawful. It never decides, files, sends or publishes anything. Every legal reading comes out as a question for counsel.
 
@@ -12,7 +12,7 @@ Build a lawyer-ready legal package for a small business: one register that shows
 
 [![Claude: Code full, app partial](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%97%90-brightgreen)](../../../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT partial](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%97%90-brightgreen)](../../../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../../../README.md#compatibility)
 
-> **Limits.** Claude app and ChatGPT: Works from files you upload and runs the stages in order, with no helper agents. It cannot open your tracker, code or live site, so those facts are labelled reported, and the helper scripts need a local machine.
+> **Limits.** Claude app and ChatGPT: Works from files you upload and runs the stages in order, with no helper agents. It cannot open your tracker, code or live site, so those facts are labeled reported, and the helper scripts need a local machine.
 
 Part of the [legal-prep](../../README.md) pack.
 
@@ -139,7 +139,7 @@ cp -R agent-plugins/plugins/legal-prep/skills/counsel-brief .agents/skills/
 
 3. In Claude, open **Customize > Skills**, click **+**, then **+ Create skill**, choose **Upload a skill** and pick `counsel-brief.zip`.
 
-**Limit:** Works from files you upload and runs the stages in order, with no helper agents. It cannot open your tracker, code or live site, so those facts are labelled reported, and the helper scripts need a local machine.
+**Limit:** Works from files you upload and runs the stages in order, with no helper agents. It cannot open your tracker, code or live site, so those facts are labeled reported, and the helper scripts need a local machine.
 
 </details>
 
@@ -148,7 +148,7 @@ cp -R agent-plugins/plugins/legal-prep/skills/counsel-brief .agents/skills/
 
 ChatGPT gets this skill through the Codex plugin, which brings the whole legal-prep pack. Run the two Codex commands above, then in ChatGPT type `@` and the skill name.
 
-**Limit:** Works from files you upload and runs the stages in order, with no helper agents. It cannot open your tracker, code or live site, so those facts are labelled reported, and the helper scripts need a local machine.
+**Limit:** Works from files you upload and runs the stages in order, with no helper agents. It cannot open your tracker, code or live site, so those facts are labeled reported, and the helper scripts need a local machine.
 
 </details>
 <!-- skill-readme:end -->

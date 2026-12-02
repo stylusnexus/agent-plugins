@@ -5,7 +5,7 @@ Get a small-business product ready for a lawyer. One skill builds a counsel brie
 > [!IMPORTANT]
 > **What this is, and what it is not.**
 >
-> **It is** preparation for a lawyer: it gathers what is live, what changed and what your old documents now get wrong, flags where your documents, your product and your tracker disagree, then writes a brief for counsel and a plain-words summary for founders, with every legal question laid out, its evidence and its status. It also checks a standard list of topics (privacy and GDPR, VAT, the EU AI Act, licences, takedowns and more) and tells you which ones your own documents never raise.
+> **It is** preparation for a lawyer: it gathers what is live, what changed and what your old documents now get wrong, flags where your documents, your product and your tracker disagree, then writes a brief for counsel and a plain-words summary for founders, with every legal question laid out, its evidence and its status. It also checks a standard list of topics (privacy and GDPR, VAT, the EU AI Act, licenses, takedowns and more) and tells you which ones your own documents never raise.
 >
 > **It is not** legal advice or a replacement for a lawyer. It is not a compliance check, a certification, or a guarantee that nothing was missed (our best test run still missed 3 of 17 known facts). It flags a disagreement but never says whether it is unlawful. It never decides, files, sends or publishes anything. Every legal reading comes out as a question for counsel.
 
@@ -26,8 +26,8 @@ A lawyer's hour is expensive, and most of it goes on finding out what is true. T
 | **You changed the product since you last wrote it down** | A list of statements in your Terms, Privacy page, notes and emails that are now out of date, with the old wording, the new fact and the source. |
 | **A launch, a funding round or a partner review is coming** | A brief you can hand over, and a founders summary in plain words, built from the same facts. |
 | **"Done" does not mean live** | Items closed on the tracker that are not released, not confirmed in production, or closed with no sign of a fix. |
-| **Nobody has asked about GDPR, VAT, AI rules or licences yet** | A standard list of topics checked against your repo and site, with the ones your documents never raise called out. |
-| **You want to adopt or host open-source software** | The licence, contribution terms, security policy and dependency licences laid out as questions for counsel. |
+| **Nobody has asked about GDPR, VAT, AI rules or licenses yet** | A standard list of topics checked against your repo and site, with the ones your documents never raise called out. |
+| **You want to adopt or host open-source software** | The license, contribution terms, security policy and dependency licenses laid out as questions for counsel. |
 | **A founder is leaving, or a new one joins** | One record of what was decided, by whom, and what is still open. |
 
 It will not tell you what the law is or whether you are compliant. It makes sure your lawyer is working from the facts.
@@ -49,7 +49,7 @@ It will not tell you what the law is or whether you are compliant. It makes sure
 | `stale-statement-auditor` | Older documents compared with current facts, with exact replacement wording. | Middle and Full: the readers |
 | `fix-confirmer` | For done-but-unconfirmed items, whether the code does what the published promise says. A match never means live. | Optional, recommended |
 | `contract-reviewer` | A vendor, customer or partner contract: money, term, liability, data, IP, termination. | Optional, if the folder has contracts |
-| `software-license-reviewer` | Software, SaaS and open-source license terms, entitlements and end-of-support dates. | Optional, if the folder has licences |
+| `software-license-reviewer` | Software, SaaS and open-source license terms, entitlements and end-of-support dates. | Optional, if the folder has licenses |
 | `ip-reviewer` | Copyright, takedowns, trademarks, open licenses, ownership of user and generated content. | Optional, if the folder has IP material |
 | `patent-reviewer` | Possible inventions and public disclosures, as questions for a patent attorney. | Optional, if there are possible inventions |
 | `privacy-redactor` | Personal details, secrets and unfixed security findings, before anything is shared. | Optional second look after the free privacy scan |
@@ -108,7 +108,7 @@ Two kinds of work, kept apart because they cost very differently. **Scripts are 
 | --- | --- |
 | `tracker_evidence.py` | Status and evidence for every `#N` the documents name; the last comment on each closed item; what each merged change says shipped (change notes); items the documents never name (`--label`, `--related`, `--search`, `--since`); statuses a document states that the tracker contradicts; digests of item text |
 | `scan_pack.py` | Sizes the pack and picks Lean, Middle or an offer of Full |
-| `coverage_check.py` | The standard topics (policies, GDPR, transfers, VAT, EU AI Act, licences, notices, security contact, unsubscribe links, absolute claims, trial-day mismatches) checked from a checkout and a site; a word found is a lead, a word missing is a finding |
+| `coverage_check.py` | The standard topics (policies, GDPR, transfers, VAT, EU AI Act, licenses, notices, security contact, unsubscribe links, absolute claims, trial-day mismatches) checked from a checkout and a site; a word found is a lead, a word missing is a finding |
 | `thin_chunks.py` | After a Middle run, lists the chunks the readers found little in, so an upgrade to Full reads only those |
 | `reading_log.py` | Cuts documents into about ten-page chunks and keeps the log; same-named files stay separate |
 | `privacy_scan.py` | Emails, phone numbers, street addresses, keys and tokens, masked in its output |
@@ -118,7 +118,7 @@ Two kinds of work, kept apart because they cost very differently. **Scripts are 
 
 **Where the files go.** A run keeps its work in one folder: the facts sheet, the reading log, the evidence output, each reader's tables (one file per chunk), the drafts and `manifest.json`. Because nothing is held only in a chat, a check you skipped can be run later against the saved files, and `run_state.py stale` shows whether the inputs changed since.
 
-**Known limits.** The status check can flag a status word that sits near an item number but belongs to another item (it flagged #4185 once in error). An item that nobody labelled, no document names, nothing has touched since, and whose title shares no search word is not found. Whether a change merged into dev has reached production cannot be proved from the tracker when changes reach main as squashed batches; the facts checker uses the release notes' list of included changes. `run_state.py level --tokens N` adds N to the running total.
+**Known limits.** The status check can flag a status word that sits near an item number but belongs to another item (it flagged #4185 once in error). An item that nobody labeled, no document names, nothing has touched since, and whose title shares no search word is not found. Whether a change merged into dev has reached production cannot be proved from the tracker when changes reach main as squashed batches; the facts checker uses the release notes' list of included changes. `run_state.py level --tokens N` adds N to the running total.
 
 **What the lead must do.** It decides which optional checks the package needs and records each with the evidence. It must ask you about every one it thinks is needed, and it cannot deliver until you have answered. It never reviews its own documents.
 
@@ -164,7 +164,7 @@ The example below is a short sample of the skill's output. It uses one invented 
 
 [![Claude: Code full, app partial](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%97%90-brightgreen)](../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT partial](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%97%90-brightgreen)](../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../README.md#compatibility)
 
-> **Limits.** Claude app and ChatGPT: Works from files you upload and runs the stages in order, with no helper agents. It cannot open your tracker, code or live site, so those facts are labelled reported, and the helper scripts need a local machine.
+> **Limits.** Claude app and ChatGPT: Works from files you upload and runs the stages in order, with no helper agents. It cannot open your tracker, code or live site, so those facts are labeled reported, and the helper scripts need a local machine.
 
 **Use it when:** You have a lawyer consult, a launch, or a partner or funding review coming, and your legal questions are spread over old notes, contracts and a task list.
 

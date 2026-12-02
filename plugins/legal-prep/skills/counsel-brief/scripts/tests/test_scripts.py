@@ -20,7 +20,7 @@ import tracker_evidence
 class TrackerEvidence(unittest.TestCase):
     def test_collects_refs_and_ignores_non_refs(self):
         with tempfile.TemporaryDirectory() as d:
-            (Path(d) / "a.md").write_text("See #12 and #340. Colour &#39; and url/#5 are not items. #12 again.")
+            (Path(d) / "a.md").write_text("See #12 and #340. Color &#39; and url/#5 are not items. #12 again.")
             self.assertEqual(list(tracker_evidence.collect_refs([d])), [12, 340])
 
     def test_closed_with_nothing_is_no_fix_evidence(self):

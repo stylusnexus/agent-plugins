@@ -4,8 +4,8 @@
 Usage:
     coverage_check.py --repo DIR [--site https://example.com]
 
-Looks in a local checkout for licence, notice, security, contribution and policy files,
-dependency licences (composer.lock, package-lock.json), vendor and tracking names in
+Looks in a local checkout for license, notice, security, contribution and policy files,
+dependency licenses (composer.lock, package-lock.json), vendor and tracking names in
 manifests, unsubscribe text in email templates, and absolute claims in the docs. With
 --site it also fetches /privacy, /terms, /refund, /pricing, /dmca and security.txt from
 that one host (GET only) and compares trial and day counts. Prints a markdown table:
@@ -75,7 +75,7 @@ def dependency_licences(repo):
             lic = pk.get("license")
             lic = ", ".join(lic) if isinstance(lic, list) else (lic or "")
             if not lic or COPYLEFT.search(lic):
-                flagged.append("{} ({})".format(pk.get("name", "?"), lic or "no licence listed"))
+                flagged.append("{} ({})".format(pk.get("name", "?"), lic or "no license listed"))
     return count, flagged
 
 
@@ -86,7 +86,7 @@ def day_counts(page_text):
 def repo_rows(repo):
     rows = []
     p = first(repo, "license", "licence", "copying")
-    rows.append((12, "FOUND" if p else "NOT FOUND", "licence file: {}".format(p.relative_to(repo)) if p else "no LICENSE file"))
+    rows.append((12, "FOUND" if p else "NOT FOUND", "license file: {}".format(p.relative_to(repo)) if p else "no LICENSE file"))
     p = first(repo, "notice", "credits", "third_party_notices", "third-party-notices")
     rows.append((14, "FOUND" if p else "NOT FOUND", "notice file: {}".format(p.relative_to(repo)) if p else "no NOTICE or credits file"))
     p = first(repo, "security") or first(repo, "security.txt")
@@ -100,7 +100,7 @@ def repo_rows(repo):
     if count:
         rows.append((13, "FLAG" if flagged else "FOUND", "{} dependencies read; {} unknown or copyleft: {}".format(count, len(flagged), "; ".join(flagged[:8]) or "none")))
     else:
-        rows.append((13, "MANUAL", "no composer.lock or package-lock.json; check dependency licences by hand"))
+        rows.append((13, "MANUAL", "no composer.lock or package-lock.json; check dependency licenses by hand"))
     mail = [p for p in files(repo) if re.search(r"(mail|email|newsletter)", str(p), re.I) and p.suffix.lower() in (".php", ".html", ".blade", ".mjml", ".tsx", ".ts", ".js", ".py", ".md") and p.stat().st_size < 300000]
     has = [p for p in mail if re.search(r"unsubscribe", text(p), re.I)]
     rows.append((8, "FOUND" if has else ("FLAG" if mail else "NOT FOUND"), "unsubscribe text in {}".format(has[0].relative_to(repo)) if has else ("{} email file(s), none mention unsubscribe".format(len(mail)) if mail else "no email templates found")))

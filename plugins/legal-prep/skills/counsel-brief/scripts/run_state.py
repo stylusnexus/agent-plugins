@@ -24,11 +24,11 @@ COST = 100000  # tokens a helper costs before it reads anything (measured, Decem
 # name: (what it does, what stays unchecked if it is skipped, recommended)
 CHECKS = {
     "fix-confirmer": ("Reads the code to see whether each done item does what was promised",
-                      "Done items stay labelled 'reported', not 'code shows'", True),
+                      "Done items stay labeled 'reported', not 'code shows'", True),
     "cold-review": ("An independent read of the finished documents for gaps and over-claiming",
                     "Nobody but the writer has read the documents", True),
-    "specialists": ("Contract, licence, IP and patent readers, for folders that hold that material",
-                    "Contracts, licences and IP are summarised by the lead only", False),
+    "specialists": ("Contract, license, IP and patent readers, for folders that hold that material",
+                    "Contracts, licenses and IP are summarized by the lead only", False),
     "general-counsel": ("A business-level ranking of risks and the order to ask outside counsel",
                         "Risks are listed but not ranked for the founders", False),
 }

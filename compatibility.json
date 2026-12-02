@@ -827,7 +827,7 @@
         },
         "app": {
           "level": "partial",
-          "note": "Works from files you upload and runs the stages in order, with no helper agents. It cannot open your tracker, code or live site, so those facts are labelled reported, and the helper scripts need a local machine."
+          "note": "Works from files you upload and runs the stages in order, with no helper agents. It cannot open your tracker, code or live site, so those facts are labeled reported, and the helper scripts need a local machine."
         }
       },
       "codex_chatgpt": {
@@ -836,7 +836,7 @@
         },
         "chatgpt": {
           "level": "partial",
-          "note": "Works from files you upload and runs the stages in order, with no helper agents. It cannot open your tracker, code or live site, so those facts are labelled reported, and the helper scripts need a local machine."
+          "note": "Works from files you upload and runs the stages in order, with no helper agents. It cannot open your tracker, code or live site, so those facts are labeled reported, and the helper scripts need a local machine."
         }
       },
       "other": {
