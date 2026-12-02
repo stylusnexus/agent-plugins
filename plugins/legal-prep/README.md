@@ -42,7 +42,7 @@ Measured on test runs on December 2, 2026. Tokens are the total across the lead 
 | Review only | One finished counsel brief | Fact-check, privacy scan, one cold review | About 4 minutes | About 170,000 |
 | Large, with tracker and code | 7 documents (about 170,000 characters), 51 tracker items named, live site, deploy list, code | Facts, reading, fix checks; no writing | 13 to 25 minutes | 350,000 to 1,600,000 |
 
-The large case sat at the top of that range when every reader started at once and each one re-checked the tracker. The skill now starts readers two or three at a time, limits each to its chunk and a two-page facts sheet, and stops to ask when a run passes the owner's token limit. Those changes have not yet been measured on the large case.
+The large case sat at the top of that range when every reader started at once and each one re-checked the tracker. Measured since: every helper agent costs about 100,000 tokens before it reads anything, so the skill now uses as few helpers as the work needs: none for the readers when the old documents are under 100,000 characters, otherwise one per 100,000 characters (at most four), plus one facts-checker, one fix-confirmer and one cold reviewer. It stops to ask when a run passes the owner's token limit. Those changes have not yet been measured on the large case.
 
 A full run adds writing both documents and the reviews on top of the figures above. Set a token limit at intake if cost matters; the lead reports the running total after each batch.
 

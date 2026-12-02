@@ -1,5 +1,6 @@
 import json
 import sys
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -49,6 +50,36 @@ class ReadingLog(unittest.TestCase):
             reading_log.main([str(src), "--out", str(out), "--chars", "24000"])
             log = (out / "reading-log.md").read_text()
             self.assertIn(log.count("doc.chunk"), (3, 4))
+
+
+class Commits(unittest.TestCase):
+    def test_closed_item_named_by_a_commit_is_not_no_fix_evidence(self):
+        item = {"state": "CLOSED", "comments": [], "closedByPullRequestsReferences": [], "commits": 2}
+        self.assertEqual(tracker_evidence.classify(item), "closed, named by a commit")
+
+    def test_closed_item_with_nothing_is_still_flagged(self):
+        item = {"state": "CLOSED", "comments": [], "closedByPullRequestsReferences": [], "commits": 0}
+        self.assertEqual(tracker_evidence.classify(item), "NO FIX EVIDENCE")
+
+    def test_commit_refs_counts_only_exact_numbers(self):
+        with tempfile.TemporaryDirectory() as d:
+            for cmd in (["init", "-q"], ["config", "user.email", "t@example.com"], ["config", "user.name", "t"]):
+                subprocess.run(["git", "-C", d] + cmd, check=True)
+            for msg in ("fix: closes #12", "fix: closes #123"):
+                subprocess.run(["git", "-C", d, "commit", "-q", "--allow-empty", "-m", msg], check=True)
+            self.assertEqual(tracker_evidence.commit_refs(d, 12), 1)
+            self.assertEqual(tracker_evidence.commit_refs(d, 123), 1)
+
+
+class SameNames(unittest.TestCase):
+    def test_two_files_with_one_name_keep_separate_chunks(self):
+        with tempfile.TemporaryDirectory() as d:
+            for sub in ("a", "b"):
+                (Path(d) / sub).mkdir()
+                (Path(d) / sub / "README.md").write_text(sub * 100)
+            out = Path(d) / "out"
+            reading_log.main([d, "--out", str(out)])
+            self.assertEqual(len(list(out.glob("*.chunk*.txt"))), 2)
 
 
 class Digest(unittest.TestCase):

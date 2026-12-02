@@ -19,6 +19,7 @@ facts-checker role does this by hand. A model noticing is not a check; this is.
 """
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -44,11 +45,29 @@ def collect_refs(paths):
     return {n: sorted(v) for n, v in sorted(refs.items())}
 
 
+def commit_refs(repo, number):
+    """Count commits in a local checkout whose message names #number. Returns 0 for a remote repo."""
+    if not os.path.isdir(repo):
+        return 0
+    try:
+        out = subprocess.run(["git", "-C", repo, "log", "--all", "--oneline", "-E", "--grep=#{}([^0-9]|$)".format(number)],
+                             capture_output=True, text=True, timeout=60).stdout
+    except (OSError, subprocess.SubprocessError):
+        return 0
+    return len([l for l in out.splitlines() if l.strip()])
+
+
 def classify(item):
-    """Return the evidence label for one tracker item (a dict from gh)."""
+    """Return the evidence label for one tracker item (a dict from gh).
+
+    `commits` (optional key) is the count of commits that name the item; a closed item with
+    a commit but no linked pull request is "closed, named by a commit", not "no fix evidence".
+    """
     state = item.get("state", "")
     comments = len(item.get("comments") or [])
     linked = len(item.get("closedByPullRequestsReferences") or [])
+    if state != "OPEN" and linked == 0 and item.get("commits"):
+        return "closed, named by a commit"
     if state == "OPEN":
         return "open"
     if item.get("stateReason") == "NOT_PLANNED":
@@ -127,6 +146,8 @@ def main(argv=None):
             missing.append(n)
             continue
         item = json.loads(out)
+        if item.get("state") != "OPEN" and not item.get("closedByPullRequestsReferences"):
+            item["commits"] = commit_refs(a.repo, n)
         print(row(item, files))
         if a.digest:
             batch.append(digest_text(item))

@@ -30,6 +30,21 @@ def chunks(text, size):
         start = end
 
 
+def unique_stem(f, base, used):
+    """Return a file-name stem that no other file in this run has: the path under `base`, flattened.
+
+    Two files called README.md in different folders must not overwrite each other's chunks.
+    """
+    try:
+        rel = f.relative_to(base)
+    except ValueError:
+        rel = Path(f.name)
+    stem = "_".join(rel.with_suffix("").parts).replace(" ", "_")[-70:]
+    n = used.get(stem, 0)
+    used[stem] = n + 1
+    return stem if n == 0 else "{}-{}".format(stem, n + 1)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("paths", nargs="+")
@@ -38,18 +53,20 @@ def main(argv=None):
     a = ap.parse_args(argv)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    rows, skipped = [], []
+    rows, skipped, used = [], [], {}
     for root in a.paths:
         root = Path(root)
         files = [root] if root.is_file() else sorted(p for p in root.rglob("*") if p.is_file())
+        base = root.parent if root.is_file() else root
         for f in files:
             try:
                 text = f.read_text(encoding="utf-8")
             except (UnicodeDecodeError, OSError):
                 skipped.append(f.name)
                 continue
+            stem = unique_stem(f, base, used)
             for i, (s, e) in enumerate(chunks(text, a.chars), 1):
-                name = "{}.chunk{:02d}.txt".format(f.stem.replace(" ", "_")[:60], i)
+                name = "{}.chunk{:02d}.txt".format(stem, i)
                 (out / name).write_text(text[s:e], encoding="utf-8")
                 rows.append("| {} | {} | {}-{} | {} | | |".format(f.name, name, s + 1, e, e - s))
     log = ["# Reading log", "", "The lead fills in the last two cells from each reader's closing line. A run is complete only when every row is filled.", "",
