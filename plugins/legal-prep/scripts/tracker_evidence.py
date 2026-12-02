@@ -2,7 +2,7 @@
 """List every tracker item the documents name, with its status and its evidence.
 
     tracker_evidence.py --repo <path-or-owner/name> [--since YYYY-MM-DD]
-                        [--search "words"]... [--related N] [--digest DIR] FILE_OR_DIR...
+                        [--search "words"]... [--related N] [--label NAME]... [--digest DIR] FILE_OR_DIR...
 
 Reads the documents, collects every "#123" reference, and asks GitHub (through the
 `gh` command) for each one: state, close date, number of comments, and number of
@@ -180,6 +180,7 @@ def main(argv=None):
     ap.add_argument("--since", help="also list items and merged changes since YYYY-MM-DD")
     ap.add_argument("--search", action="append", default=[], help="topic words; repeatable")
     ap.add_argument("--digest", help="folder for item text and comments, in batches")
+    ap.add_argument("--label", action="append", default=[], help="tracker label to list (for example legal); repeatable")
     ap.add_argument("--related", type=int, default=0, help="also search the tracker for this many words taken from the named items' titles")
     a = ap.parse_args(argv)
 
@@ -234,12 +235,12 @@ def main(argv=None):
         print("\nNot found in the tracker: " + ", ".join("#%d" % n for n in missing))
 
     related = [w + " in:title" for w in title_words(titles, a.related)] if a.related else []
-    for words in a.search + related:
-        code, out, _ = gh(["issue", "list", "--state", "all", "--limit", "200", "--search", words,
-                           "--json", FIELDS], a.repo)
+    searches = [("topic", ["--search", w], w) for w in a.search + related] + [("label", ["--label", lb], lb) for lb in a.label]
+    for kind, flag, words in searches:
+        code, out, _ = gh(["issue", "list", "--state", "all", "--limit", "200"] + flag + ["--json", FIELDS], a.repo)
         found = [i for i in (json.loads(out) if code == 0 else []) if i["number"] not in refs]
         search_unnamed += len(found)
-        print("\n## Topic search: {} ({} item(s) the documents do not name)\n".format(words, len(found)))
+        print("\n## {} search: {} ({} item(s) the documents do not name)\n".format("Label" if kind == "label" else "Topic", words, len(found)))
         if found:
             print("| Item | State | Closed | Comments | Linked changes | Evidence | Title (named in) |")
             print("|---|---|---|---|---|---|---|")
