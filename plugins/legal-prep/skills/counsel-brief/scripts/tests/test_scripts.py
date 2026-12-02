@@ -352,7 +352,7 @@ class BuildDocs(unittest.TestCase):
         import xml.dom.minidom
         out, zipfile = self._build()
         names = sorted(p.name for p in out.iterdir())
-        self.assertEqual(len(names), 3)
+        self.assertEqual(len(names), 2)  # no HTML page unless asked for
         for p in out.glob("*.docx"):
             with zipfile.ZipFile(p) as z:
                 body = z.read("word/document.xml").decode()
@@ -419,3 +419,19 @@ class CounselPrivacy(unittest.TestCase):
         res = subprocess.run([sys.executable, str(Path(privacy_scan.__file__)), str(Path(d) / "o")], capture_output=True, text=True)
         self.assertEqual(res.returncode, 1)
         self.assertIn("email", res.stdout)
+
+
+class PackageFiles(unittest.TestCase):
+    def test_unknown_names_are_reported_and_known_ones_are_not(self):
+        import build_package
+        d = Path(tempfile.mkdtemp())
+        for n in ("00 Cover and Index.docx", "02 Founders Summary.pdf", "12a Research - X.docx", "manifest.json", "owner notes.txt", "Founders private.docx"):
+            (d / n).write_text("x")
+        self.assertEqual(build_package.unknown_names(d), ["Founders private.docx", "owner notes.txt"])
+
+    def test_html_page_only_with_flag(self):
+        d = tempfile.mkdtemp()
+        p = Path(d) / "d.json"
+        p.write_text(json.dumps(BuildDocs.DATA))
+        build_docs.main([str(p), str(Path(d) / "o"), "--html"])
+        self.assertTrue(list((Path(d) / "o").glob("*.html")))

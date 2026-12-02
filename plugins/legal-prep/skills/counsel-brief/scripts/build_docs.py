@@ -2,12 +2,12 @@
 """Build the counsel brief and the founders summary from one JSON file.
 
 Usage:
-    build_docs.py DATA.json OUTDIR
+    build_docs.py DATA.json OUTDIR [--html]
 
 Writes, into OUTDIR:
     Counsel Brief - Issue Register <date>.docx   landscape Word file, five-column rows
     Founders Summary <date>.docx                 one portrait page
-    Founders Summary <date>.html                 the same page as self-contained HTML; print it to PDF
+    Founders Summary <date>.html                 only with --html: the same page as self-contained HTML
 
 Both documents come from the same data, so a number or a label never differs between them.
 Page-1 counts, the order of rows and the plain-words labels are computed here, not typed.
@@ -343,7 +343,7 @@ def item_text(x):
     return str(x)
 
 
-def build_founders(data, out):
+def build_founders(data, out, html_page=False):
     d = data.get("prepared") or date.today().isoformat()
     biz = need(data, "business", "Not found.", "data")
     nxt, dec, off = founders_parts(data)
@@ -368,6 +368,8 @@ def build_founders(data, out):
         b += bullet("{} = {}".format(v, m))
     docx = "Founders Summary {}.docx".format(d)
     write_docx(Path(out) / docx, b, "Founders Summary - " + biz, "{} founders summary, {}. Not legal advice.".format(biz, d), False)
+    if not html_page:
+        return docx, None
     html = ["<!DOCTYPE html><html lang=\"en-US\"><head><meta charset=\"utf-8\"><title>Founders Summary - {}</title>".format(hesc(biz)),
             "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><style>",
             "@page{size:letter;margin:0.5in}body{font:12pt/1.4 Calibri,Arial,sans-serif;color:#1a1a1a;max-width:7.5in;margin:0 auto;padding:12px}",
@@ -392,13 +394,15 @@ def build_founders(data, out):
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
+    html_page = "--html" in argv
+    argv = [a for a in argv if a != "--html"]
     if len(argv) != 2:
         print(__doc__)
         return 2
     data = json.loads(Path(argv[0]).read_text(encoding="utf-8"))
     out = Path(argv[1])
     out.mkdir(parents=True, exist_ok=True)
-    made = [build_brief(data, out)] + list(build_founders(data, out))
+    made = [build_brief(data, out)] + [m for m in build_founders(data, out, html_page) if m]
     for m in made:
         print("wrote", out / m)
     for w in dict.fromkeys(warnings):

@@ -103,7 +103,7 @@ Write the rows once, as one JSON file, then run `python3 ${CLAUDE_SKILL_DIR}/scr
 | --- | --- | --- |
 | 00 Cover and Index | 1 | One page: counsel details, conflict-check line, privilege-wording draft, what is attached with read times, the four labels explained. Built last. |
 | 01 Counsel Brief | 1 | Landscape. Page 1 front sheet (counsel strip, top questions, what changed, what could not be verified), checks block, register by topic, coverage strip, stale-statement redline table, live snapshot. |
-| 02 Founders Summary (.docx and .html) | 1 | One portrait page: what this is, do this next, decisions only the owners can make, what looks off, what to bring, the plain-word labels. |
+| 02 Founders Summary (.docx and .pdf) | 1 | One portrait page, in both formats so owners can open it on a phone and counsel sees what they were told. The PDF is made from the Word file with LibreOffice; add `--html` for an HTML copy. One portrait page: what this is, do this next, decisions only the owners can make, what looks off, what to bring, the plain-word labels. |
 | 10 Full Questions | 2 | Every question with background, sub-questions, decisions, live status, issues, update notes. |
 | 11 Suggested Drafts | 2 | Replacement wording for counsel to mark up, with the redline table. |
 | 12a, 12b... Research | 2 | One sourced note per topic, wrapped in a banner and header. The note text is written by an agent. |
@@ -111,7 +111,7 @@ Write the rows once, as one JSON file, then run `python3 ${CLAUDE_SKILL_DIR}/scr
 | 14 Partner Summary | 2 | Plain guide by topic for a second reader. One paragraph per topic is written by an agent. |
 | 15 Sources and Checks Log | 2 | Checks that ran and did not run, not-found list, coverage, reading log, generated. |
 
-`build_docs.py` still builds only the two briefs when that is all you need.
+`build_docs.py` still builds only the two briefs when that is all you need. The package stays one flat folder: almost every file is for counsel, and the founders summary goes to both readers. Keep owner-only notes in the work folder; the build warns about any file in the package folder that is not part of the layout. Send counsel a zip of the folder without `manifest.json`.
 
 **Labels.** Every row carries one of four words: [FACT] (checked, with date and method), [OWNER SAYS] (told to us, not checked), [AI RESEARCH] (sourced reading by an AI, not a lawyer's reading), [AI DRAFT] (suggested wording, never approved until marked APPROVED). The six live labels map in: SEEN LIVE, DEPLOYED, CODE SHOWS and NOT LIVE count as FACT; REPORTED counts as OWNER SAYS; NOT FOUND stays its own word. Set `source_type` on each question, redline row and draft; a missing one prints a warning.
 

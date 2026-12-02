@@ -2,10 +2,12 @@
 """Build the whole counsel package: the two briefs first, then the full-detail files, then the cover.
 
 Usage:
-    build_package.py DATA.json OUTDIR [--work WORKFOLDER]
+    build_package.py DATA.json OUTDIR [--work WORKFOLDER] [--html]
 
 Order of work:
-    1. Tier 1: 01 Counsel Brief, 02 Founders Summary (build_docs.py).
+    1. Tier 1: 01 Counsel Brief, 02 Founders Summary as .docx and .pdf (build_docs.py; the PDF is
+       made from the .docx with LibreOffice, and skipped with a warning if LibreOffice is missing).
+       --html adds the old HTML copy of the founders page.
     2. Gate: runs `run_state.py WORKFOLDER gate`. If it fails, nothing else is built.
        Without --work the gate is skipped and the cover says so.
     3. Tier 2: 10 Full Questions, 11 Suggested Drafts, 12a.. Research Notes,
@@ -21,6 +23,7 @@ legal reading. Standard library only.
 import json
 import math
 import re
+import shutil
 import subprocess
 import sys
 import zipfile
@@ -221,6 +224,28 @@ def build_log(data, folder, ctx):
 
 
 # ------------------------------------------------------------------ cover
+KNOWN_NAME = re.compile(r"^(0[012]|1[0-5][a-z]?) .+\.(docx|pdf|html)$|^manifest\.json$")
+
+
+def to_pdf(docx_path):
+    """Convert a .docx to a PDF beside it with LibreOffice. Returns the PDF path, or None with a warning."""
+    exe = shutil.which("soffice") or shutil.which("libreoffice")
+    if not exe:
+        bd.warnings.append("LibreOffice not found: no PDF of the founders summary; send the .docx")
+        return None
+    res = subprocess.run([exe, "--headless", "--convert-to", "pdf", "--outdir", str(docx_path.parent), str(docx_path)], capture_output=True, text=True)
+    pdf = docx_path.with_suffix(".pdf")
+    if res.returncode != 0 or not pdf.exists():
+        bd.warnings.append("PDF conversion failed for {}; send the .docx".format(docx_path.name))
+        return None
+    return pdf
+
+
+def unknown_names(folder):
+    """Names in the package folder that are not part of the layout; owner-only notes must not sit here."""
+    return sorted(p.name for p in folder.iterdir() if p.is_file() and not KNOWN_NAME.match(p.name))
+
+
 def read_time(words):
     return max(5, int(math.ceil(words / 200.0 / 5.0)) * 5)
 
@@ -250,7 +275,8 @@ def build_cover(data, folder, ctx, files, gate_note):
     idx = []
     for f in files:
         n = f["no"]
-        idx.append([f["name"], str(f["tier"]), "{} min".format(f["read"]), f["label"], f["job"]])
+        shown = f["name"] if f.get("formats", ["docx"]) == ["docx"] else "{} and .{}".format(f["name"], " and .".join(x for x in f["formats"] if x != "docx"))
+        idx.append([shown, str(f["tier"]), "{} min".format(f["read"]), f["label"], f["job"]])
     body += bd.table(["File", "Tier", "Read", "Label", "Job"], idx, [3500, 500, 800, 1800, 3500])
     t1 = sum(f["read"] for f in files if f["tier"] == 1)
     body += bd.para(bd.run("Start: read 00, 01, 02 (about {} minutes). Everything else is reference.".format(t1), bold=True))
@@ -264,6 +290,8 @@ def build_cover(data, folder, ctx, files, gate_note):
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     work = None
+    html_page = "--html" in argv
+    argv = [a for a in argv if a != "--html"]
     if "--work" in argv:
         i = argv.index("--work")
         work = argv[i + 1]
@@ -282,12 +310,16 @@ def main(argv=None):
 
     def tier1():
         brief = bd.build_brief(data, tmp)
-        docx, html = bd.build_founders(data, tmp)
-        for src, dst in ((brief, "01 Counsel Brief.docx"), (docx, "02 Founders Summary.docx"), (html, "02 Founders Summary.html")):
+        docx, html = bd.build_founders(data, tmp, html_page)
+        pairs = [(brief, "01 Counsel Brief.docx"), (docx, "02 Founders Summary.docx")] + ([(html, "02 Founders Summary.html")] if html else [])
+        for src, dst in pairs:
             (folder / dst).write_bytes((tmp / src).read_bytes())
             (tmp / src).unlink()
             built.append(folder / dst)
         tmp.rmdir()
+        pdf = to_pdf(folder / "02 Founders Summary.docx")
+        if pdf:
+            built.append(pdf)
 
     tier1()
     gate_note = "not run (no --work folder given)"
@@ -316,7 +348,8 @@ def main(argv=None):
         pages = max(1, math.ceil(words / WORDS_PER_PAGE))
         if no in TARGET_PAGES and pages > TARGET_PAGES[no]:
             bd.warnings.append("{}: about {} pages, over the {}-page target; split it by topic".format(p.name, pages, TARGET_PAGES[no]))
-        files.append({"no": p.name[:3].strip(), "name": p.name, "tier": 1 if no in ("01", "02") else 2, "words": words,
+        sibs = [s.suffix[1:] for s in sorted(built) if s.stem == p.stem]
+        files.append({"no": p.name[:3].strip(), "name": p.name, "formats": sibs, "tier": 1 if no in ("01", "02") else 2, "words": words,
                       "read": read_time(words), "label": label, "job": JOB.get(no, "")})
     files.insert(0, {"no": "00", "name": "00 Cover and Index.docx", "tier": 1, "words": 0, "read": 5, "label": "FACT", "job": "This page"})
     cover = build_cover(data, folder, ctx, files, gate_note)
@@ -327,6 +360,8 @@ def main(argv=None):
     if len(files) > MAX_FILES:
         bd.warnings.append("{} files; the layout allows {}. Fold small ones into appendices.".format(len(files), MAX_FILES))
     names = {p.name for p in built}
+    for u in unknown_names(folder):
+        bd.warnings.append("unexpected file in the package folder: {} (owner-only notes belong in the work folder; remove it before sending)".format(u))
     for s in sorted(stale - names):
         bd.warnings.append("stale file in the folder from an earlier run: {} (move it to Superseded/)".format(s))
     (folder / "manifest.json").write_text(json.dumps({"business": ctx["biz"], "prepared": ctx["date"], "gate": gate_note, "files": files}, indent=2), encoding="utf-8")
