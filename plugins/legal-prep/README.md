@@ -11,6 +11,8 @@ These are AI preparation roles. They are not a lawyer, they give no legal advice
 
 ## The skill
 
+**Install.** The scripts live inside the skill folder (`skills/counsel-brief/scripts/`), so they install with the skill, whether you install the whole pack as a plugin or copy only the `counsel-brief` skill into an agent's skills folder. They need Python 3 and nothing else, and the evidence script also needs the [`gh` CLI](https://cli.github.com/) signed in if your tracker is on GitHub. The agents (`agents/`) come only with the full plugin install; without them the roles are not predefined, so the skill's helpers run as general-purpose agents given the role rules in their prompts (our test runs worked this way). See [SECURITY.md](SECURITY.md) for what the scripts read and write.
+
 | Skill | Use it when |
 | --- | --- |
 | `counsel-brief` | You are preparing for a lawyer consult, a launch, or a partner or funding review, and need every legal question laid out with the question, the open sub-questions, the decisions made and by whom, what is live or not live, and the linked issues and their status. It works for any product or service and assumes no tracker, repo or website. |
