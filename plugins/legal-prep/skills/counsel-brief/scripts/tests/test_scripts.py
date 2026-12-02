@@ -7,6 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import carry_check
+import build_docs
 import coverage_check
 import privacy_scan
 import reading_log
@@ -328,3 +329,46 @@ class CoverageCheck(unittest.TestCase):
     def test_day_counts_compare(self):
         self.assertEqual(coverage_check.day_counts("a 30-day trial"), [30])
         self.assertEqual(coverage_check.day_counts("31 day trial and 14-day refund"), [14, 31])
+
+
+class BuildDocs(unittest.TestCase):
+    DATA = {"business": "Corner Bakery", "prepared": "2026-12-02",
+            "questions": [
+                {"id": "Q2", "plan": "BY EMAIL", "tag": "CAN WAIT", "question": "B?", "live": {"label": "BOGUS"}},
+                {"id": "Q1", "plan": "ASK TODAY", "tag": "URGENT", "question": "A?", "live": {"label": "SEEN LIVE", "checked": "2026-12-02", "source": "/dpa"}}],
+            "redline": [{"id": "R1", "where": "x", "old": "We use no cookies.", "new": "One cookie.", "source": "scan", "date": "2026-12-02"}],
+            "founders": {"do_next": ["Find the contract"]}}
+
+    def _build(self):
+        import zipfile
+        build_docs.warnings.clear()
+        d = tempfile.mkdtemp()
+        data_path = Path(d) / "d.json"
+        data_path.write_text(json.dumps(self.DATA))
+        self.assertEqual(build_docs.main([str(data_path), str(Path(d) / "out")]), 0)
+        return Path(d) / "out", zipfile
+
+    def test_writes_three_files_with_valid_xml_text(self):
+        import xml.dom.minidom
+        out, zipfile = self._build()
+        names = sorted(p.name for p in out.iterdir())
+        self.assertEqual(len(names), 3)
+        for p in out.glob("*.docx"):
+            with zipfile.ZipFile(p) as z:
+                body = z.read("word/document.xml").decode()
+                xml.dom.minidom.parseString(body)
+                self.assertNotIn("&lt;w:r&gt;", body)  # no escaped XML shown as text
+        brief = next(p for p in out.glob("Counsel*.docx"))
+        with zipfile.ZipFile(brief) as z:
+            body = z.read("word/document.xml").decode()
+        self.assertIn("ASK TODAY: 1", body)
+        self.assertIn("<w:strike/>", body)
+        self.assertIn("<w:tblHeader/>", body)
+
+    def test_unknown_label_becomes_not_found_with_a_warning(self):
+        self._build()
+        self.assertTrue(any("BOGUS" in w for w in build_docs.warnings))
+
+    def test_ask_today_rows_sort_first(self):
+        qs = sorted(self.DATA["questions"], key=build_docs.order_key)
+        self.assertEqual([q["id"] for q in qs], ["Q1", "Q2"])

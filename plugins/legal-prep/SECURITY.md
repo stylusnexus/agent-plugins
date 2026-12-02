@@ -17,6 +17,7 @@ library only. Nothing is installed and nothing is downloaded.
 | `coverage_check.py` | A checkout you name; with `--site`, seven fixed pages of one site | Nothing | None; with `--site` it makes plain `GET` requests to that one host |
 | `thin_chunks.py` | Chunk files and reader output | Nothing | None |
 | `carry_check.py` | Evidence file and result file | Nothing | None |
+| `build_docs.py` | One JSON file you name | Three files in the folder you name (two Word files and one HTML page) | None; writes the Word files directly, no macros, no network |
 | `privacy_scan.py` | Your documents | Nothing; it prints matches with the sensitive part masked | None |
 | `run_state.py` | The work folder | `manifest.json` in the work folder | None |
 | `score_run.py` | A known-answer key and a result | Nothing | None |

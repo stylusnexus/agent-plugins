@@ -95,9 +95,20 @@ Keep at least one finished package as a known-answer test: a list of facts the s
 
 ## Output
 
-Default: Word (.docx), landscape, one table per topic, repeated header rows, shaded priority cells. Build with python-docx or pandoc. If neither is installed, write Markdown and tell the owner. Check the result by rendering to PDF and looking at it.
+Write the rows once, as one JSON file, then run `python3 ${CLAUDE_SKILL_DIR}/scripts/build_docs.py DATA.json OUTDIR`. It writes three files from the same data, so a count or label never differs between them:
 
-Files: `Counsel Brief - Issue Register <date>.docx` and `Founders Summary <date>.docx`.
+- `Counsel Brief - Issue Register <date>.docx`: landscape Word file for the lawyer.
+- `Founders Summary <date>.docx` and `.html`: one portrait page for the owners. Print the HTML to PDF to share it on a phone.
+
+JSON fields: `business`, `consult`, `prepared`, `jurisdictions`; `questions` (each with `id`, `topic`, `tag` URGENT, SOON or CAN WAIT, `plan` ASK TODAY, IF TIME or BY EMAIL, `question`, `sub_questions` (a list), `decisions`, `live` with `label` from the six above plus `checked`, `source`, `text`, and `issues` as `{n, state, note}`); `changed` (`id`, `text`); `not_verified` (`not_found`, `reported`, `checks_not_run` as counts); `checks_block` (the `run_state.py report` lines, pasted as is); `coverage` (`raised`, `checked`, `not_raised`, as topic names); `redline` (`id`, `where`, `old`, `new`, `source`, `date`); `snapshot`; `not_found_list`; `founders` (`do_next`, `decisions`, `looks_off`, each item text or `{text, who, by}`). Leave a field out and the script writes "None." or "Not found." and prints a warning. Fix every warning before handing over.
+
+Counsel brief order: page-1 front sheet (top questions, what changed, what could not be verified), the checks block, register by topic (five columns, ASK TODAY rows first), coverage strip (three rows, not 30), stale-statement redline table (old struck, new underlined, source and date, Accept or Reject column), live snapshot, not-found list. Priority tags and labels are words first; the tint is extra.
+
+Founders summary order: what this is, Do this next (at most five, each starts with a verb and names who and by when), decisions only they can make, what looks off, then the plain-word labels explained once. Same Q numbers as the brief.
+
+Redline: the table is the default. The skill does not edit the owner's old documents unless they said to in step 2, and tracked changes (real Word insert and delete marks) need a separate script this skill does not have yet; say so if asked.
+
+If Word output fails, write Markdown and tell the owner. Always check the result by rendering to PDF (LibreOffice can convert a .docx file) and looking at it.
 
 ## Pass / fail
 
