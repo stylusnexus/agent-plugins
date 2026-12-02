@@ -93,6 +93,7 @@ Measured on test runs on December 2, 2026. Tokens are the total across the lead 
 | Large, with tracker and code: 7 documents (about 170,000 characters), 51 tracker items named, live site, deploy list, code. Many helpers | 11 to 14 | 13 to 25 minutes | 1,300,000 to 1,600,000 | 14 to 15 |
 | Same large case, **Middle** (the default): three readers by whole document, one facts helper, no optional checks | 4 | About 18 minutes | About 880,000 | 13 (and 1 partial) |
 | Same large case, **Middle** with the carry check | 4 | About 10 minutes | About 795,000 | 10 (and 1 partial) |
+| Same large case, **Middle then upgrade to Full** (3 thin chunks re-read, code check on 12 items); upgrade step only | 4 | About 7 minutes | About 570,000 (total with Middle about 1.37 million) | 10 (and 1 partial): no gain |
 | Same large case, few helpers: the lead reads all 11 chunks itself, one helper for the site and tracker | 1 | About 9 minutes | About 470,000 | 9 |
 | A 33-file software repository (open-source tool), 400 tracker items, with reviews | 14 | About 14 minutes | About 2,000,000 | Not scored (no answer key) |
 
