@@ -3,7 +3,7 @@
 
 Usage:
     run_state.py FOLDER mark NAME ran|skipped [--tokens N] [--files F ...]
-    run_state.py FOLDER level lean|middle|full [--tokens N]   # setting used; --tokens N ADDS N to the running total (call it once per helper)
+    run_state.py FOLDER level lean|middle|full [--tokens N | --total N]   # setting used; --total N sets the running total; --tokens N ADDS N to the running total (call it once per helper)
     run_state.py FOLDER need NAME --why "reason"   # the lead thinks this check is needed
     run_state.py FOLDER gate       # exit 1 while a needed check has no answer from the owner
     run_state.py FOLDER offer      # checks still to offer, needed ones first, with cost
@@ -91,6 +91,7 @@ def main(argv=None):
     ap.add_argument("name", nargs="?")
     ap.add_argument("status", nargs="?", choices=["ran", "skipped"])
     ap.add_argument("--tokens", type=int, default=0)
+    ap.add_argument("--total", type=int, default=None, help="set the running token total instead of adding to it")
     ap.add_argument("--why", default="")
     ap.add_argument("--files", nargs="*", default=[])
     a = ap.parse_args(argv)
@@ -106,7 +107,7 @@ def main(argv=None):
         if a.name not in ("lean", "middle", "full"):
             ap.error("level takes lean, middle or full")
         data["level"] = a.name
-        data["tokens"] = data.get("tokens", 0) + a.tokens
+        data["tokens"] = a.total if a.total is not None else data.get("tokens", 0) + a.tokens
         save(a.folder, data)
         print("level {} ({:,} tokens so far)".format(a.name, data["tokens"]))
     elif a.action == "need":

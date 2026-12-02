@@ -195,6 +195,16 @@ class StatusMismatch(unittest.TestCase):
             self.assertEqual(tracker_evidence.stated_statuses([d])[11430], [("s.md", "OPEN")])
 
 
+class LevelTotal(unittest.TestCase):
+    def test_total_sets_and_tokens_adds(self):
+        with tempfile.TemporaryDirectory() as d:
+            run_state.main([d, "level", "middle", "--tokens", "100"])
+            run_state.main([d, "level", "middle", "--tokens", "50"])
+            self.assertEqual(run_state.load(d)["tokens"], 150)
+            run_state.main([d, "level", "middle", "--total", "70"])
+            self.assertEqual(run_state.load(d)["tokens"], 70)
+
+
 class PullRequestLabel(unittest.TestCase):
     def test_a_closed_pull_request_is_not_an_item_with_no_fix(self):
         item = {"state": "CLOSED", "comments": [], "closedByPullRequestsReferences": [], "is_pr": True}

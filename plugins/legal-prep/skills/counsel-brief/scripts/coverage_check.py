@@ -104,7 +104,7 @@ def repo_rows(repo):
     mail = [p for p in files(repo) if re.search(r"(mail|email|newsletter)", str(p), re.I) and p.suffix.lower() in (".php", ".html", ".blade", ".mjml", ".tsx", ".ts", ".js", ".py", ".md") and p.stat().st_size < 300000]
     has = [p for p in mail if re.search(r"unsubscribe", text(p), re.I)]
     rows.append((8, "FOUND" if has else ("FLAG" if mail else "NOT FOUND"), "unsubscribe text in {}".format(has[0].relative_to(repo)) if has else ("{} email file(s), none mention unsubscribe".format(len(mail)) if mail else "no email templates found")))
-    manifests = " ".join(text(Path(repo) / m, 300000).lower() for m in ("package.json", "composer.json", "requirements.txt", "pyproject.toml", "Gemfile", "go.mod"))
+    manifests = " ".join(text(Path(repo) / m, 300000).lower() for m in ("package.json", "composer.json", "requirements.txt", "pyproject.toml", "Gemfile", "go.mod", "mix.exs", "mix.lock", "Cargo.toml", "pom.xml", "build.gradle"))
     vend = [v for v in VENDORS if v in manifests]
     ai = [v for v in AI_VENDORS if v in manifests]
     trk = [t for t in TRACKERS if t in manifests]
