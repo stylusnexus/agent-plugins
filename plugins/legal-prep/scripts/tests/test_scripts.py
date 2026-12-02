@@ -203,6 +203,18 @@ class RelatedWords(unittest.TestCase):
         self.assertNotIn("legal", words)
 
 
+class ChangeNotes(unittest.TestCase):
+    def test_keeps_lines_that_say_what_shipped(self):
+        body = "Summary\n- Browser analytics no longer loads before a cookie choice\n- refactor helper\n- The 3 extended beta accounts get the January trial"
+        got = tracker_evidence.change_notes(body)
+        self.assertEqual(len(got), 2)
+        self.assertIn("cookie choice", got[0])
+
+    def test_last_word_is_the_newest_comment(self):
+        item = {"comments": [{"createdAt": "2026-11-26T01:00", "body": "old"}, {"createdAt": "2026-11-27T01:00", "body": "live page still shows the older method"}]}
+        self.assertTrue(tracker_evidence.last_word(item).startswith("2026-11-27: live page"))
+
+
 class ThinChunks(unittest.TestCase):
     def test_chunk_with_no_matched_quote_is_thin(self):
         with tempfile.TemporaryDirectory() as d:

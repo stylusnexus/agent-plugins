@@ -130,6 +130,30 @@ def digest_text(item):
     return "\n".join(parts) + "\n"
 
 
+NOTE_WORDS = re.compile(r"\b(live|deployed|released|not live|trial|cookie|analytics|removed|no longer|opt-out|consent|terms|privacy|dmca|retention|delete[sd]?|strikes?|block(ed|ing)?|migration|applied)\b", re.I)
+
+
+def change_notes(body, limit=3, width=200):
+    """Up to `limit` lines of a change description that say what shipped or what a user sees."""
+    out = []
+    for line in (body or "").splitlines():
+        line = line.strip(" -*>#\t")
+        if len(line) >= 20 and NOTE_WORDS.search(line):
+            out.append(line[:width])
+        if len(out) >= limit:
+            break
+    return out
+
+
+def last_word(item, width=300):
+    """The newest comment on an item, trimmed, with its date."""
+    cs = item.get("comments") or []
+    if not cs:
+        return ""
+    c = cs[-1]
+    return "{}: {}".format((c.get("createdAt") or "")[:10], " ".join((c.get("body") or "").split())[:width])
+
+
 def gh(args, repo):
     cmd = ["gh"] + args
     cwd = None
@@ -166,7 +190,7 @@ def main(argv=None):
     print("{} item(s) named in the documents.\n".format(len(refs)))
     print("| Item | State | Closed | Comments | Linked changes | Evidence | Title (named in) |")
     print("|---|---|---|---|---|---|---|")
-    missing, batch, batches, titles = [], [], 0, []
+    missing, batch, batches, titles, lastwords = [], [], 0, [], []
     fields = FIELDS + (",body" if a.digest else "")
     if a.digest:
         Path(a.digest).mkdir(parents=True, exist_ok=True)
@@ -192,6 +216,8 @@ def main(argv=None):
             if word != item.get("state"):
                 mismatches.append((n, fname, word, item.get("state")))
         titles.append(item.get("title") or "")
+        if item.get("state") != "OPEN" and item.get("comments"):
+            lastwords.append((n, last_word(item)))
         print(row(item, files))
         if a.digest:
             batch.append(digest_text(item))
@@ -200,6 +226,10 @@ def main(argv=None):
     if a.digest:
         flush()
         print("\n{} digest file(s) written to {}".format(batches, a.digest))
+    if lastwords:
+        print("\n## Last comment on each closed item (what was said after it closed)\n")
+        for n, w in lastwords:
+            print("- #{} {}".format(n, w))
     if missing:
         print("\nNot found in the tracker: " + ", ".join("#%d" % n for n in missing))
 
@@ -232,11 +262,20 @@ def main(argv=None):
             print("\nLIMIT REACHED: 1000 items returned; narrow --since.")
         print("\n## Changes merged since {}\n".format(a.since))
         code, out, err = gh(["pr", "list", "--state", "merged", "--limit", "500", "--search",
-                             "merged:>=" + a.since, "--json", "number,title,mergedAt,baseRefName"], a.repo)
+                             "merged:>=" + a.since, "--json", "number,title,mergedAt,baseRefName,body"], a.repo)
         merged = json.loads(out) if code == 0 else []
         merged_count = len(merged)
         for p in merged:
             print("- change #{} into {} on {}: {}".format(p["number"], p["baseRefName"], p["mergedAt"][:10], p["title"][:90]))
+        print("\n## Change notes: what the merged changes say shipped\n")
+        shown = 0
+        for p in merged:
+            notes = change_notes(p.get("body"))
+            if notes and shown < 60:
+                shown += 1
+                print("- change #{} into {}:".format(p["number"], p["baseRefName"]))
+                for line in notes:
+                    print("    " + line)
     if mismatches:
         print("\n## Status mismatches: the document states one status, the tracker shows another\n")
         print("| Item | Document | Document says | Tracker says |\n|---|---|---|---|")
