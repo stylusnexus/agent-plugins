@@ -6,7 +6,9 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import privacy_scan
 import reading_log
+import run_state
 import score_run
 import tracker_evidence
 
@@ -117,3 +119,57 @@ class ScoreRun(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PrivacyScan(unittest.TestCase):
+    def test_finds_each_kind_and_masks_the_value(self):
+        text = "Write jo@example.com or call 512-555-0147.\nVisit 4127 Maple Hollow Lane today.\nkey sk_live_abcdefghij12345"
+        kinds = {k for _, k, _ in privacy_scan.scan_text(text)}
+        self.assertEqual(kinds, {"email", "phone", "street address", "payment key"})
+        self.assertTrue(all("jo@example.com" != s for _, _, s in privacy_scan.scan_text(text)))
+
+    def test_allow_list_skips_a_public_address(self):
+        self.assertEqual(privacy_scan.scan_text("Mail support@example.com", allow=["support@example.com"]), [])
+
+    def test_clean_text_has_no_hits(self):
+        self.assertEqual(privacy_scan.scan_text("Issue #12 is open. Terms version 2.1."), [])
+
+
+class RunState(unittest.TestCase):
+    def test_report_lists_only_checks_that_ran_as_ran(self):
+        with tempfile.TemporaryDirectory() as d:
+            run_state.main([d, "mark", "fix-confirmer", "ran", "--tokens", "100000"])
+            text = run_state.report(run_state.load(d))
+            self.assertIn("Checks that ran:** fix-confirmer", text)
+            self.assertIn("cold-review: Nobody but the writer", text)
+            self.assertNotIn("fix-confirmer: Done items", text)
+
+    def test_offer_puts_recommended_first_and_drops_finished_checks(self):
+        with tempfile.TemporaryDirectory() as d:
+            run_state.main([d, "mark", "cold-review", "ran"])
+            names = [n for n, _, _, _ in run_state.offered(run_state.load(d))]
+            self.assertEqual(names[0], "fix-confirmer")
+            self.assertNotIn("cold-review", names)
+
+    def test_gate_blocks_until_the_owner_answers_a_needed_check(self):
+        with tempfile.TemporaryDirectory() as d:
+            run_state.main([d, "need", "fix-confirmer", "--why", "12 done items have no code check"])
+            self.assertEqual(run_state.main([d, "gate"]), 1)
+            run_state.main([d, "mark", "fix-confirmer", "skipped"])
+            self.assertEqual(run_state.main([d, "gate"]), 0)
+            self.assertIn("RECOMMENDED BY THE LEGAL ASSISTANT (12 done items", run_state.report(run_state.load(d)))
+
+    def test_needed_checks_come_first_in_the_offer(self):
+        with tempfile.TemporaryDirectory() as d:
+            run_state.main([d, "need", "general-counsel", "--why", "owner asked for a ranking"])
+            self.assertEqual(run_state.offered(run_state.load(d))[0][0], "general-counsel")
+
+    def test_stale_notices_a_changed_input(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "facts.md"
+            f.write_text("one")
+            run_state.main([d, "mark", "fix-confirmer", "ran", "--files", str(f)])
+            self.assertEqual(run_state.stale(run_state.load(d)), [])
+            f.write_text("two")
+            self.assertEqual(len(run_state.stale(run_state.load(d))), 1)
+

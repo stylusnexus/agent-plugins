@@ -30,7 +30,7 @@ These are AI preparation roles. They are not a lawyer, they give no legal advice
 
 ## How a run goes
 
-Intake and questions to the owner, a facts sheet, one reading pass over chunks of the material in small batches, a merge with a reading log, fix confirmation, writing, a privacy scan, then an independent fact-check and one cold review. Specialist roles start only when the folder holds material in their field, and the general-counsel review runs on request. Every row carries five columns, and "live" is claimed only for what was seen live.
+Intake and questions to the owner, a facts sheet, one reading pass over chunks of the material in small batches, a merge with a reading log, fix confirmation, writing, a privacy scan, then a free privacy scan. The fix-confirmer, the cold review, the specialists and the general-counsel ranking are optional: the legal assistant decides which ones the package needs, must ask you about each one it thinks is needed, and cannot deliver until you have answered. Anything not run is listed in both documents as not run, with what that leaves unchecked. Every row carries five columns, and "live" is claimed only for what was seen live.
 
 ## What a run costs
 
