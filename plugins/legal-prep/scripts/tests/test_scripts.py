@@ -211,9 +211,9 @@ class ScanPack(unittest.TestCase):
         self.assertEqual(setting, "offer-full")
         self.assertEqual(strong[0][0], "done_no_link")
 
-    def test_two_weak_signals_offer_full_but_one_does_not(self):
-        self.assertEqual(scan_pack.decide({"chars": 160000})[0], "middle")
-        self.assertEqual(scan_pack.decide({"chars": 160000, "named": 45})[0], "offer-full")
+    def test_any_weak_signal_offers_full_and_none_stays_middle(self):
+        self.assertEqual(scan_pack.decide({"chars": 120000})[0], "middle")
+        self.assertEqual(scan_pack.decide({"chars": 160000})[0], "offer-full")
 
     def test_reads_the_scan_line_from_evidence(self):
         text = "# Tracker evidence\nSCAN {\"named\": 51, \"done_no_link\": 3}\n"

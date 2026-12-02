@@ -52,7 +52,7 @@ def decide(m):
     chars = m.get("chars", 0)
     if chars < 100000 and not strong:
         setting = "lean"
-    elif strong or len(weak) >= 2:
+    elif strong or weak:
         setting = "offer-full"
     else:
         setting = "middle"
@@ -75,7 +75,7 @@ def main(argv=None):
     for k, v, t, w in weak:
         print("weak: {} {} (limit {}): {}".format(v, w, t, k))
     print({"lean": "Start with LEAN: the lead reads the documents; no reader helpers.",
-           "middle": "Start with MIDDLE: about 3 readers split by whole document, one facts helper. No signal asks for more.",
+           "middle": "Start with MIDDLE: about 3 readers split by whole document, one facts helper. The pack is under every limit.",
            "offer-full": "Start with MIDDLE and ASK THE OWNER ONCE whether to run FULL instead: signals above."}[setting])
     return 0
 
