@@ -5,9 +5,8 @@ Usage:
     build_package.py DATA.json OUTDIR [--work WORKFOLDER] [--html]
 
 Order of work:
-    1. Tier 1: 01 Counsel Brief, 02 Founders Summary as .docx and .pdf (build_docs.py; the PDF is
-       made from the .docx with LibreOffice, and skipped with a warning if LibreOffice is missing).
-       --html adds the old HTML copy of the founders page.
+    1. Tier 1: 01 Counsel Brief, 02 Founders Summary, both Word files (build_docs.py). Nothing in
+       the package is a PDF. --html adds an HTML copy of the founders page.
     2. Gate: runs `run_state.py WORKFOLDER gate`. If it fails, nothing else is built.
        Without --work the gate is skipped and the cover says so.
     3. Tier 2: 10 Full Questions, 11 Suggested Drafts, 12a.. Research Notes,
@@ -23,7 +22,6 @@ legal reading. Standard library only.
 import json
 import math
 import re
-import shutil
 import subprocess
 import sys
 import zipfile
@@ -224,21 +222,7 @@ def build_log(data, folder, ctx):
 
 
 # ------------------------------------------------------------------ cover
-KNOWN_NAME = re.compile(r"^(0[012]|1[0-5][a-z]?) .+\.(docx|pdf|html)$|^manifest\.json$")
-
-
-def to_pdf(docx_path):
-    """Convert a .docx to a PDF beside it with LibreOffice. Returns the PDF path, or None with a warning."""
-    exe = shutil.which("soffice") or shutil.which("libreoffice")
-    if not exe:
-        bd.warnings.append("LibreOffice not found: no PDF of the founders summary; send the .docx")
-        return None
-    res = subprocess.run([exe, "--headless", "--convert-to", "pdf", "--outdir", str(docx_path.parent), str(docx_path)], capture_output=True, text=True)
-    pdf = docx_path.with_suffix(".pdf")
-    if res.returncode != 0 or not pdf.exists():
-        bd.warnings.append("PDF conversion failed for {}; send the .docx".format(docx_path.name))
-        return None
-    return pdf
+KNOWN_NAME = re.compile(r"^(0[012]|1[0-5][a-z]?) .+\.(docx|html)$|^manifest\.json$")
 
 
 def unknown_names(folder):
@@ -317,9 +301,6 @@ def main(argv=None):
             (tmp / src).unlink()
             built.append(folder / dst)
         tmp.rmdir()
-        pdf = to_pdf(folder / "02 Founders Summary.docx")
-        if pdf:
-            built.append(pdf)
 
     tier1()
     gate_note = "not run (no --work folder given)"

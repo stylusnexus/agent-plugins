@@ -103,7 +103,7 @@ Write the rows once, as one JSON file, then run `python3 ${CLAUDE_SKILL_DIR}/scr
 | --- | --- | --- |
 | 00 Cover and Index | 1 | One page: counsel details, conflict-check line, privilege-wording draft, what is attached with read times, the four labels explained. Built last. |
 | 01 Counsel Brief | 1 | Landscape. Page 1 front sheet (counsel strip, top questions, what changed, what could not be verified), checks block, register by topic, coverage strip, stale-statement redline table, live snapshot. |
-| 02 Founders Summary (.docx and .pdf) | 1 | One portrait page, in both formats so owners can open it on a phone and counsel sees what they were told. The PDF is made from the Word file with LibreOffice; add `--html` for an HTML copy. One portrait page: what this is, do this next, decisions only the owners can make, what looks off, what to bring, the plain-word labels. |
+| 02 Founders Summary (.docx) | 1 | Word only; nothing in the package is a PDF. Counsel sees what the owners were told. Add `--html` for an HTML copy if owners want to read it on a phone. One portrait page: what this is, do this next, decisions only the owners can make, what looks off, what to bring, the plain-word labels. |
 | 10 Full Questions | 2 | Every question with background, sub-questions, decisions, live status, issues, update notes. |
 | 11 Suggested Drafts | 2 | Replacement wording for counsel to mark up, with the redline table. |
 | 12a, 12b... Research | 2 | One sourced note per topic, wrapped in a banner and header. The note text is written by an agent. |
@@ -127,7 +127,7 @@ Reading order for counsel: 00, then 01 and 02 (about half an hour), then the res
 
 Redline: the table is the default. The skill does not edit the owner's old documents unless they said to in step 2, and tracked changes (real Word insert and delete marks) need a separate script this skill does not have yet; say so if asked.
 
-Open the finished Word files in Microsoft Word before sending them: the builder writes the files itself, and Word is stricter than the LibreOffice check this skill runs. If Word shows a repair message, say so and send the PDF instead. Always check the result by rendering to PDF (LibreOffice can convert a .docx file) and looking at it.
+Open the finished Word files in Microsoft Word before sending them: the builder writes the files itself, and Word is stricter than the LibreOffice check this skill runs. If Word shows a repair message, say so and fix the build before sending. Do not ship a PDF: no file in the package is a PDF. To look at a file while building, open it in Word.
 
 ## Pass / fail
 

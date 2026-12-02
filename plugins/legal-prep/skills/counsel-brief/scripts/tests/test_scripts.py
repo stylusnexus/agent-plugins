@@ -425,7 +425,7 @@ class PackageFiles(unittest.TestCase):
     def test_unknown_names_are_reported_and_known_ones_are_not(self):
         import build_package
         d = Path(tempfile.mkdtemp())
-        for n in ("00 Cover and Index.docx", "02 Founders Summary.pdf", "12a Research - X.docx", "manifest.json", "owner notes.txt", "Founders private.docx"):
+        for n in ("00 Cover and Index.docx", "02 Founders Summary.html", "12a Research - X.docx", "manifest.json", "owner notes.txt", "Founders private.docx"):
             (d / n).write_text("x")
         self.assertEqual(build_package.unknown_names(d), ["Founders private.docx", "owner notes.txt"])
 
@@ -435,3 +435,12 @@ class PackageFiles(unittest.TestCase):
         p.write_text(json.dumps(BuildDocs.DATA))
         build_docs.main([str(p), str(Path(d) / "o"), "--html"])
         self.assertTrue(list((Path(d) / "o").glob("*.html")))
+
+    def test_package_holds_no_pdf(self):
+        d = tempfile.mkdtemp()
+        p = Path(d) / "d.json"
+        p.write_text(json.dumps(BuildDocs.DATA))
+        import build_package
+        build_package.main([str(p), str(Path(d) / "o")])
+        self.assertEqual(list(Path(d).rglob("*.pdf")), [])
+        self.assertTrue(list(Path(d).rglob("02 Founders Summary.docx")))
