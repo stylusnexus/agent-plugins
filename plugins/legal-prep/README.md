@@ -2,6 +2,13 @@
 
 Get a small-business product ready for a lawyer. One skill builds a counsel brief and a plain-words founders summary from the same facts, and a lead agent coordinates ten read-only roles that check, compare and review it.
 
+> [!IMPORTANT]
+> **What this is, and what it is not.**
+>
+> **It is** preparation for a lawyer: it gathers what is live, what changed and what your old documents now get wrong, then writes a brief for counsel and a plain-words summary for founders, with every legal question laid out, its evidence and its status.
+>
+> **It is not** legal advice or a replacement for a lawyer. It is not a compliance check, a certification, or a guarantee that nothing was missed (our best test run still missed 3 of 17 known facts). It never decides, files, sends or publishes anything. Every legal reading comes out as a question for counsel.
+
 > [!WARNING]
 > **This skill uses a lot of tokens.** A run on a large pack (about 65 documents' worth of text and a tracker with hundreds of items) cost about 800,000 tokens at the Middle setting and 1.3 to 1.6 million at Full. Each helper agent costs about 100,000 tokens before it reads anything. A small pack (under about 100,000 characters) costs about 170,000 to 300,000. On a metered plan that is real money; on a subscription it can use up a large share of your usage limit. The skill asks for your token limit first and stops at it, and it asks before it starts the optional checks. See [What a run costs](#what-a-run-costs).
 
