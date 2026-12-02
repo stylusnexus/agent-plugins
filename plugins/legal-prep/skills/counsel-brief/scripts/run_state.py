@@ -3,7 +3,7 @@
 
 Usage:
     run_state.py FOLDER mark NAME ran|skipped [--tokens N] [--files F ...]
-    run_state.py FOLDER level lean|middle|full [--tokens N]   # setting used and tokens spent
+    run_state.py FOLDER level lean|middle|full [--tokens N]   # setting used; --tokens N ADDS N to the running total (call it once per helper)
     run_state.py FOLDER need NAME --why "reason"   # the lead thinks this check is needed
     run_state.py FOLDER gate       # exit 1 while a needed check has no answer from the owner
     run_state.py FOLDER offer      # checks still to offer, needed ones first, with cost

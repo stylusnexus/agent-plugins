@@ -40,37 +40,48 @@ Two kinds of work, kept apart because they cost very differently. **Scripts are 
         |
   1 intake (ask the owner once: format, frankness, consult date, token limit)
         |
-  2 facts sheet ............ tracker_evidence.py (free): status, evidence, items
-        |                     the documents never name, stated-status mismatches
-        |                    + facts-checker (1 helper): live pages, decisions
+  2 evidence ............... tracker_evidence.py (free): status and evidence for
+        |                     every named item; items the documents never name
+        |                     (--label, --related, --search, --since); what each
+        |                     merged change says shipped; the last comment on each
+        |                     closed item; stated statuses the tracker contradicts
         |
-  3 scan ................... scan_pack.py (free) picks the setting:
-        |                     LEAN   lead reads, no readers
-        |                     MIDDLE three readers, whole documents (default)
-        |                     FULL   a reader per chunk, offered once on strong signals
+  3 facts sheet ............ facts-checker (1 helper): reads the evidence file's
+        |                     change notes and last comments first, then the live
+        |                     pages and deploy list; every row cites an item or
+        |                     change number
         |
-  4 chunk and log .......... reading_log.py (free)
-  5 reading pass ........... stale-statement-auditor readers: stale statements,
+  4 scan ................... scan_pack.py (free) picks the setting:
+        |                     LEAN   lead reads, no readers (under 100,000 chars)
+        |                     MIDDLE three readers, whole documents (the start)
+        |                     FULL   a reader per chunk; OFFERED, and recommended,
+        |                            when any scan signal trips
+        |
+  5 chunk and log .......... reading_log.py (free)
+  6 reading pass ........... stale-statement-auditor readers: stale statements,
         |                     decisions, claims the facts sheet does not cover
+        |                     (upgrade to Full: thin_chunks.py lists the chunks
+        |                     to re-read; nothing else is read twice)
         |
-  6 write both documents ... counsel brief (five columns) + founders summary
+  7 write both documents ... counsel brief (five columns) + founders summary
         |
-  7 check, decide, ask ..... privacy_scan.py (free); the lead records the optional
+  8 check, decide, ask ..... privacy_scan.py (free); the lead records the optional
         |                     checks it thinks are needed (run_state.py need) and
         |                     MUST ask you about each; run_state.py gate blocks
         |                     delivery until you answer
         |                     OPTIONAL: fix-confirmer, cold review, specialists,
         |                                general-counsel ranking
-  8 review ................. carry_check.py + tracker_evidence.py on the finished
-        |                     documents (free); your picked independent reads
-  9 deliver ................ both documents list which checks ran and which did not
+  9 review ................. carry_check.py fails while a scripted finding is
+        |                     missing from the written result; privacy re-scan;
+        |                     your picked independent reads
+ 10 deliver ................ both documents list which checks ran and which did not
 ```
 
 **What each script does**
 
 | Script | Free check |
 | --- | --- |
-| `tracker_evidence.py` | Status and evidence for every `#N` the documents name; items the documents never name (`--label`, `--related`, `--search`, `--since`); statuses a document states that the tracker contradicts; digests of item text |
+| `tracker_evidence.py` | Status and evidence for every `#N` the documents name; the last comment on each closed item; what each merged change says shipped (change notes); items the documents never name (`--label`, `--related`, `--search`, `--since`); statuses a document states that the tracker contradicts; digests of item text |
 | `scan_pack.py` | Sizes the pack and picks Lean, Middle or an offer of Full |
 | `thin_chunks.py` | After a Middle run, lists the chunks the readers found little in, so an upgrade to Full reads only those |
 | `reading_log.py` | Cuts documents into about ten-page chunks and keeps the log; same-named files stay separate |
@@ -80,6 +91,8 @@ Two kinds of work, kept apart because they cost very differently. **Scripts are 
 | `score_run.py` | Scores a run against a known-answer key (for testing the skill itself) |
 
 **Where the files go.** A run keeps its work in one folder: the facts sheet, the reading log, the evidence output, each reader's tables (one file per chunk), the drafts and `manifest.json`. Because nothing is held only in a chat, a check you skipped can be run later against the saved files, and `run_state.py stale` shows whether the inputs changed since.
+
+**Known limits.** The status check can flag a status word that sits near an item number but belongs to another item (it flagged #4185 once in error). An item that nobody labelled, no document names, nothing has touched since, and whose title shares no search word is not found. Whether a change merged into dev has reached production cannot be proved from the tracker when changes reach main as squashed batches; the facts checker uses the release notes' list of included changes. `run_state.py level --tokens N` adds N to the running total.
 
 **What the lead must do.** It decides which optional checks the package needs and records each with the evidence. It must ask you about every one it thinks is needed, and it cannot deliver until you have answered. It never reviews its own documents.
 

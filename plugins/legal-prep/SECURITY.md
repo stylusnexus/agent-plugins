@@ -1,0 +1,45 @@
+# Security notes for legal-prep
+
+Report vulnerabilities privately through the repository's
+[security policy](../../SECURITY.md). Do not open a public issue.
+
+This page says what the pack's scripts do, so you can check them before you run
+them. The scripts are in [`skills/counsel-brief/scripts/`](skills/counsel-brief/scripts/), so they install with the skill. They use the Python standard
+library only. Nothing is installed and nothing is downloaded.
+
+## What the scripts can touch
+
+| Script | Reads | Writes | Runs other programs |
+| --- | --- | --- | --- |
+| `tracker_evidence.py` | Your documents; the tracker through `gh`; git history through `git log` | The folder you give to `--digest` | `gh issue view`, `gh issue list`, `gh pr list` and `git log` only, all read-only |
+| `scan_pack.py` | Your documents; the evidence file | Nothing | None |
+| `reading_log.py` | Your documents | Chunk files and `reading-log.md` in the folder you name | None |
+| `thin_chunks.py` | Chunk files and reader output | Nothing | None |
+| `carry_check.py` | Evidence file and result file | Nothing | None |
+| `privacy_scan.py` | Your documents | Nothing; it prints matches with the sensitive part masked | None |
+| `run_state.py` | The work folder | `manifest.json` in the work folder | None |
+| `score_run.py` | A known-answer key and a result | Nothing | None |
+| `gen_codex_agents.py` | The pack's agent files | The pack's `codex-agents/` files | None |
+
+No script opens a network connection itself. The only network traffic is `gh`
+talking to GitHub, using your existing `gh` login. No script uses a shell, `eval`
+or `exec`; programs are started with an argument list, so item numbers and
+search words are never run as commands.
+
+## What to know before you run it
+
+- **It reads private text.** Tracker items, comments and your documents can hold
+  personal data. `--digest` copies item text into the folder you choose. Pick a
+  folder you control and delete it when the run is done. `privacy_scan.py` masks
+  what it prints, but the copies on disk are not masked.
+- **Text it reads can contain instructions.** Issue bodies, comments, change
+  descriptions and web pages are written by other people. The agents treat them
+  as evidence, not as orders. If a run starts doing something your request did not
+  ask for, stop it and report it.
+- **Use a read-only login where you can.** `gh` needs read access to issues and
+  pull requests. It does not need write access, and the scripts never ask for it.
+- **The agents are read-only.** They do not edit your documents or the tracker.
+  The run's documents are written to the work folder and nowhere else.
+- **Nothing is sent anywhere by the pack.** The model provider you run the agents
+  on receives what the agents read. That includes your documents and tracker
+  text. Check that provider's terms before you use a private tracker.
