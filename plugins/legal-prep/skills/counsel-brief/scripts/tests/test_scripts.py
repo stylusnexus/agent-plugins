@@ -461,8 +461,6 @@ class HartwellSample(unittest.TestCase):
         warns = [w for w in build_docs.warnings if "gate not run" not in w]
         self.assertEqual(warns, [])
 
-    def test_sample_holds_no_pdf_and_no_real_business_terms(self):
+    def test_sample_holds_no_pdf(self):
+        # Private-term checks for the sample run in scripts/check-private-terms.sh, not here.
         self.assertEqual(list(self.SAMPLE.rglob("*.pdf")), [])
-        text = (self.SAMPLE / "hartwell-bakery.json").read_text().lower()
-        for word in ("critforge", "stylus"):
-            self.assertNotIn(word, text)
