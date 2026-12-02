@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 """List every tracker item the documents name, with its status and its evidence.
 
-    tracker_evidence.py --repo <path-or-owner/name> [--since YYYY-MM-DD] FILE_OR_DIR...
+    tracker_evidence.py --repo <path-or-owner/name> [--since YYYY-MM-DD]
+                        [--search "words"]... [--digest DIR] FILE_OR_DIR...
 
 Reads the documents, collects every "#123" reference, and asks GitHub (through the
 `gh` command) for each one: state, close date, number of comments, and number of
 linked changes that closed it. A closed item with no comment and no linked change is
 flagged NO FIX EVIDENCE. With --since it also lists items and merged changes updated
-after that date, because a change can ship with no item at all.
+after that date, because a change can ship with no item at all. --search lists items that
+match a topic (for example "license", "privacy", "terms") and that the documents never
+name: old closed work the documents forgot. --digest writes each named item's text and
+comments into files of about 30,000 characters, ready for a cheap reader to pull out the
+decisions (who, when) and any "not live yet" notes.
 
 Read-only. Standard library only. GitHub trackers only: for any other tracker the
 facts-checker role does this by hand. A model noticing is not a check; this is.
@@ -55,6 +60,16 @@ def classify(item):
     return "closed by a linked change"
 
 
+def digest_text(item):
+    """Return one item as plain text: title, state, body, then each comment with author and date."""
+    parts = ["===== #{} {} [{}] closed {}".format(item["number"], item.get("title", ""), item.get("state", ""), (item.get("closedAt") or "-")[:10]),
+             (item.get("body") or "").strip()]
+    for c in item.get("comments") or []:
+        who = (c.get("author") or {}).get("login", "?")
+        parts.append("--- comment by {} on {}\n{}".format(who, (c.get("createdAt") or "")[:16], (c.get("body") or "").strip()))
+    return "\n".join(parts) + "\n"
+
+
 def gh(args, repo):
     cmd = ["gh"] + args
     cwd = None
@@ -79,6 +94,8 @@ def main(argv=None):
     ap.add_argument("paths", nargs="+")
     ap.add_argument("--repo", required=True, help="local checkout or owner/name")
     ap.add_argument("--since", help="also list items and merged changes since YYYY-MM-DD")
+    ap.add_argument("--search", action="append", default=[], help="topic words; repeatable")
+    ap.add_argument("--digest", help="folder for item text and comments, in batches")
     a = ap.parse_args(argv)
 
     refs = collect_refs(a.paths)
@@ -86,15 +103,45 @@ def main(argv=None):
     print("{} item(s) named in the documents.\n".format(len(refs)))
     print("| Item | State | Closed | Comments | Linked changes | Evidence | Title (named in) |")
     print("|---|---|---|---|---|---|---|")
-    missing = []
+    missing, batch, batches = [], [], 0
+    fields = FIELDS + (",body" if a.digest else "")
+    if a.digest:
+        Path(a.digest).mkdir(parents=True, exist_ok=True)
+
+    def flush():
+        nonlocal batch, batches
+        if batch:
+            batches += 1
+            (Path(a.digest) / "items-{:02d}.txt".format(batches)).write_text("\n".join(batch), encoding="utf-8")
+            batch = []
+
     for n, files in refs.items():
-        code, out, _ = gh(["issue", "view", str(n), "--json", FIELDS], a.repo)
+        code, out, _ = gh(["issue", "view", str(n), "--json", fields], a.repo)
         if code != 0:
             missing.append(n)
             continue
-        print(row(json.loads(out), files))
+        item = json.loads(out)
+        print(row(item, files))
+        if a.digest:
+            batch.append(digest_text(item))
+            if sum(len(x) for x in batch) > 30000:
+                flush()
+    if a.digest:
+        flush()
+        print("\n{} digest file(s) written to {}".format(batches, a.digest))
     if missing:
         print("\nNot found in the tracker: " + ", ".join("#%d" % n for n in missing))
+
+    for words in a.search:
+        code, out, _ = gh(["issue", "list", "--state", "all", "--limit", "200", "--search", words,
+                           "--json", FIELDS], a.repo)
+        found = [i for i in (json.loads(out) if code == 0 else []) if i["number"] not in refs]
+        print("\n## Topic search: {} ({} item(s) the documents do not name)\n".format(words, len(found)))
+        if found:
+            print("| Item | State | Closed | Comments | Linked changes | Evidence | Title (named in) |")
+            print("|---|---|---|---|---|---|---|")
+        for i in sorted(found, key=lambda x: x["number"]):
+            print(row(i, []))
 
     if a.since:
         print("\n## Updated since {}\n".format(a.since))

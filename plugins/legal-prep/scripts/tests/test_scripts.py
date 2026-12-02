@@ -28,22 +28,36 @@ class TrackerEvidence(unittest.TestCase):
 
 
 class ReadingLog(unittest.TestCase):
-    def test_every_line_lands_in_exactly_one_chunk(self):
-        lines = ["line %d\n" % i if i % 7 else "\n" for i in range(1000)]
-        spans = list(reading_log.chunks(lines, 350))
+    def test_every_character_lands_in_exactly_one_chunk(self):
+        text = "".join("paragraph %d %s\n\n" % (i, "x" * 300) for i in range(400))
+        spans = list(reading_log.chunks(text, 24000))
         self.assertEqual(spans[0][0], 0)
-        self.assertEqual(spans[-1][1], 1000)
+        self.assertEqual(spans[-1][1], len(text))
         for (a, b), (c, d) in zip(spans, spans[1:]):
             self.assertEqual(b, c)
+        self.assertTrue(all(e - s <= 24000 for s, e in spans))
+
+    def test_one_very_long_line_is_still_split(self):
+        text = "word " * 20000
+        self.assertGreater(len(list(reading_log.chunks(text, 24000))), 3)
 
     def test_writes_log_with_a_row_per_chunk(self):
         with tempfile.TemporaryDirectory() as d:
             src = Path(d) / "doc.md"
-            src.write_text("x\n" * 800)
+            src.write_text("line of text here\n" * 4000)
             out = Path(d) / "out"
-            reading_log.main([str(src), "--out", str(out), "--lines", "350"])
+            reading_log.main([str(src), "--out", str(out), "--chars", "24000"])
             log = (out / "reading-log.md").read_text()
-            self.assertEqual(log.count("doc.chunk"), 3)
+            self.assertIn(log.count("doc.chunk"), (3, 4))
+
+
+class Digest(unittest.TestCase):
+    def test_digest_keeps_author_and_date_of_each_comment(self):
+        text = tracker_evidence.digest_text({"number": 9, "title": "T", "state": "CLOSED", "closedAt": "2026-01-02T00:00:00Z", "body": "B",
+                                             "comments": [{"author": {"login": "owner"}, "createdAt": "2026-01-01T10:00:00Z", "body": "Decision: X"}]})
+        self.assertIn("#9 T [CLOSED] closed 2026-01-02", text)
+        self.assertIn("comment by owner on 2026-01-01T10:00", text)
+        self.assertIn("Decision: X", text)
 
 
 class ScoreRun(unittest.TestCase):
