@@ -287,9 +287,16 @@ class CoverageCheck(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             (Path(d) / "composer.lock").write_text(json.dumps({"packages": [
                 {"name": "a/ok", "license": ["MIT"]}, {"name": "b/gpl", "license": ["GPL-3.0-only"]}, {"name": "c/none"}]}))
-            count, flagged = coverage_check.dependency_licences(d)
+            count, flagged, unlisted = coverage_check.dependency_licenses(d)
             self.assertEqual(count, 3)
             self.assertEqual(len(flagged), 2)
+            self.assertEqual(unlisted, 0)
+
+    def test_npm_lockfile_without_a_license_is_not_flagged_as_unlicensed(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "package-lock.json").write_text(json.dumps({"packages": {"": {}, "node_modules/x": {"version": "1"}}}))
+            count, flagged, unlisted = coverage_check.dependency_licenses(d)
+            self.assertEqual((flagged, unlisted), ([], 1))
 
     def test_repo_rows_find_license_and_missing_notice(self):
         with tempfile.TemporaryDirectory() as d:
@@ -297,6 +304,22 @@ class CoverageCheck(unittest.TestCase):
             rows = {t: r for t, r, e in coverage_check.repo_rows(Path(d))}
             self.assertEqual(rows[12], "FOUND")
             self.assertEqual(rows[14], "NOT FOUND")
+
+    def test_ui_files_are_not_policy_or_notice_files(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "assets").mkdir()
+            (Path(d) / "assets" / "search-terms.tsx").write_text("x")
+            (Path(d) / "assets" / "notice.tsx").write_text("x")
+            rows = {t: r for t, r, e in coverage_check.repo_rows(Path(d))}
+            self.assertEqual((rows[1], rows[14]), ("NOT FOUND", "NOT FOUND"))
+            (Path(d) / "TERMS.md").write_text("x")
+            (Path(d) / "NOTICE").write_text("x")
+            rows = {t: r for t, r, e in coverage_check.repo_rows(Path(d))}
+            self.assertEqual((rows[1], rows[14]), ("FOUND", "FOUND"))
+
+    def test_breach_wording_with_hours_is_found(self):
+        rows = {t: r for t, r, e in coverage_check.mention_rows("The processor tells you of a personal data breach no later than 48 hours.", "dpa")}
+        self.assertEqual(rows[20], "FOUND")
 
     def test_mention_rows_report_missing_topics(self):
         rows = {t: r for t, r, e in coverage_check.mention_rows("We charge VAT. Content is AI-generated.", "docs")}

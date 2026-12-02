@@ -7,7 +7,7 @@ Usage:
 Looks in a local checkout for license, notice, security, contribution and policy files,
 dependency licenses (composer.lock, package-lock.json), vendor and tracking names in
 manifests, unsubscribe text in email templates, and absolute claims in the docs. With
---site it also fetches /privacy, /terms, /refund, /pricing, /dmca and security.txt from
+--site it also fetches /privacy, /terms, /refund, /pricing, /dpa, /dmca and security.txt from
 that one host (GET only) and compares trial and day counts. Prints a markdown table:
 topic number, result (FOUND, NOT FOUND, FLAG, MANUAL), evidence. A result is a lead for
 the brief, never a legal conclusion. Standard library only.
@@ -21,6 +21,7 @@ import urllib.request
 from pathlib import Path
 
 SKIP_DIRS = {".git", "node_modules", "vendor", ".venv", "dist", "build", "storage", "__pycache__"}
+POLICY_NAME = re.compile(r"^(privacy|terms|tos|refund|acceptable[-_ ]use|aup)([-_ ](policy|of[-_ ]service|and[-_ ]conditions|conditions|notice))?$", re.I)
 COPYLEFT = re.compile(r"(A?GPL|SSPL|BUSL|Business Source|Commons Clause|EUPL|CC-BY-NC)", re.I)
 CLAIMS = re.compile(r"\b(compliant|guarantee[ds]?|100%|HIPAA|bank-grade|military-grade|unhackable|zero risk)\b", re.I)
 TRACKERS = ("posthog", "google-analytics", "gtag", "mixpanel", "hotjar", "segment", "fbq", "plausible", "matomo")
@@ -41,9 +42,15 @@ def files(repo, limit=4000):
             yield p
 
 
-def first(repo, *names):
+DOC_SUFFIXES = ("", ".md", ".txt", ".rst", ".html")
+
+
+def first(repo, *names, suffixes=None):
+    """First file whose name (or name without extension) is one of `names`; optionally only these suffixes."""
     want = {n.lower() for n in names}
     for p in files(repo):
+        if suffixes is not None and p.suffix.lower() not in suffixes:
+            continue
         if p.name.lower() in want or p.stem.lower() in want:
             return p
     return None
@@ -56,13 +63,16 @@ def text(p, cap=400000):
         return ""
 
 
-def dependency_licences(repo):
-    """Return (count, flagged) from composer.lock and package-lock.json."""
-    flagged, count = [], 0
-    for name in ("composer.lock", "package-lock.json"):
-        p = Path(repo) / name
-        if not p.exists():
-            continue
+def dependency_licenses(repo):
+    """Return (count, flagged, unlisted) from composer.lock and package-lock.json.
+
+    `flagged` holds copyleft or source-available licenses, and composer packages with no license.
+    `unlisted` counts npm lockfile entries with no license field; npm often leaves it out, so
+    that is "not recorded", not "unlicensed".
+    """
+    flagged, count, unlisted = [], 0, 0
+    locks = [p for p in files(repo) if p.name in ("composer.lock", "package-lock.json") and len(p.relative_to(repo).parts) <= 3]
+    for p in locks:
         try:
             data = json.loads(text(p, 20000000))
         except ValueError:
@@ -74,9 +84,14 @@ def dependency_licences(repo):
             count += 1
             lic = pk.get("license")
             lic = ", ".join(lic) if isinstance(lic, list) else (lic or "")
-            if not lic or COPYLEFT.search(lic):
-                flagged.append("{} ({})".format(pk.get("name", "?"), lic or "no license listed"))
-    return count, flagged
+            if lic and COPYLEFT.search(lic):
+                flagged.append("{} ({})".format(pk.get("name", "?"), lic))
+            elif not lic:
+                if p.name == "composer.lock":
+                    flagged.append("{} (no license listed)".format(pk.get("name", "?")))
+                else:
+                    unlisted += 1
+    return count, flagged, unlisted
 
 
 def day_counts(page_text):
@@ -85,29 +100,30 @@ def day_counts(page_text):
 
 def repo_rows(repo):
     rows = []
-    p = first(repo, "license", "licence", "copying")
+    p = first(repo, "license", "licence", "copying", suffixes=DOC_SUFFIXES)
     rows.append((12, "FOUND" if p else "NOT FOUND", "license file: {}".format(p.relative_to(repo)) if p else "no LICENSE file"))
-    p = first(repo, "notice", "credits", "third_party_notices", "third-party-notices")
+    p = first(repo, "notice", "credits", "third_party_notices", "third-party-notices", suffixes=DOC_SUFFIXES)
     rows.append((14, "FOUND" if p else "NOT FOUND", "notice file: {}".format(p.relative_to(repo)) if p else "no NOTICE or credits file"))
-    p = first(repo, "security") or first(repo, "security.txt")
+    p = first(repo, "security", suffixes=DOC_SUFFIXES) or first(repo, "security.txt")
     rows.append((19, "FOUND" if p else "NOT FOUND", "security contact file: {}".format(p.relative_to(repo)) if p else "no SECURITY.md or security.txt"))
     p = first(repo, "contributing")
     cla = bool(p and re.search(r"\b(CLA|DCO|Developer Certificate|Contributor License)", text(p)))
     rows.append((24, "FOUND" if cla else ("FLAG" if p else "NOT FOUND"), "CONTRIBUTING mentions CLA or DCO" if cla else ("CONTRIBUTING has no CLA or DCO wording" if p else "no CONTRIBUTING file")))
-    pol = [p for p in files(repo) if re.search(r"(privacy|terms|refund|acceptable[-_ ]use)", p.name, re.I) and p.suffix.lower() in (".md", ".html", ".txt", ".blade.php", ".tsx", ".mdx")]
+    pol = [p for p in files(repo) if POLICY_NAME.match(p.stem) and p.suffix.lower() in (".md", ".html", ".txt", ".mdx", ".rst")]
     rows.append((1, "FOUND" if pol else "NOT FOUND", "policy files: " + ", ".join(str(p.relative_to(repo)) for p in pol[:5]) if pol else "no privacy, terms or refund file in the repo (they may be on the site)"))
-    count, flagged = dependency_licences(repo)
+    count, flagged, unlisted = dependency_licenses(repo)
     if count:
-        rows.append((13, "FLAG" if flagged else "FOUND", "{} dependencies read; {} unknown or copyleft: {}".format(count, len(flagged), "; ".join(flagged[:8]) or "none")))
+        extra = "; the npm lockfile records no license for {} more (often just missing, not unlicensed)".format(unlisted) if unlisted else ""
+        rows.append((13, "FLAG" if flagged else "FOUND", "{} dependencies read; {} copyleft or unknown: {}{}".format(count, len(flagged), "; ".join(flagged[:8]) or "none", extra)))
     else:
-        rows.append((13, "MANUAL", "no composer.lock or package-lock.json; check dependency licenses by hand"))
+        rows.append((13, "MANUAL", "no composer.lock or package-lock.json within three folders; other lockfiles (mix.lock, Cargo.lock, go.sum, poetry.lock) do not list licenses, so check dependency licenses by hand"))
     mail = [p for p in files(repo) if re.search(r"(mail|email|newsletter)", str(p), re.I) and p.suffix.lower() in (".php", ".html", ".blade", ".mjml", ".tsx", ".ts", ".js", ".py", ".md") and p.stat().st_size < 300000]
     has = [p for p in mail if re.search(r"unsubscribe", text(p), re.I)]
     rows.append((8, "FOUND" if has else ("FLAG" if mail else "NOT FOUND"), "unsubscribe text in {}".format(has[0].relative_to(repo)) if has else ("{} email file(s), none mention unsubscribe".format(len(mail)) if mail else "no email templates found")))
     manifests = " ".join(text(Path(repo) / m, 300000).lower() for m in ("package.json", "composer.json", "requirements.txt", "pyproject.toml", "Gemfile", "go.mod", "mix.exs", "mix.lock", "Cargo.toml", "pom.xml", "build.gradle"))
-    vend = [v for v in VENDORS if v in manifests]
-    ai = [v for v in AI_VENDORS if v in manifests]
-    trk = [t for t in TRACKERS if t in manifests]
+    def named(words):
+        return [w for w in words if re.search(r"(?<![\w-])" + re.escape(w) + r"(?![\w])", manifests)]
+    vend, ai, trk = named(VENDORS), named(AI_VENDORS), named(TRACKERS)
     rows.append((5, "FOUND" if vend else "NOT FOUND", "vendor packages: " + (", ".join(vend) or "none seen")))
     rows.append((11, "FLAG" if ai else "NOT FOUND", "AI vendor packages: " + (", ".join(ai) or "none seen")))
     rows.append((7, "FLAG" if trk else "NOT FOUND", "tracking packages: " + (", ".join(trk) or "none seen in manifests; page source not checked")))
@@ -130,7 +146,7 @@ MENTIONS = (
     (28, "EU/UK representative or DPO", r"(EU|UK|European) representative|article 27|data protection officer|\bDPO\b"),
     (29, "VAT or sales tax", r"\bVAT\b|sales tax|reverse charge|tax (id|number)"),
     (30, "EU AI Act or AI disclosure", r"AI Act|AI-generated|generated by AI|artificial intelligence"),
-    (20, "breach notice plan", r"72 hours|breach notification|personal data breach|incident response"),
+    (20, "breach notice plan", r"72 hours|breach notif|personal data breach|security incident|incident response|(breach|incident)[^.]{0,80}\d+ hours|\d+ hours[^.]{0,80}(breach|incident)"),
 )
 
 
@@ -156,7 +172,7 @@ def fetch(url):
 
 def site_rows(site):
     rows, pages = [], {}
-    for path in ("/privacy", "/terms", "/refund", "/pricing", "/dmca", "/.well-known/security.txt"):
+    for path in ("/privacy", "/terms", "/refund", "/pricing", "/dpa", "/dmca", "/.well-known/security.txt"):
         code, body = fetch(site.rstrip("/") + path)
         pages[path] = body
         stamp = re.search(r"(last updated|effective)[^<\n]{0,40}", body, re.I)
