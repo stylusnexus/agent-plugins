@@ -52,4 +52,21 @@ if grep -Eq 'Eve McGivern|evemcgivern' "$TMP/other-leaks.out"; then
   exit 1
 fi
 
+# A LICENSE file inside a skill folder carries the publisher name on purpose and is never scanned.
+TMP2=$(mktemp -d)
+mkdir -p "$TMP2/scripts" "$TMP2/plugins/example/skills/demo"
+cp "$ROOT/scripts/check-private-terms.sh" "$TMP2/scripts/"
+printf '# test denylist\n' > "$TMP2/scripts/private-terms.txt"
+printf 'Copyright (c) Eve McGivern\n' > "$TMP2/plugins/example/skills/demo/LICENSE"
+if (cd "$TMP2" && PRIVATE_TERMS='Eve McGivern|evemcgivern' \
+    "$CHECK_SH" "$TMP2/scripts/check-private-terms.sh" > "$TMP2/license.out" 2>&1); then
+  :
+else
+  cat "$TMP2/license.out" >&2
+  echo "a LICENSE file in a skill folder should not be scanned" >&2
+  rm -rf "$TMP2"
+  exit 1
+fi
+rm -rf "$TMP2"
+
 echo "private-term scanner keeps the public-reference exception narrow"

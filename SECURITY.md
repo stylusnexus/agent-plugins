@@ -80,6 +80,12 @@ Each statement below can be checked in this repository or its GitHub settings.
   it is given (including text files under a given folder). Before each change it saves
   the current content as `FILE.bak`, or the next free `FILE.bak.N`, unless
   `--no-backup` is set. It never writes through a symlink.
+- `legal-prep`'s `counsel-brief` scripts (all Python, standard library only). They read
+  the folder you name, and `gh` for tracker facts using your existing login; `coverage_check.py
+  --site` makes GET requests to seven fixed pages of one site you name. They write only to
+  a work folder and the output folder you name: the Word files and `manifest.json`, plus an
+  optional HTML page. `build_package.py` runs its sibling `run_state.py` and nothing else.
+  Details: [`plugins/legal-prep/SECURITY.md`](plugins/legal-prep/SECURITY.md).
 - No script sends telemetry. Data leaves the machine only through a step the skill
   names: `git push`, PRs and merges through `gh`, `npm publish`, GitHub API reads,
   `exposure-scan refresh` (downloads catalogs), and `spec-review` (sends the spec and

@@ -1,0 +1,20 @@
+{
+  "name": "legal-prep",
+  "description": "Eleven read-only roles and one skill for getting a small-business product ready for a lawyer. counsel-brief builds a two-tier package of Word files. Tier 1 comes first: a one-page cover with the lawyer's details, a counsel brief, and a plain-words founders summary. Tier 2 follows once the checks pass: full questions, suggested drafts, a status update, a partner summary, a sources and checks log, and research notes. For every legal question it shows the question, the open sub-questions, the decisions made and who made them, what is live or not live, and the linked issues with their status, and every row says whether it is a fact, the owner's word, AI research or an AI draft. A legal-assistant lead coordinates the roles: facts-checker, stale-statement-auditor, fix-confirmer, contract-reviewer, software-license-reviewer, ip-reviewer, patent-reviewer, privacy-redactor, legal-consultant-reviewer and general-counsel-reviewer. These are AI preparation roles. They are not a lawyer, give no legal advice, and state every legal reading as a question for counsel.",
+  "author": {
+    "name": "Stylus Nexus"
+  },
+  "homepage": "https://github.com/stylusnexus/agent-plugins/tree/main/plugins/legal-prep",
+  "repository": "https://github.com/stylusnexus/agent-plugins",
+  "license": "MIT",
+  "keywords": [
+    "legal",
+    "lawyer",
+    "compliance",
+    "privacy",
+    "contracts",
+    "small-business",
+    "review",
+    "due-diligence"
+  ]
+}

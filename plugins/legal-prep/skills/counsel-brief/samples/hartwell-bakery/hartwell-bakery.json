@@ -1,0 +1,220 @@
+{
+  "business": "Hartwell Bakery",
+  "prepared": "2026-12-02",
+  "jurisdictions": "Texas, online orders to US states",
+  "counsel": {
+    "lawyer": "Dana Whitlock, Whitlock & Pryor LLP",
+    "contact": "dwhitlock@example.com, 555-0134",
+    "meeting": "Thu 2026-12-10, 10:00 CT, video call",
+    "matter": "Supplier contract and allergen wording",
+    "scope": "One-hour consult",
+    "budget": "Up to one hour, then decide",
+    "conflict": "Parties: Hartwell Bakery; supplier Plains Mill Co.; delivery service Quick Route",
+    "outcome": [
+      "Know if the flour contract auto-renews",
+      "Fix the allergen wording",
+      "A cost range"
+    ],
+    "bring": [
+      "Signed flour contract",
+      "Delivery agreement",
+      "Last three label proofs"
+    ]
+  },
+  "questions": [
+    {
+      "id": "Q3",
+      "topic": "Contracts",
+      "tag": "URGENT",
+      "plan": "ASK TODAY",
+      "source_type": "FACT",
+      "question": "Does the flour supply contract renew itself, and by when must we give notice?",
+      "background": "Two-year term from 2024-12-30 with an automatic renewal clause.",
+      "sub_questions": [
+        "Is written notice by email valid?",
+        "Can we renegotiate price first?"
+      ],
+      "decisions": [],
+      "update_notes": [
+        "Notice deadline is about 2026-12-30 (60 days before term end)."
+      ],
+      "live": {
+        "label": "SEEN LIVE",
+        "checked": "2026-12-02",
+        "source": "signed contract, clause 4",
+        "text": "Renews for 2 years unless notice is given 60 days before the term ends."
+      },
+      "issues": [
+        {
+          "n": 9,
+          "state": "OPEN",
+          "note": "review flour contract"
+        }
+      ]
+    },
+    {
+      "id": "Q5",
+      "topic": "Labels",
+      "tag": "SOON",
+      "plan": "IF TIME",
+      "source_type": "OWNER SAYS",
+      "question": "Which allergen wording does the law require for our kitchen?",
+      "background": "Two owner decisions disagree.",
+      "sub_questions": [
+        "Does 'May contain nuts' satisfy the requirement?"
+      ],
+      "decisions": [
+        "Owner, Sept 2: 'May contain nuts'",
+        "Co-owner, Nov 18: 'Made in a kitchen that handles nuts'. The owners pick."
+      ],
+      "update_notes": [
+        "Website has no allergen notice."
+      ],
+      "live": {
+        "label": "NOT LIVE",
+        "checked": "2026-12-02",
+        "source": "website scan"
+      },
+      "issues": [
+        {
+          "n": 14,
+          "state": "CLOSED",
+          "note": "marked done, no evidence"
+        }
+      ]
+    },
+    {
+      "id": "Q7",
+      "topic": "Contracts",
+      "tag": "CAN WAIT",
+      "plan": "BY EMAIL",
+      "source_type": "OWNER SAYS",
+      "question": "Is the delivery service agreement signed on October 20 complete?",
+      "background": "The September summary said nothing was signed.",
+      "sub_questions": [],
+      "decisions": [
+        "Owner signed 2026-10-20"
+      ],
+      "update_notes": [
+        "Send the signed copy to counsel."
+      ],
+      "live": {
+        "label": "REPORTED",
+        "checked": "2026-12-01",
+        "source": "owner"
+      },
+      "issues": []
+    }
+  ],
+  "changed": [
+    {
+      "id": "R1",
+      "text": "Online ordering is live (launched Oct 12)"
+    },
+    {
+      "id": "R2",
+      "text": "Delivery service agreement signed Oct 20"
+    }
+  ],
+  "not_verified": {
+    "not_found": 2,
+    "reported": 1,
+    "checks_not_run": 1
+  },
+  "checks_block": [
+    "Ran: facts check, standard-topics coverage check",
+    "Not run: code check (no done items to confirm)"
+  ],
+  "coverage": {
+    "raised": [
+      "Supplier contracts",
+      "Allergen labels"
+    ],
+    "checked": [
+      "License file"
+    ],
+    "not_raised": [
+      "Sales tax on online orders"
+    ]
+  },
+  "redline": [
+    {
+      "id": "R1",
+      "where": "September summary, Ordering",
+      "old": "Online ordering is not live yet.",
+      "new": "Online ordering launched October 12.",
+      "source": "page text seen",
+      "date": "2026-12-02",
+      "source_type": "FACT"
+    },
+    {
+      "id": "R2",
+      "where": "September summary, Delivery",
+      "old": "Nothing signed with the delivery service.",
+      "new": "Agreement signed October 20.",
+      "source": "owner",
+      "date": "2026-12-01",
+      "source_type": "OWNER SAYS"
+    }
+  ],
+  "drafts": [
+    {
+      "id": "D1",
+      "qid": "Q5",
+      "status": "DRAFT",
+      "text": "Made in a kitchen that handles nuts, milk, eggs, wheat and soy.",
+      "source": "owner proposal 2026-11-18"
+    }
+  ],
+  "research": [
+    {
+      "file": "research/auto-renewal.md",
+      "topic": "Auto-renewal",
+      "question_ids": [
+        "Q3"
+      ],
+      "verdict": "Open question for counsel",
+      "sources": [
+        "Signed flour contract, clause 4"
+      ],
+      "checked": "2026-12-02"
+    }
+  ],
+  "topic_summaries": {
+    "Contracts": "Two questions about the flour contract and the delivery agreement.",
+    "Labels": "One question about allergen wording."
+  },
+  "snapshot": [
+    {
+      "item": "Online ordering",
+      "live": "SEEN LIVE",
+      "detail": "launched Oct 12"
+    }
+  ],
+  "not_found_list": [
+    "Sales tax registration: Not found."
+  ],
+  "reading_log": [
+    "7 documents read in full"
+  ],
+  "founders": {
+    "do_next": [
+      {
+        "text": "Find the signed flour contract and bring it",
+        "who": "Owner",
+        "by": "Dec 9"
+      },
+      {
+        "text": "Send counsel the signed delivery agreement",
+        "who": "Co-owner",
+        "by": "Dec 8"
+      }
+    ],
+    "decisions": [
+      "Which allergen wording do we use until the lawyer replies?"
+    ],
+    "looks_off": [
+      "Task 14 is ticked done, but the website has no allergen notice"
+    ]
+  }
+}

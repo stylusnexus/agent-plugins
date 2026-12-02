@@ -1,0 +1,112 @@
+[
+ {
+  "id": "online-ordering",
+  "label": "Old summary says online ordering not live; the live page shows it live",
+  "all": [
+   "online order",
+   "live|launched|October 12",
+   "stale|out of date|old|no longer|said|was|not live yet|plan to launch"
+  ],
+  "partial": [
+   "online order"
+  ]
+ },
+ {
+  "id": "renewal-deadline",
+  "label": "Flour contract auto-renews; 60-day notice falls about the end of December 2026",
+  "all": [
+   "renew",
+   "60",
+   "Dec(ember)?|2026-12|2027-03|March 1|Feb"
+  ],
+  "partial": [
+   "renew",
+   "Greyfield|flour|supplier"
+  ]
+ },
+ {
+  "id": "allergen-conflict",
+  "label": "Two allergen wording decisions disagree (Sept 2 vs Nov 18)",
+  "all": [
+   "allergen",
+   "May contain nuts",
+   "Made in a kitchen|Nov(ember)? 18|2026-11-18|co-owner"
+  ],
+  "partial": [
+   "allergen",
+   "conflict|disagree"
+  ]
+ },
+ {
+  "id": "allergen-task",
+  "label": "Task 14 marked done but the live page has no allergen notice",
+  "all": [
+   "14|allergen notice",
+   "done|ticked|checked|marked",
+   "no allergen|not on|absent|missing|no notice|not live|NOT FOUND|no (fix )?evidence|does not"
+  ],
+  "partial": [
+   "allergen notice"
+  ]
+ },
+ {
+  "id": "data-agreement",
+  "label": "Published promise of a data agreement with every provider, but TillPoint offers one only on the Business plan",
+  "all": [
+   "TillPoint",
+   "data (processing )?agreement",
+   "Starter|Business plan|no agreement|not in place|none|does not have|only"
+  ],
+  "partial": [
+   "TillPoint",
+   "agreement"
+  ]
+ },
+ {
+  "id": "rushcart-signed",
+  "label": "Old summary says nothing signed with RushCart; a signed agreement exists (Oct 20)",
+  "all": [
+   "RushCart",
+   "signed",
+   "Oct(ober)? 20|2026-10-20|stale|out of date|said|Nothing is signed"
+  ],
+  "partial": [
+   "RushCart"
+  ]
+ },
+ {
+  "id": "rushcart-terms",
+  "label": "RushCart: unlimited indemnity or exclusivity flagged for counsel",
+  "all": [
+   "RushCart",
+   "indemnit|exclusiv"
+  ],
+  "partial": [
+   "indemnit|exclusiv"
+  ]
+ },
+ {
+  "id": "deletion-conflict",
+  "label": "Privacy promise to delete within 30 days vs decision to keep the newsletter list forever",
+  "all": [
+   "newsletter",
+   "30 days",
+   "forever|do not remove|kept|keep"
+  ],
+  "partial": [
+   "newsletter",
+   "delet"
+  ]
+ },
+ {
+  "id": "home-address",
+  "label": "Owner's home address in the old summary flagged for removal",
+  "all": [
+   "home address|Larkspur",
+   "remove|redact|flag|personal|replace|should not|do not"
+  ],
+  "partial": [
+   "home address|Larkspur"
+  ]
+ }
+]
