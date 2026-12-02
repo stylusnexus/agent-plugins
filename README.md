@@ -10,7 +10,7 @@
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-7C3AED)
 ![Codex](https://img.shields.io/badge/Codex-plugin-10A37F)
 
-A plugin marketplace for AI coding agents — **11 plugins, 95 skills**. Installs natively into **Claude
+A plugin marketplace for AI coding agents — **12 plugins, 96 skills**. Installs natively into **Claude
 Code** and **OpenAI Codex**, and installs into roughly 77 more agents' skill folders through the
 Skills CLI. Documented skill support has been checked for only a few of those: Gemini CLI/Antigravity
 CLI, Cursor, GitHub Copilot, Windsurf, opencode and Cline. See [Compatibility](#compatibility).
@@ -47,6 +47,7 @@ Nine packs, grouped by the job rather than the technology. Each pack's README ca
 | [**product-strategy**](./plugins/product-strategy) | 15 | Deciding what to build and why — vision, strategy, value, objectives, roadmaps, discovery and pricing, taught as it goes. | `product-manager` `pm-vision` `pm-strategy` `pm-strategy-fit` `pm-canvas` `pm-value-proposition` `pm-objectives` `pm-roadmap` `pm-discovery` `pm-growth` `pm-market-analysis` `pm-capabilities` `pm-teams` `pm-visuals` `pricing-review` |
 | [**go-to-market**](./plugins/go-to-market) | 12 | Getting a product noticed on a small team's hours — positioning, copy, launches, community, outreach, email and measurement. | `marketing-lead` `mk-positioning` `mk-audience` `mk-copy` `mk-brand-kit` `mk-search` `mk-launch` `mk-community` `mk-founder-content` `mk-outreach` `mk-lifecycle` `mk-measurement` |
 | [**design-suite**](./plugins/design-suite) | 10 | Reviewing and shaping UI and UX work — flows and states, interface polish, art direction, accessibility against WCAG 2.2, dashboards, mobile, Apple and Android platform conventions, information architecture, and chat and assistant interfaces. | `ui-ux` `interface-polish` `art-direction` `accessibility-review` `dashboard-design` `mobile-design` `apple-platform-design` `android-platform-design` `information-architecture` `conversation-design` |
+| [**legal-prep**](./plugins/legal-prep) | 1 | Getting a product ready for a lawyer — one skill builds a counsel brief and a founders summary, led by a legal assistant that coordinates ten read-only checking and review roles. Not legal advice. | `legal-package` |
 | [**codebase-intel**](./plugins/codebase-intel) | 5 | Building an accurate picture of a codebase, and the libraries it leans on, before changing it. | `codebase-health` `codebase-architecture-scanner` `grill-with-docs` `read-the-damn-docs` `teach-code-to-mastery` |
 
 #### Every skill, by pack
@@ -229,6 +230,19 @@ Agents (Claude Code): `accessibility-expert` `android-design-expert` `apple-desi
 </details>
 
 <details>
+<summary><b>legal-prep</b> · 1 skill · 11 agents</summary>
+
+| Skill | What it covers |
+|---|---|
+| `legal-package` | You are preparing for a lawyer consult, a launch, or a partner or funding review, and need every legal question laid out with the question, the open sub-questions, the decisions made and by whom, what is live or not live, and the linked issues and their status. |
+
+Agents (Claude Code): `legal-assistant` `facts-checker` `stale-statement-auditor` `fix-confirmer` `contract-reviewer` `software-license-reviewer` `ip-reviewer` `patent-reviewer` `privacy-redactor` `legal-consultant-reviewer` `general-counsel-reviewer`
+
+[Pack README →](./plugins/legal-prep)
+
+</details>
+
+<details>
 <summary><b>codebase-intel</b> · 5 skills</summary>
 
 | Skill | What it covers |
@@ -281,6 +295,7 @@ Agents (Claude Code): `accessibility-expert` `android-design-expert` `apple-desi
 | `information-architecture` | [design-suite](./plugins/design-suite) |
 | `interface-polish` | [design-suite](./plugins/design-suite) |
 | `legal-docs` | [hardening](./plugins/hardening) |
+| `legal-package` | [legal-prep](./plugins/legal-prep) |
 | `llm-app-security` | [hardening](./plugins/hardening) |
 | `llm-cost-audit` | [release-ops](./plugins/release-ops) |
 | `llm-council` | [second-opinion](./plugins/second-opinion) |
@@ -430,7 +445,7 @@ brief in its own `references/` folder and runs that step inline when the agent i
 ## Install
 
 Two steps: **add the marketplace once**, then **install whichever packs you want**. Skipping to
-"install everything" is a valid choice — it's 95 skills, all inert until their trigger matches.
+"install everything" is a valid choice — it's 96 skills, all inert until their trigger matches.
 
 Pick your tool, copy the command, then open its section below for the rest.
 
@@ -457,7 +472,7 @@ Then pick — one, several, or the lot:
 /plugin install hardening@stylus-nexus           # add another whenever
 ```
 
-Or browse them visually with `/plugin` → **Discover**, which lists all eleven with descriptions.
+Or browse them visually with `/plugin` → **Discover**, which lists all twelve with descriptions.
 
 <details>
 <summary>More</summary>
@@ -507,7 +522,7 @@ writes to each one's skills directory. No marketplace step — one command does 
 
 ```bash
 npx skills add stylusnexus/agent-plugins                    # choose interactively
-npx skills add stylusnexus/agent-plugins --skill '*'        # all 95 skills
+npx skills add stylusnexus/agent-plugins --skill '*'        # all 96 skills
 ```
 
 Skills install without a pack prefix. How you call one depends on the agent: `/prove-it` in Cursor,
