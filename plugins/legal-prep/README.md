@@ -30,7 +30,21 @@ These are AI preparation roles. They are not a lawyer, they give no legal advice
 
 ## How a run goes
 
-Intake and questions to the owner, a parallel fan-out over chunks of the material, a merge with a reading log, fix confirmation, writing, a privacy scan, then two independent reviews. Every row carries five columns, and "live" is claimed only for what was seen live.
+Intake and questions to the owner, a facts sheet, one reading pass over chunks of the material in small batches, a merge with a reading log, fix confirmation, writing, a privacy scan, then an independent fact-check and one cold review. Specialist roles start only when the folder holds material in their field, and the general-counsel review runs on request. Every row carries five columns, and "live" is claimed only for what was seen live.
+
+## What a run costs
+
+Measured on test runs on December 2, 2026. Tokens are the total across the lead and its helpers. Your figures depend on the model, the size of the material and how much of the tracker and code a run has to open, so treat these as a guide.
+
+| Case | Material | Stages run | Time | Tokens |
+| --- | --- | --- | --- | --- |
+| Small, no tracker | 7 short files (a made-up bakery) | Facts, reading, contract and privacy checks | About 8 minutes | About 300,000 to 420,000 |
+| Review only | One finished counsel brief | Fact-check, privacy scan, one cold review | About 4 minutes | About 170,000 |
+| Large, with tracker and code | 7 documents (about 170,000 characters), 51 tracker items named, live site, deploy list, code | Facts, reading, fix checks; no writing | 13 to 25 minutes | 350,000 to 1,600,000 |
+
+The large case sat at the top of that range when every reader started at once and each one re-checked the tracker. The skill now starts readers two or three at a time, limits each to its chunk and a two-page facts sheet, and stops to ask when a run passes the owner's token limit. Those changes have not yet been measured on the large case.
+
+A full run adds writing both documents and the reviews on top of the figures above. Set a token limit at intake if cost matters; the lead reports the running total after each batch.
 
 ## Related
 
