@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import privacy_scan
 import reading_log
 import run_state
+import scan_pack
 import score_run
 import tracker_evidence
 
@@ -173,3 +174,42 @@ class RunState(unittest.TestCase):
             f.write_text("two")
             self.assertEqual(len(run_state.stale(run_state.load(d))), 1)
 
+
+
+class StatusMismatch(unittest.TestCase):
+    def test_finds_the_status_a_document_states(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "a.md").write_text("Issue #11433 OPEN. See #12 (closed in March). Item #7 is done. #9 stays")
+            got = tracker_evidence.stated_statuses([d])
+            self.assertEqual(got[11433], [("a.md", "OPEN")])
+            self.assertEqual(got[12], [("a.md", "CLOSED")])
+            self.assertEqual(got[7], [("a.md", "CLOSED")])
+            self.assertNotIn(9, got)
+
+    def test_finds_a_status_in_a_table_row(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "s.md").write_text("| #11430 | fix(legal): server only | OPEN | 2026-11-27 |")
+            self.assertEqual(tracker_evidence.stated_statuses([d])[11430], [("s.md", "OPEN")])
+
+
+class ScanPack(unittest.TestCase):
+    def test_small_pack_with_no_signals_is_lean(self):
+        self.assertEqual(scan_pack.decide({"chars": 40000})[0], "lean")
+
+    def test_one_strong_signal_offers_full(self):
+        setting, strong, _ = scan_pack.decide({"chars": 120000, "done_no_link": 12})
+        self.assertEqual(setting, "offer-full")
+        self.assertEqual(strong[0][0], "done_no_link")
+
+    def test_two_weak_signals_offer_full_but_one_does_not(self):
+        self.assertEqual(scan_pack.decide({"chars": 160000})[0], "middle")
+        self.assertEqual(scan_pack.decide({"chars": 160000, "named": 45})[0], "offer-full")
+
+    def test_reads_the_scan_line_from_evidence(self):
+        text = "# Tracker evidence\nSCAN {\"named\": 51, \"done_no_link\": 3}\n"
+        self.assertEqual(scan_pack.read_scan(text)["named"], 51)
+
+    def test_level_is_recorded_with_tokens(self):
+        with tempfile.TemporaryDirectory() as d:
+            run_state.main([d, "level", "middle", "--tokens", "500000"])
+            self.assertIn("Setting used:** middle; about 500,000 tokens", run_state.report(run_state.load(d)))

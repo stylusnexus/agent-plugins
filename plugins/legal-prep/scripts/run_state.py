@@ -3,6 +3,7 @@
 
 Usage:
     run_state.py FOLDER mark NAME ran|skipped [--tokens N] [--files F ...]
+    run_state.py FOLDER level lean|middle|full [--tokens N]   # setting used and tokens spent
     run_state.py FOLDER need NAME --why "reason"   # the lead thinks this check is needed
     run_state.py FOLDER gate       # exit 1 while a needed check has no answer from the owner
     run_state.py FOLDER offer      # checks still to offer, needed ones first, with cost
@@ -60,7 +61,10 @@ def unanswered(data):
 
 def report(data):
     ran = [n for n in CHECKS if data["checks"].get(n, {}).get("status") == "ran"]
-    lines = ["**Checks that ran:** " + (", ".join(ran) if ran else "none beyond the lead's own reading") + "."]
+    lines = []
+    if data.get("level"):
+        lines.append("**Setting used:** {}; about {:,} tokens.".format(data["level"], data.get("tokens", 0)))
+    lines += ["**Checks that ran:** " + (", ".join(ran) if ran else "none beyond the lead's own reading") + "."]
     left = offered(data)
     if left:
         lines.append("**Checks that did not run, and what that leaves unchecked:**")
@@ -83,7 +87,7 @@ def stale(data):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("folder")
-    ap.add_argument("action", choices=["mark", "need", "gate", "offer", "report", "stale"])
+    ap.add_argument("action", choices=["mark", "level", "need", "gate", "offer", "report", "stale"])
     ap.add_argument("name", nargs="?")
     ap.add_argument("status", nargs="?", choices=["ran", "skipped"])
     ap.add_argument("--tokens", type=int, default=0)
@@ -98,6 +102,13 @@ def main(argv=None):
         c.update({"status": a.status, "tokens": a.tokens, "files": {f: sha(f) for f in a.files}})
         save(a.folder, data)
         print("{}: {}".format(a.name, a.status))
+    elif a.action == "level":
+        if a.name not in ("lean", "middle", "full"):
+            ap.error("level takes lean, middle or full")
+        data["level"] = a.name
+        data["tokens"] = data.get("tokens", 0) + a.tokens
+        save(a.folder, data)
+        print("level {} ({:,} tokens so far)".format(a.name, data["tokens"]))
     elif a.action == "need":
         if a.name not in CHECKS or not a.why:
             ap.error("need takes a NAME from {} and --why \"reason\"".format(", ".join(CHECKS)))

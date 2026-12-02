@@ -26,6 +26,25 @@ import sys
 from pathlib import Path
 
 REF = re.compile(r"(?<![\w&/])#(\d{1,6})\b")
+# "#123 OPEN", "#123 (closed ...", "#123 is done": the status a document states next to a reference
+STATED = re.compile(r"(?<![\w&/])#(\d{1,6})\b[^#\n]{0,110}?\b(OPEN|CLOSED|open|closed|done|shipped|merged)\b")
+
+
+def stated_statuses(paths):
+    """Return {number: [(file name, 'OPEN' or 'CLOSED')]} for each status a document states next to an item."""
+    out = {}
+    for root in paths:
+        root = Path(root)
+        files = [root] if root.is_file() else sorted(p for p in root.rglob("*") if p.is_file())
+        for f in files:
+            try:
+                text = f.read_text(encoding="utf-8")
+            except (UnicodeDecodeError, OSError):
+                continue
+            for m in STATED.finditer(text):
+                word = "OPEN" if m.group(2).lower() == "open" else "CLOSED"
+                out.setdefault(int(m.group(1)), []).append((f.name, word))
+    return out
 FIELDS = "number,title,state,stateReason,closedAt,comments,closedByPullRequestsReferences"
 
 
@@ -124,6 +143,8 @@ def main(argv=None):
     a = ap.parse_args(argv)
 
     refs = collect_refs(a.paths)
+    stated = stated_statuses(a.paths)
+    mismatches, no_link, search_unnamed, updated_unnamed, merged_count = [], 0, 0, 0, 0
     print("# Tracker evidence\n")
     print("{} item(s) named in the documents.\n".format(len(refs)))
     print("| Item | State | Closed | Comments | Linked changes | Evidence | Title (named in) |")
@@ -148,6 +169,11 @@ def main(argv=None):
         item = json.loads(out)
         if item.get("state") != "OPEN" and not item.get("closedByPullRequestsReferences"):
             item["commits"] = commit_refs(a.repo, n)
+        if classify(item) in ("NO FIX EVIDENCE", "closed, no linked change"):
+            no_link += 1
+        for fname, word in stated.get(n, []):
+            if word != item.get("state"):
+                mismatches.append((n, fname, word, item.get("state")))
         print(row(item, files))
         if a.digest:
             batch.append(digest_text(item))
@@ -163,6 +189,7 @@ def main(argv=None):
         code, out, _ = gh(["issue", "list", "--state", "all", "--limit", "200", "--search", words,
                            "--json", FIELDS], a.repo)
         found = [i for i in (json.loads(out) if code == 0 else []) if i["number"] not in refs]
+        search_unnamed += len(found)
         print("\n## Topic search: {} ({} item(s) the documents do not name)\n".format(words, len(found)))
         if found:
             print("| Item | State | Closed | Comments | Linked changes | Evidence | Title (named in) |")
@@ -176,6 +203,7 @@ def main(argv=None):
                              "updated:>=" + a.since, "--json", "number,title,state,updatedAt"], a.repo)
         items = json.loads(out) if code == 0 else []
         new = [i for i in items if i["number"] not in refs]
+        updated_unnamed = len(new)
         print("{} item(s) updated; {} not named in the documents:\n".format(len(items), len(new)))
         for i in new:
             print("- #{} {} ({}, {})".format(i["number"], i["title"][:90], i["state"], i["updatedAt"][:10]))
@@ -184,8 +212,17 @@ def main(argv=None):
         print("\n## Changes merged since {}\n".format(a.since))
         code, out, err = gh(["pr", "list", "--state", "merged", "--limit", "500", "--search",
                              "merged:>=" + a.since, "--json", "number,title,mergedAt,baseRefName"], a.repo)
-        for p in (json.loads(out) if code == 0 else []):
+        merged = json.loads(out) if code == 0 else []
+        merged_count = len(merged)
+        for p in merged:
             print("- change #{} into {} on {}: {}".format(p["number"], p["baseRefName"], p["mergedAt"][:10], p["title"][:90]))
+    if mismatches:
+        print("\n## Status mismatches: the document states one status, the tracker shows another\n")
+        print("| Item | Document | Document says | Tracker says |\n|---|---|---|---|")
+        for n, fname, word, state in sorted(set(mismatches)):
+            print("| #{} | {} | {} | {} |".format(n, fname, word, state))
+    print("\nSCAN " + json.dumps({"named": len(refs), "done_no_link": no_link, "status_mismatch": len({m[0] for m in mismatches}),
+                                  "search_unnamed": search_unnamed, "updated_unnamed": updated_unnamed, "merged_since": merged_count}))
     return 0
 
 
