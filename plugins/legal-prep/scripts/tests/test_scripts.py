@@ -11,6 +11,7 @@ import privacy_scan
 import reading_log
 import run_state
 import scan_pack
+import thin_chunks
 import score_run
 import tracker_evidence
 
@@ -200,6 +201,18 @@ class RelatedWords(unittest.TestCase):
         self.assertEqual(words[0], "2014")
         self.assertIn("calculator", words)
         self.assertNotIn("legal", words)
+
+
+class ThinChunks(unittest.TestCase):
+    def test_chunk_with_no_matched_quote_is_thin(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "a.chunk01.txt").write_text("We plan to open signup to the public on December 1, 2026. " * 3)
+            (Path(d) / "b.chunk01.txt").write_text("Nothing here was ever quoted by any reader at all. " * 3)
+            (Path(d) / "r.md").write_text("| a.chunk01 | \"We plan to open signup to the public on December 1\" | new |\n")
+            stats = thin_chunks.density(d, [Path(d) / "r.md"])
+            names, _, _ = thin_chunks.thin(stats)
+            self.assertEqual(stats["a.chunk01.txt"][0], 1)
+            self.assertEqual(names, ["b.chunk01.txt"])
 
 
 class ScanPack(unittest.TestCase):

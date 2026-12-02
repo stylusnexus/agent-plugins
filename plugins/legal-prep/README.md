@@ -69,6 +69,7 @@ Two kinds of work, kept apart because they cost very differently. **Scripts are 
 | --- | --- |
 | `tracker_evidence.py` | Status and evidence for every `#N` the documents name; items the documents never name (`--related`, `--search`, `--since`); statuses a document states that the tracker contradicts; digests of item text |
 | `scan_pack.py` | Sizes the pack and picks Lean, Middle or an offer of Full |
+| `thin_chunks.py` | After a Middle run, lists the chunks the readers found little in, so an upgrade to Full reads only those |
 | `reading_log.py` | Cuts documents into about ten-page chunks and keeps the log; same-named files stay separate |
 | `privacy_scan.py` | Emails, phone numbers, street addresses, keys and tokens, masked in its output |
 | `run_state.py` | The run record: setting used, tokens, which checks ran, which the legal assistant thinks are needed, the gate, and the "checks that did not run" block both documents carry |
