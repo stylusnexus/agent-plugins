@@ -11,7 +11,7 @@ flagged NO FIX EVIDENCE. With --since it also lists items and merged changes upd
 after that date, because a change can ship with no item at all. --search lists items that
 match a topic (for example "license", "privacy", "terms") and that the documents never
 name: old closed work the documents forgot. --digest writes each named item's text and
-comments into files of about 30,000 characters, ready for a cheap reader to pull out the
+comments into files of about 60,000 characters, each item cut to its first 1,200 characters and its six newest comments, ready for a cheap reader to pull out the
 decisions (who, when) and any "not live yet" notes.
 
 Read-only. Standard library only. GitHub trackers only: for any other tracker the
@@ -60,13 +60,19 @@ def classify(item):
     return "closed by a linked change"
 
 
+BODY_LIMIT = 1200      # characters kept from an item body or a comment
+COMMENT_LIMIT = 6      # newest comments kept per item
+
+
 def digest_text(item):
     """Return one item as plain text: title, state, body, then each comment with author and date."""
+    body = (item.get("body") or "").strip()
     parts = ["===== #{} {} [{}] closed {}".format(item["number"], item.get("title", ""), item.get("state", ""), (item.get("closedAt") or "-")[:10]),
-             (item.get("body") or "").strip()]
-    for c in item.get("comments") or []:
+             body[:BODY_LIMIT] + (" [...cut]" if len(body) > BODY_LIMIT else "")]
+    for c in (item.get("comments") or [])[-COMMENT_LIMIT:]:
         who = (c.get("author") or {}).get("login", "?")
-        parts.append("--- comment by {} on {}\n{}".format(who, (c.get("createdAt") or "")[:16], (c.get("body") or "").strip()))
+        text = (c.get("body") or "").strip()
+        parts.append("--- comment by {} on {}\n{}".format(who, (c.get("createdAt") or "")[:16], text[:BODY_LIMIT] + (" [...cut]" if len(text) > BODY_LIMIT else "")))
     return "\n".join(parts) + "\n"
 
 
@@ -124,7 +130,7 @@ def main(argv=None):
         print(row(item, files))
         if a.digest:
             batch.append(digest_text(item))
-            if sum(len(x) for x in batch) > 30000:
+            if sum(len(x) for x in batch) > 60000:
                 flush()
     if a.digest:
         flush()

@@ -46,6 +46,62 @@ The large case sat at the top of that range when every reader started at once an
 
 A full run adds writing both documents and the reviews on top of the figures above. Set a token limit at intake if cost matters; the lead reports the running total after each batch.
 
+## What it looks like
+
+<details>
+<summary>Compatibility at a glance</summary>
+
+| Skill | Claude Code | Claude app | Codex | ChatGPT | Other agents |
+| --- | --- | --- | --- | --- | --- |
+| legal-package | ✔ | ◐ | ✔ | ◐ | ✔ |
+
+</details>
+
+The example below is a short sample of the skill's output. It uses one invented business, **Hartwell Bakery**. The contracts, dates and findings are made up. The skill sends, posts and shares nothing; the package is a draft for you and your lawyer.
+
+<details>
+<summary><code>legal-package</code>: a five-column register a lawyer can read in one pass</summary>
+
+[![Claude: Code full, app partial](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%97%90-brightgreen)](../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT partial](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%97%90-brightgreen)](../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../README.md#compatibility)
+
+> **Limits.** Claude app and ChatGPT: Works from files you upload and runs the stages in order, with no helper agents. It cannot open your tracker, code or live site, so those facts are labelled reported, and the helper scripts need a local machine.
+
+**Use it when:** You have a lawyer consult, a launch, or a partner or funding review coming, and your legal questions are spread over old notes, contracts and a task list.
+
+**Try:** `Build a legal package from the Hartwell Bakery folder for Thursday's lawyer consult.`
+
+**Skip it when:** You need a policy drafted or reviewed. Use `legal-docs` in the hardening pack.
+
+Example output, invented data (fictional business). This is AI preparation, not legal advice.
+
+```text
+COUNSEL BRIEF: Hartwell Bakery            Status as of 2026-12-02 · confidential
+
+Q3  URGENT  Flour supply contract renews itself
+Open sub-questions   Is written notice by email valid? Can we renegotiate price first?
+Decisions we made    None recorded. (NOT FOUND)
+Live or not live     Contract in force; renews for 2 years unless notice is given
+                     60 days before the term ends, about December 30, 2026.
+                     (SEEN in the signed contract, checked 2026-12-02)
+Issues and status    Task 9 "review flour contract": open
+
+Q5  SOON    Allergen wording on labels and website
+Open sub-questions   Which wording does the law require for our kitchen?
+Decisions we made    Two decisions disagree. Owner, Sept 2: "May contain nuts".
+                     Co-owner, Nov 18: "Made in a kitchen that handles nuts".
+                     The owners pick.
+Live or not live     NOT LIVE: the website has no allergen notice. Task 14 is
+                     ticked done with no proof.
+Issues and status    Task 14: marked done, no evidence
+
+Stale in the September summary
+- "Online ordering is not live yet" -> launched October 12 (page text seen)
+- "Nothing signed with the delivery service" -> agreement signed October 20
+Removed before sharing: the owner's home address (1 place)
+```
+
+</details>
+
 ## Related
 
 The `legal-docs` skill in [`hardening`](../hardening) drafts or reviews policies. This pack prepares the package a lawyer reviews.
