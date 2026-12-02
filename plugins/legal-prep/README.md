@@ -34,17 +34,21 @@ Intake and questions to the owner, a facts sheet, one reading pass over chunks o
 
 ## What a run costs
 
-Measured on test runs on December 2, 2026. Tokens are the total across the lead and its helpers. Your figures depend on the model, the size of the material and how much of the tracker and code a run has to open, so treat these as a guide.
+Measured on test runs on December 2, 2026. Tokens are the total across the lead and its helpers. Your figures depend on the model, the size of the material and how much of the tracker and code a run opens, so treat these as a guide.
 
-| Case | Material | Stages run | Time | Tokens |
+**The main fact: every helper agent costs about 100,000 tokens before it reads anything.** Cost follows the number of helpers, not the amount of text. Even the lead alone, reading a few documents, used about 170,000 tokens. A token limit below about 300,000 is not reachable with this skill; plan on 100,000 tokens per helper you allow, plus the lead.
+
+| Case | Helpers | Time | Tokens | Found (of 17 known facts) |
 | --- | --- | --- | --- | --- |
-| Small, no tracker | 7 short files (a made-up bakery) | Facts, reading, contract and privacy checks | About 8 minutes | About 300,000 to 420,000 |
-| Review only | One finished counsel brief | Fact-check, privacy scan, one cold review | About 4 minutes | About 170,000 |
-| Large, with tracker and code | 7 documents (about 170,000 characters), 51 tracker items named, live site, deploy list, code | Facts, reading, fix checks; no writing | 13 to 25 minutes | 350,000 to 1,600,000 |
+| Small, no tracker: 7 short files (a made-up bakery) | 3 | About 8 minutes | About 300,000 | 9 of 9 |
+| Review of one finished brief (planted errors) | 0 | About 4 minutes | About 170,000 | 5 of 5 |
+| Large, with tracker and code: 7 documents (about 170,000 characters), 51 tracker items named, live site, deploy list, code. Many helpers | 11 to 14 | 13 to 25 minutes | 1,300,000 to 1,600,000 | 14 to 15 |
+| Same large case, few helpers: the lead reads all 11 chunks itself, one helper for the site and tracker | 1 | About 9 minutes | About 470,000 | 9 |
+| A 33-file software repository (open-source tool), 400 tracker items, with reviews | 14 | About 14 minutes | About 2,000,000 | Not scored (no answer key) |
 
-The large case sat at the top of that range when every reader started at once and each one re-checked the tracker. Measured since: every helper agent costs about 100,000 tokens before it reads anything, so the skill now uses as few helpers as the work needs: none for the readers when the old documents are under 100,000 characters, otherwise one per 100,000 characters (at most four), plus one facts-checker, one fix-confirmer and one cold reviewer. It stops to ask when a run passes the owner's token limit. Those changes have not yet been measured on the large case.
+**The trade-off.** On the large case, cutting helpers cut the cost by about two thirds and the time by about half, and also dropped the facts found from 14 or 15 to 9. The lead, reading everything itself, skipped the items the old documents did not name and missed several status changes. A cheap run is a shallow run. The skill therefore offers the extra checks to you with their cost, and the package lists every check that did not run.
 
-A full run adds writing both documents and the reviews on top of the figures above. Set a token limit at intake if cost matters; the lead reports the running total after each batch.
+Writing both documents and any optional check (fix-confirmer, cold review, specialists, general-counsel ranking) add about 100,000 tokens each on top of these figures. Set a token limit at intake; the lead reports the running total after each batch of helpers.
 
 ## What it looks like
 
