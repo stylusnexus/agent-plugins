@@ -444,3 +444,25 @@ class PackageFiles(unittest.TestCase):
         build_package.main([str(p), str(Path(d) / "o")])
         self.assertEqual(list(Path(d).rglob("*.pdf")), [])
         self.assertTrue(list(Path(d).rglob("02 Founders Summary.docx")))
+
+
+class HartwellSample(unittest.TestCase):
+    SAMPLE = Path(__file__).resolve().parents[2] / "samples" / "hartwell-bakery"
+
+    def test_shipped_package_matches_a_fresh_build_of_the_data_file(self):
+        import build_package
+        d = tempfile.mkdtemp()
+        build_docs.warnings.clear()
+        self.assertEqual(build_package.main([str(self.SAMPLE / "hartwell-bakery.json"), d]), 0)
+        fresh = json.loads(next(Path(d).glob("Counsel Package *")).joinpath("manifest.json").read_text())
+        shipped = json.loads((self.SAMPLE / "package" / "manifest.json").read_text())
+        strip = lambda m: {f["name"]: f["words"] for f in m["files"] if f["no"] != "00"}  # the cover also says whether the gate ran
+        self.assertEqual(strip(fresh), strip(shipped))
+        warns = [w for w in build_docs.warnings if "gate not run" not in w]
+        self.assertEqual(warns, [])
+
+    def test_sample_holds_no_pdf_and_no_real_business_terms(self):
+        self.assertEqual(list(self.SAMPLE.rglob("*.pdf")), [])
+        text = (self.SAMPLE / "hartwell-bakery.json").read_text().lower()
+        for word in ("critforge", "stylus"):
+            self.assertNotIn(word, text)

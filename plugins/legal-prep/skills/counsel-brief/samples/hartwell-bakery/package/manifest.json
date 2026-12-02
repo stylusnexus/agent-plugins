@@ -1,0 +1,112 @@
+{
+  "business": "Hartwell Bakery",
+  "prepared": "2026-12-02",
+  "gate": "passed on 2026-12-02",
+  "files": [
+    {
+      "no": "00",
+      "name": "00 Cover and Index.docx",
+      "tier": 1,
+      "words": 372,
+      "read": 5,
+      "label": "FACT",
+      "job": "This page"
+    },
+    {
+      "no": "01",
+      "name": "01 Counsel Brief.docx",
+      "formats": [
+        "docx"
+      ],
+      "tier": 1,
+      "words": 530,
+      "read": 5,
+      "label": "FACT, OWNER SAYS",
+      "job": "Questions by topic; ASK TODAY rows first"
+    },
+    {
+      "no": "02",
+      "name": "02 Founders Summary.docx",
+      "formats": [
+        "docx"
+      ],
+      "tier": 1,
+      "words": 244,
+      "read": 5,
+      "label": "OWNER SAYS",
+      "job": "Plain-words page: what the owners were told"
+    },
+    {
+      "no": "03",
+      "name": "03 Full Questions.docx",
+      "formats": [
+        "docx"
+      ],
+      "tier": 2,
+      "words": 272,
+      "read": 5,
+      "label": "FACT, OWNER SAYS",
+      "job": "Full wording and background"
+    },
+    {
+      "no": "04",
+      "name": "04 Suggested Drafts.docx",
+      "formats": [
+        "docx"
+      ],
+      "tier": 2,
+      "words": 117,
+      "read": 5,
+      "label": "AI DRAFT",
+      "job": "Wording to mark up"
+    },
+    {
+      "no": "05",
+      "name": "05 Status Update.docx",
+      "formats": [
+        "docx"
+      ],
+      "tier": 2,
+      "words": 108,
+      "read": 5,
+      "label": "FACT",
+      "job": "Tracker status; what is live"
+    },
+    {
+      "no": "06",
+      "name": "06 Partner Summary.docx",
+      "formats": [
+        "docx"
+      ],
+      "tier": 2,
+      "words": 106,
+      "read": 5,
+      "label": "AI RESEARCH",
+      "job": "Plain guide by topic"
+    },
+    {
+      "no": "07",
+      "name": "07 Sources and Checks Log.docx",
+      "formats": [
+        "docx"
+      ],
+      "tier": 2,
+      "words": 120,
+      "read": 5,
+      "label": "FACT",
+      "job": "Checks that ran and did not run"
+    },
+    {
+      "no": "08",
+      "name": "08 Research - Auto-renewal.docx",
+      "formats": [
+        "docx"
+      ],
+      "tier": 2,
+      "words": 167,
+      "read": 5,
+      "label": "AI RESEARCH",
+      "job": "Sourced notes, one topic"
+    }
+  ]
+}

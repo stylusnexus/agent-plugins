@@ -143,7 +143,8 @@ def build_research(data, folder, ctx):
         body = bd.para(bd.run("Topic: {}  |  questions: {}  |  verdict: {}".format(topic, ", ".join(r.get("question_ids", [])) or "none", r.get("verdict", "Not found.")), bold=True))
         body += bd.para(bd.run("Checked: {}".format(r.get("checked", "Not found.")), size=9))
         f = r.get("file")
-        text = Path(f).read_text(encoding="utf-8") if f and Path(f).is_file() else None
+        fp = (Path(data.get("_dir", ".")) / f) if f else None
+        text = fp.read_text(encoding="utf-8") if fp and fp.is_file() else None
         if text is None:
             bd.warnings.append("research {}: note file {!r} not found, wrote 'Not found.'".format(letter, f))
             body += bd.para(bd.run("Not found."))
@@ -284,6 +285,7 @@ def main(argv=None):
         print(__doc__)
         return 2
     data = json.loads(Path(argv[0]).read_text(encoding="utf-8"))
+    data["_dir"] = str(Path(argv[0]).resolve().parent)  # research note paths in the data file are relative to it
     ctx = ctx_of(data)
     safe_biz = re.sub(r"[^A-Za-z0-9 &.-]", "", ctx["biz"]).strip() or "Business"
     folder = Path(argv[1]) / "Counsel Package {} {}".format(safe_biz, ctx["date"])

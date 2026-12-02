@@ -253,7 +253,7 @@ def build_brief(data, out):
     if co:
         for label, key in (("Lawyer", "lawyer"), ("Meeting", "meeting"), ("Matter", "matter"), ("Owners want", "outcome")):
             v = co.get(key) or "Not found."
-            b += para(run(label + ": ", bold=True) + run(", ".join(v) if isinstance(v, list) else str(v)), space_after=20)
+            b += para(run(label + ": ", bold=True) + run("; ".join(v) if isinstance(v, list) else str(v)), space_after=20)
     b += para(run("Read first"), "Heading2")
     b += para(run("1. Top questions (ASK TODAY: {})".format(len(top))), "Heading3")
     for q in top[:7]:
@@ -269,8 +269,8 @@ def build_brief(data, out):
     if not ch:
         b += bullet("None.")
     b += para(run("3. Could not verify"), "Heading3")
-    b += bullet("NOT FOUND: {} cells".format(nv.get("not_found", 0)))
-    b += bullet("REPORTED only (not tested by us): {} cells".format(nv.get("reported", 0)))
+    b += bullet("NOT FOUND: {} cell(s)".format(nv.get("not_found", 0)))
+    b += bullet("REPORTED only (not tested by us): {} cell(s)".format(nv.get("reported", 0)))
     b += bullet("Checks not run: {}. See the next section.".format(nv.get("checks_not_run", "see block")))
     b += para(run("Consult agenda: ASK TODAY {} | IF TIME {} | BY EMAIL {}. Priority tags are the assistant's sorting, not legal advice; change them freely.".format(c["ASK TODAY"], c["IF TIME"], c["BY EMAIL"]), bold=True))
     b += para(run("Checks that ran and did not run"), "Heading2")
@@ -348,11 +348,12 @@ def build_founders(data, out, html_page=False):
     biz = need(data, "business", "Not found.", "data")
     nxt, dec, off = founders_parts(data)
     c = counts(data)
+    consult = data.get("consult") or (data.get("counsel") or {}).get("meeting") or "date not given"
     b = para(run("FOUNDERS SUMMARY - {}".format(biz)), "Title")
     b += para(run("Prepared {}. Private, for the owners only. This helps you get ready for your lawyer. It is not legal advice.".format(d), italic=True))
     b += para(run("What this is"), "Heading2")
     b += para(run("The same facts your lawyer gets, in plain words. Meeting: {}. To ask on the call: {}. If time allows: {}. To send by email: {}.".format(
-        data.get("consult") or "date not given", c["ASK TODAY"], c["IF TIME"], c["BY EMAIL"])))
+        consult, c["ASK TODAY"], c["IF TIME"], c["BY EMAIL"])))
     bring = (data.get("counsel") or {}).get("bring") or []
     for title, items in (("Do this next", nxt), ("Decisions only you can make", dec), ("What looks off", off), ("Bring to the meeting", bring)):
         b += para(run(title), "Heading2")
@@ -379,7 +380,7 @@ def build_founders(data, out, html_page=False):
             "<h1>Founders Summary - {}</h1>".format(hesc(biz)),
             "<p class=\"note\">Prepared {}. Private, for the owners only. This helps you get ready for your lawyer. It is not legal advice.</p>".format(hesc(d)),
             "<h2>What this is</h2><p>The same facts your lawyer gets, in plain words. Meeting: {}. To ask on the call: {}. If time allows: {}. To send by email: {}.</p>".format(
-                hesc(str(data.get("consult") or "date not given")), c["ASK TODAY"], c["IF TIME"], c["BY EMAIL"])]
+                hesc(str(consult)), c["ASK TODAY"], c["IF TIME"], c["BY EMAIL"])]
     bring = (data.get("counsel") or {}).get("bring") or []
     for title, items, tag in (("Do this next", nxt, "ol"), ("Decisions only you can make", dec, "ul"), ("What looks off", off, "ul"), ("Bring to the meeting", bring, "ul")):
         html.append("<h2>{}</h2>".format(title))

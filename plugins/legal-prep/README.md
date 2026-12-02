@@ -76,12 +76,119 @@ Counsel Package <business> <date>/
 
 **Tier 1 is built first, tier 2 after.** The briefs are built, then the checks gate runs, then the full-detail files, and the cover last because it reads the other files' sizes. If the gate fails, the briefs exist but nothing else is built. Read 00, 01 and 02 first (about half an hour). Everything else is reference.
 
-| File | Reader | What is in it |
+### Expected output
+
+The excerpts below come from a real build with invented data (the fictional Hartwell Bakery). Your files will carry your business's facts; the layout is the same. Each one is AI preparation, not legal advice.
+
+**Try the sample.** The whole built package ships with the skill: [`samples/hartwell-bakery/package/`](skills/counsel-brief/samples/hartwell-bakery/package) holds the nine Word files to open, and [`hartwell-bakery.json`](skills/counsel-brief/samples/hartwell-bakery/hartwell-bakery.json) is the one data file they were built from. The tests rebuild it, so it always matches the scripts.
+
+**00 Cover and Index.** One page for counsel.
+
+```text
+HARTWELL BAKERY: COUNSEL PACKAGE, prepared 2026-12-02
+CONFIDENTIAL: for the company's lawyer and the owners only. Preparation, not legal advice.
+
+Conflict check  Parties: Hartwell Bakery; supplier Plains Mill Co.; delivery service Quick Route
+Lawyer          Alex Smith, Smith & Jones LLP
+Contact         asmith@example.com, 555-0134
+Meeting         Thu 2026-12-10, 10:00 CT, video call
+Matter          Supplier contract and allergen wording
+Scope           One-hour consult
+Budget          [OWNER SAYS] Up to one hour, then decide
+Owners want     [OWNER SAYS] Know if the flour contract auto-renews; Fix the allergen wording; A cost range
+Owners bring    Signed flour contract; Delivery agreement; Last three label proofs
+
+Privilege marking
+[AI DRAFT] Wording for counsel to accept or reject: "Confidential. Prepared by the company to
+get legal advice from its lawyer. Whether any privilege applies is for counsel to decide."
+
+What is attached, in reading order
+File                          Tier  Read   Label             Job
+00 Cover and Index.docx       1     5 min  FACT              This page
+01 Counsel Brief.docx         1     5 min  FACT, OWNER SAYS  Questions by topic; ASK TODAY rows first
+02 Founders Summary.docx      1     5 min  OWNER SAYS        Plain-words page: what the owners were told
+03 Full Questions.docx        2     5 min  FACT, OWNER SAYS  Full wording and background
+...
+```
+
+**01 Counsel Brief.** Page 1 is the front sheet:
+
+```text
+Hartwell Bakery   Consult: Thu 2026-12-10, 10:00 CT, video call   Prepared: 2026-12-02
+Lawyer: Alex Smith, Smith & Jones LLP
+Matter: Supplier contract and allergen wording
+Owners want: Know if the flour contract auto-renews; Fix the allergen wording; A cost range
+
+READ FIRST
+1. Top questions (ASK TODAY: 1)
+   Q3  Does the flour supply contract renew itself, and by when must we give notice?
+2. Changed since the old documents (2; see Stale statements)
+   R1  Online ordering is live (launched Oct 12)
+   R2  Delivery service agreement signed Oct 20
+3. Could not verify
+   NOT FOUND: 2 cell(s)    REPORTED only (not tested by us): 1 cell(s)    Checks not run: 1
+
+Consult agenda: ASK TODAY 1 | IF TIME 1 | BY EMAIL 1.
+```
+
+After the front sheet, each question is a row in the five-column register:
+
+```text
+Question                      Open sub-questions   Decisions we made   Live or not live        Issues and status
+Q3 | URGENT | ASK TODAY |      Is written notice     None recorded.      SEEN LIVE               #9 OPEN
+[FACT]                         by email valid?                          2026-12-02 | signed     (review flour contract)
+Does the flour supply          Can we renegotiate                       contract, clause 4
+contract renew itself...?      price first?                             Renews for 2 years unless
+                                                                        notice is given 60 days
+                                                                        before the term ends.
+```
+
+**02 Founders Summary.** One portrait page in plain words:
+
+```text
+FOUNDERS SUMMARY - Hartwell Bakery
+Prepared 2026-12-02. Private, for the owners only. This helps you get ready for your lawyer.
+It is not legal advice.
+
+What this is
+The same facts your lawyer gets, in plain words. Meeting: Thu 2026-12-10, 10:00 CT, video call.
+To ask on the call: 1. If time allows: 1. To send by email: 1.
+
+Do this next
+1. Find the signed flour contract and bring it (Owner, by Dec 9)
+2. Send counsel the signed delivery agreement (Co-owner, by Dec 8)
+
+Decisions only you can make
+- Which allergen wording do we use until the lawyer replies?
+
+What looks off
+- Task 14 is ticked done, but the website has no allergen notice
+
+Bring to the meeting
+- Signed flour contract  - Delivery agreement  - Last three label proofs
+```
+
+**03 to 08 and up.** Every full-detail file opens with the same three lines: its dominant label and what it means, one line with the business, matter, date and lawyer, and the not-legal-advice line.
+
+```text
+[FACT] checked by a person or script, with date and method
+Hartwell Bakery | Supplier contract and allergen wording | 2026-12-02 | Alex Smith
+Preparation, not legal advice. Every legal reading is a question for counsel.
+```
+
+### What each document contains
+
+| File | Reader | Sections, in order |
 | --- | --- | --- |
-| 00 Cover and Index | Counsel | Conflict-check line, lawyer, contact, meeting, matter, scope, budget (the owner's statement), what the owners want, what they bring. A draft privilege legend for counsel to accept or reject. A table of every file with tier, read time and label. |
-| 01 Counsel Brief | Counsel | Landscape. Page 1 has a counsel strip, the top ASK TODAY questions, what changed since the old documents, and what could not be verified. Then the checks that ran and did not run, the register by topic (five columns), a three-row coverage strip, a redline table of stale statements, and a live snapshot. |
-| 02 Founders Summary | Owners, and counsel | One portrait page: what this is, do this next (at most five), decisions only the owners can make, what looks off, what to bring, and the plain-word labels. Counsel sees what the owners were told. |
-| 03 to 07, then 08 and up | Counsel | Full wording, drafts, research, status, partner guide, and the log of checks. Research notes and one paragraph per topic in the partner guide are written by an agent; the rest is generated from the same data as the briefs, so counts and labels agree. |
+| 00 Cover and Index | Counsel | Title and confidentiality line. Counsel details table (conflict check first, because a firm needs it earliest). Draft privilege legend for counsel to accept or reject. Index of every file with tier, read time, label and job. Start line ("read 00, 01, 02 first"). The four labels explained. Whether the checks gate passed. |
+| 01 Counsel Brief | Counsel | Front sheet: counsel strip, top ASK TODAY questions (at most seven), what changed since the old documents, what could not be verified, consult agenda counts. Then: checks that ran and did not run (pasted from `run_state.py report`), the register (one table per topic, five columns, ASK TODAY rows first), coverage of the standard topics (raised, checked free, not raised), stale statements as a redline table, live snapshot, not found or not verified. |
+| 02 Founders Summary | Owners, and counsel | What this is, do this next (at most five), decisions only the owners can make, what looks off, bring to the meeting, and the plain-word labels explained once. Same Q numbers as the brief. |
+| 03 Full Questions | Counsel | One section per question: question and label, priority and plan, background, open sub-questions, decisions made, update notes, live or not live (label, date, source), linked issues. |
+| 04 Suggested Drafts | Counsel | Each draft with its question, status (DRAFT, APPROVED or PUBLISHED), the wording and its source. Then the same redline table as the brief. Every draft is `[AI DRAFT]` until counsel marks it approved. |
+| 05 Status Update | Counsel | One table: question, live label, check date, linked issues and their state. Generated, so it cannot disagree with the brief. |
+| 06 Partner Summary | A second reader at the firm | One section per topic: question count, one plain paragraph (written by an agent), and the questions in that topic with their plan. |
+| 07 Sources and Checks Log | Counsel | Checks that ran and did not run, counts of what could not be verified, the standard-topics table, the not-found list, the reading log. Generated. |
+| 08 and up, Research | Counsel | One file per topic: topic, linked questions, verdict, check date, the agent's note, and a source list. The note text is written by an agent; the banner and sources are added by the script. |
 
 **Every row is labeled with where it came from.** Four words, in brackets: `[FACT]` (checked, with date and method), `[OWNER SAYS]` (told to us, not checked), `[AI RESEARCH]` (a sourced reading by an AI, not a lawyer's), `[AI DRAFT]` (suggested wording, not approved until marked APPROVED). The six live labels map into them: SEEN LIVE, DEPLOYED, CODE SHOWS and NOT LIVE count as FACT; REPORTED counts as OWNER SAYS; NOT FOUND stays its own word. A tint sits behind the word, but the word carries the meaning, so black-and-white prints still read.
 
