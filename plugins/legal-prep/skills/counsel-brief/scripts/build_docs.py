@@ -36,9 +36,26 @@ PLAIN_LIVE = {"SEEN LIVE": ("Seen live", "someone looked at the real product and
 # fill colors are a tint; every marker also carries a word, so black-and-white prints still read
 FILL = {"URGENT": "F4D6D2", "SOON": "FBEBC8", "CAN WAIT": "DDEBDD"}
 HEAD_FILL = "1F2A44"
+PROV = ("FACT", "OWNER SAYS", "AI RESEARCH", "AI DRAFT")
+PROV_FILL = {"FACT": "DCE6F1", "OWNER SAYS": "FFF2CC", "AI RESEARCH": "E4DFEC", "AI DRAFT": "FCE4D6"}
+LIVE_TO_PROV = {"SEEN LIVE": "FACT", "DEPLOYED, NOT EXERCISED": "FACT", "CODE SHOWS": "FACT", "NOT LIVE": "FACT", "REPORTED": "OWNER SAYS"}
 NOT_ADVICE = "Preparation, not legal advice. Every legal reading is a question for counsel."
 
 warnings = []
+
+
+def prov_of(item, where, fallback=None):
+    """Return one of the four provenance words for a row, or None. Warns when a row has none."""
+    s = (item.get("source_type") or "").upper().strip()
+    if s in PROV:
+        return s
+    if s:
+        warnings.append("{}: source_type {!r} is not one of {}; left unlabeled".format(where, s, ", ".join(PROV)))
+        return None
+    if fallback in LIVE_TO_PROV:
+        return LIVE_TO_PROV[fallback]
+    warnings.append("{}: no source_type (use one of {})".format(where, ", ".join(PROV)))
+    return None
 
 
 def need(d, key, default, where):
@@ -58,12 +75,12 @@ def run(text, bold=False, italic=False, strike=False, underline=False, color=Non
         pr += "<w:i/>"
     if strike:
         pr += "<w:strike/>"
-    if underline:
-        pr += '<w:u w:val="single"/>'
     if color:
         pr += '<w:color w:val="{}"/>'.format(color)
     if size:
         pr += '<w:sz w:val="{0}"/><w:szCs w:val="{0}"/>'.format(int(size * 2))
+    if underline:
+        pr += '<w:u w:val="single"/>'
     return '<w:r>{}<w:t xml:space="preserve">{}</w:t></w:r>'.format("<w:rPr>%s</w:rPr>" % pr if pr else "", xesc(text))
 
 
@@ -109,13 +126,13 @@ def table(headers, rows, widths, fills=None):
     for i, r in enumerate(rows):
         x += '<w:tr><w:trPr><w:cantSplit/></w:trPr>{}</w:tr>'.format(
             "".join(cell(c, w, fills.get((i, j))) for j, (c, w) in enumerate(zip(r, widths))))
-    return x + "</w:tbl>" + para("", space_after=60)
+    return x + "</w:tbl>" + para('<w:r><w:rPr><w:sz w:val="8"/><w:szCs w:val="8"/></w:rPr></w:r>', space_after=0)
 
 
 STYLES = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
 <w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-US"/></w:rPr></w:rPrDefault>
-<w:pPrDefault><w:pPr><w:spacing w:after="100" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>
+<w:pPrDefault><w:pPr><w:spacing w:after="80" w:line="252" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>
 <w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>
 <w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:spacing w:after="80"/></w:pPr><w:rPr><w:b/><w:color w:val="1F2A44"/><w:sz w:val="44"/><w:szCs w:val="44"/></w:rPr></w:style>
 <w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="240" w:after="100"/><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:b/><w:color w:val="1F2A44"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr></w:style>
@@ -214,7 +231,8 @@ def issues_cell(q):
 
 
 def question_cell(q):
-    head = " | ".join(x for x in (q.get("id", "Q?"), q.get("tag"), q.get("plan")) if x)
+    pv = prov_of(q, q.get("id", "?"), (q.get("live") or {}).get("label"))
+    head = " | ".join(x for x in (q.get("id", "Q?"), q.get("tag"), q.get("plan"), "[{}]".format(pv) if pv else None) if x)
     return [("raw", run(head, bold=True)), ("raw", run(need(q, "question", "Not found.", q.get("id", "?")), bold=True))]
 
 
@@ -227,9 +245,15 @@ def build_brief(data, out):
     top = [q for q in qs if q.get("plan") == "ASK TODAY"]
     nv = data.get("not_verified") or {}
     b = para(run("COUNSEL BRIEF - Issue Register"), "Title")
-    b += para(run("{}   Consult: {}   Prepared: {}".format(biz, data.get("consult") or "date not given", d), bold=True))
+    co = data.get("counsel") or {}
+    consult = data.get("consult") or co.get("meeting") or "date not given"
+    b += para(run("{}   Consult: {}   Prepared: {}".format(biz, consult, d), bold=True))
     b += para(run("CONFIDENTIAL. For the lawyer and the founders only. " + NOT_ADVICE, italic=True))
     b += para(run("Sells into: {}.".format(data.get("jurisdictions") or "jurisdiction not given")))
+    if co:
+        for label, key in (("Lawyer", "lawyer"), ("Meeting", "meeting"), ("Matter", "matter"), ("Owners want", "outcome")):
+            v = co.get(key) or "Not found."
+            b += para(run(label + ": ", bold=True) + run(", ".join(v) if isinstance(v, list) else str(v)), space_after=20)
     b += para(run("Read first"), "Heading2")
     b += para(run("1. Top questions (ASK TODAY: {})".format(len(top))), "Heading3")
     for q in top[:7]:
@@ -265,6 +289,9 @@ def build_brief(data, out):
         for q in (x for x in qs if (x.get("topic") or "Other") == t):
             if q.get("tag") in FILL:
                 fills[(len(rows), 0)] = FILL[q["tag"]]
+            pv = prov_of(q, q.get("id", "?"), (q.get("live") or {}).get("label"))
+            if pv:
+                fills[(len(rows), 3)] = PROV_FILL[pv]
             rows.append([question_cell(q), lines(q.get("sub_questions"), "None."), lines(q.get("decisions"), "None recorded."),
                          live_cell(q), issues_cell(q)])
         b += para(run(t), "Heading3") + table(heads, rows, widths, fills)
@@ -282,7 +309,7 @@ def build_brief(data, out):
         rows.append([r.get("id", "R?"), r.get("where", "Not found."),
                      ("raw", run("OLD: ", bold=True) + run(r.get("old", ""), strike=True, color="8A1C14")),
                      ("raw", run("NEW: ", bold=True) + run(r.get("new", ""), underline=True, color="0B5D2A")),
-                     "{} ({})".format(r.get("source", "no source"), r.get("date", "no date")), "Accept / Reject"])
+                     "{}{} ({})".format("[{}] ".format(rp) if (rp := prov_of(r, r.get("id", "R?"))) else "", r.get("source", "no source"), r.get("date", "no date")), "Accept / Reject"])
     if rows:
         b += table(["ID", "Where", "Old wording", "New wording", "Source and date", "Counsel"], rows, [700, 2000, 4300, 4300, 2300, 1100])
     else:
@@ -326,7 +353,8 @@ def build_founders(data, out):
     b += para(run("What this is"), "Heading2")
     b += para(run("The same facts your lawyer gets, in plain words. Meeting: {}. To ask on the call: {}. If time allows: {}. To send by email: {}.".format(
         data.get("consult") or "date not given", c["ASK TODAY"], c["IF TIME"], c["BY EMAIL"])))
-    for title, items in (("Do this next", nxt), ("Decisions only you can make", dec), ("What looks off", off)):
+    bring = (data.get("counsel") or {}).get("bring") or []
+    for title, items in (("Do this next", nxt), ("Decisions only you can make", dec), ("What looks off", off), ("Bring to the meeting", bring)):
         b += para(run(title), "Heading2")
         if items:
             for i, x in enumerate(items, 1):
@@ -350,7 +378,8 @@ def build_founders(data, out):
             "<p class=\"note\">Prepared {}. Private, for the owners only. This helps you get ready for your lawyer. It is not legal advice.</p>".format(hesc(d)),
             "<h2>What this is</h2><p>The same facts your lawyer gets, in plain words. Meeting: {}. To ask on the call: {}. If time allows: {}. To send by email: {}.</p>".format(
                 hesc(str(data.get("consult") or "date not given")), c["ASK TODAY"], c["IF TIME"], c["BY EMAIL"])]
-    for title, items, tag in (("Do this next", nxt, "ol"), ("Decisions only you can make", dec, "ul"), ("What looks off", off, "ul")):
+    bring = (data.get("counsel") or {}).get("bring") or []
+    for title, items, tag in (("Do this next", nxt, "ol"), ("Decisions only you can make", dec, "ul"), ("What looks off", off, "ul"), ("Bring to the meeting", bring, "ul")):
         html.append("<h2>{}</h2>".format(title))
         html.append("<{0}>{1}</{0}>".format(tag, "".join("<li>{}</li>".format(hesc(item_text(x))) for x in items)) if items else "<p>None.</p>")
     html.append("<h2>Words used here</h2><ul>" + "".join("<li><b>{}</b> = {}</li>".format(hesc(PLAIN_PLAN[k]), hesc(m)) for k, m in (
@@ -372,7 +401,7 @@ def main(argv=None):
     made = [build_brief(data, out)] + list(build_founders(data, out))
     for m in made:
         print("wrote", out / m)
-    for w in warnings:
+    for w in dict.fromkeys(warnings):
         print("WARNING:", w)
     return 0
 

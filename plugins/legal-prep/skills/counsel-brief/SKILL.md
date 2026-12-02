@@ -95,20 +95,39 @@ Keep at least one finished package as a known-answer test: a list of facts the s
 
 ## Output
 
-Write the rows once, as one JSON file, then run `python3 ${CLAUDE_SKILL_DIR}/scripts/build_docs.py DATA.json OUTDIR`. It writes three files from the same data, so a count or label never differs between them:
+The package is built in two tiers. Tier 1 is the two briefs, built first. Tier 2 is the full-detail files, built only after the checks gate passes. The cover comes last, because it reads the other files' sizes.
 
-- `Counsel Brief - Issue Register <date>.docx`: landscape Word file for the lawyer.
-- `Founders Summary <date>.docx` and `.html`: one portrait page for the owners. Print the HTML to PDF to share it on a phone.
+Write the rows once, as one JSON file, then run `python3 ${CLAUDE_SKILL_DIR}/scripts/build_package.py DATA.json OUTDIR --work WORKFOLDER`. It makes one folder, `Counsel Package <business> <date>`, with a `manifest.json`:
 
-JSON fields: `business`, `consult`, `prepared`, `jurisdictions`; `questions` (each with `id`, `topic`, `tag` URGENT, SOON or CAN WAIT, `plan` ASK TODAY, IF TIME or BY EMAIL, `question`, `sub_questions` (a list), `decisions`, `live` with `label` from the six above plus `checked`, `source`, `text`, and `issues` as `{n, state, note}`); `changed` (`id`, `text`); `not_verified` (`not_found`, `reported`, `checks_not_run` as counts); `checks_block` (the `run_state.py report` lines, pasted as is); `coverage` (`raised`, `checked`, `not_raised`, as topic names); `redline` (`id`, `where`, `old`, `new`, `source`, `date`); `snapshot`; `not_found_list`; `founders` (`do_next`, `decisions`, `looks_off`, each item text or `{text, who, by}`). Leave a field out and the script writes "None." or "Not found." and prints a warning. Fix every warning before handing over.
+| File | Tier | What it is |
+| --- | --- | --- |
+| 00 Cover and Index | 1 | One page: counsel details, conflict-check line, privilege-wording draft, what is attached with read times, the four labels explained. Built last. |
+| 01 Counsel Brief | 1 | Landscape. Page 1 front sheet (counsel strip, top questions, what changed, what could not be verified), checks block, register by topic, coverage strip, stale-statement redline table, live snapshot. |
+| 02 Founders Summary (.docx and .html) | 1 | One portrait page: what this is, do this next, decisions only the owners can make, what looks off, what to bring, the plain-word labels. |
+| 10 Full Questions | 2 | Every question with background, sub-questions, decisions, live status, issues, update notes. |
+| 11 Suggested Drafts | 2 | Replacement wording for counsel to mark up, with the redline table. |
+| 12a, 12b... Research | 2 | One sourced note per topic, wrapped in a banner and header. The note text is written by an agent. |
+| 13 Status Update | 2 | Tracker status and what is live, generated. |
+| 14 Partner Summary | 2 | Plain guide by topic for a second reader. One paragraph per topic is written by an agent. |
+| 15 Sources and Checks Log | 2 | Checks that ran and did not run, not-found list, coverage, reading log, generated. |
 
-Counsel brief order: page-1 front sheet (top questions, what changed, what could not be verified), the checks block, register by topic (five columns, ASK TODAY rows first), coverage strip (three rows, not 30), stale-statement redline table (old struck, new underlined, source and date, Accept or Reject column), live snapshot, not-found list. Priority tags and labels are words first; the tint is extra.
+`build_docs.py` still builds only the two briefs when that is all you need.
 
-Founders summary order: what this is, Do this next (at most five, each starts with a verb and names who and by when), decisions only they can make, what looks off, then the plain-word labels explained once. Same Q numbers as the brief.
+**Labels.** Every row carries one of four words: [FACT] (checked, with date and method), [OWNER SAYS] (told to us, not checked), [AI RESEARCH] (sourced reading by an AI, not a lawyer's reading), [AI DRAFT] (suggested wording, never approved until marked APPROVED). The six live labels map in: SEEN LIVE, DEPLOYED, CODE SHOWS and NOT LIVE count as FACT; REPORTED counts as OWNER SAYS; NOT FOUND stays its own word. Set `source_type` on each question, redline row and draft; a missing one prints a warning.
+
+**Counsel details.** Ask for them in the up-front question batch (step 2) and put them in one `counsel` object: `lawyer`, `contact`, `meeting`, `matter`, `scope`, `budget`, `conflict` (parties, related entities, owners' names for the firm's conflict check), `outcome` (what the owners want, at most three lines), `bring` (documents and logins). Never invent any of them and never suggest a budget: the budget is the owner's statement. The conflict line holds owners' names, which this skill otherwise keeps out of its files; get the owner's yes before filling it. Leave a field out and the cover says "Not found."
+
+**Privilege.** The cover carries a draft legend marked AI DRAFT for counsel to accept or reject. It does not say anything is privileged. Do not edit its wording, and do not decide whether candid admissions or unfixed security findings go to counsel as written: put that to counsel.
+
+Other fields: `business`, `prepared`, `consult`, `jurisdictions`; `questions` (each with `id`, `topic`, `tag` URGENT, SOON or CAN WAIT, `plan` ASK TODAY, IF TIME or BY EMAIL, `question`, `background`, `sub_questions` (a list), `decisions`, `update_notes`, `live` with `label` from the six above plus `checked`, `source`, `text`, and `issues` as `{n, state, note}`); `changed` (`id`, `text`); `not_verified` (`not_found`, `reported`, `checks_not_run` as counts); `checks_block` (the `run_state.py report` lines, pasted as is); `coverage` (`raised`, `checked`, `not_raised`, as topic names); `redline` (`id`, `where`, `old`, `new`, `source`, `date`); `drafts` (`id`, `qid`, `status` DRAFT, APPROVED or PUBLISHED, `text`, `source`); `research` (`file` with the agent's note, `topic`, `question_ids`, `verdict`, `sources`, `checked`); `topic_summaries` (topic to one paragraph); `snapshot`; `not_found_list`; `reading_log`; `founders` (`do_next`, `decisions`, `looks_off`, each item text or `{text, who, by}`). A field left out is written as "None." or "Not found." with a printed warning. Fix every warning before handing over.
+
+Before the package goes anywhere, run `${CLAUDE_SKILL_DIR}/scripts/privacy_scan.py --counsel DATA.json "<package folder>"`. Counsel's contact details are allowed on the cover and brief page 1 and flagged in every other file. A person reads every hit.
+
+Reading order for counsel: 00, then 01 and 02 (about half an hour), then the rest as reference. Page targets: cover 1, brief 6 to 10, founders 1, full questions at most 25, drafts at most 15, each research note at most 6, status 2, partner summary at most 6, log at most 4. Split a file over target by topic instead of trimming it. Cap of 12 files; a small file that supports one question and shares its parent's label goes in as an appendix.
 
 Redline: the table is the default. The skill does not edit the owner's old documents unless they said to in step 2, and tracked changes (real Word insert and delete marks) need a separate script this skill does not have yet; say so if asked.
 
-If Word output fails, write Markdown and tell the owner. Always check the result by rendering to PDF (LibreOffice can convert a .docx file) and looking at it.
+Open the finished Word files in Microsoft Word before sending them: the builder writes the files itself, and Word is stricter than the LibreOffice check this skill runs. If Word shows a repair message, say so and send the PDF instead. Always check the result by rendering to PDF (LibreOffice can convert a .docx file) and looking at it.
 
 ## Pass / fail
 

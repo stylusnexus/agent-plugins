@@ -372,3 +372,50 @@ class BuildDocs(unittest.TestCase):
     def test_ask_today_rows_sort_first(self):
         qs = sorted(self.DATA["questions"], key=build_docs.order_key)
         self.assertEqual([q["id"] for q in qs], ["Q1", "Q2"])
+
+
+class WordOrder(unittest.TestCase):
+    """Word rejects some files that LibreOffice opens; check the tag order it is strict about."""
+    RPR = ["rFonts", "b", "bCs", "i", "iCs", "strike", "color", "sz", "szCs", "u"]
+    PPR = ["pStyle", "keepNext", "spacing", "ind", "jc"]
+
+    def test_run_and_paragraph_properties_follow_schema_order(self):
+        import re
+        import zipfile
+        d = tempfile.mkdtemp()
+        p = Path(d) / "d.json"
+        p.write_text(json.dumps(BuildDocs.DATA))
+        build_docs.main([str(p), str(Path(d) / "o")])
+        for f in Path(d, "o").glob("*.docx"):
+            with zipfile.ZipFile(f) as z:
+                xml = z.read("word/document.xml").decode()
+            for block in re.findall(r"<w:rPr>(.*?)</w:rPr>", xml):
+                tags = [t for t in re.findall(r"<w:(\w+)", block) if t in self.RPR]
+                self.assertEqual(tags, sorted(tags, key=self.RPR.index), block)
+            for block in re.findall(r"<w:pPr>(.*?)</w:pPr>", xml):
+                tags = [t for t in re.findall(r"<w:(\w+)", block) if t in self.PPR]
+                self.assertEqual(tags, sorted(tags, key=self.PPR.index), block)
+
+
+class CounselPrivacy(unittest.TestCase):
+    def test_counsel_contact_allowed_on_cover_and_flagged_elsewhere(self):
+        d = Path(tempfile.mkdtemp())
+        data = d / "d.json"
+        data.write_text(json.dumps({"counsel": {"lawyer": "Dana Whitlock, Whitlock & Pryor LLP", "contact": "dwhitlock@example.com, 555-014-0134"}}))
+        (d / "00 Cover.md").write_text("Contact dwhitlock@example.com 555-014-0134")
+        (d / "10 Questions.md").write_text("Ask dwhitlock@example.com or owner@bakery.example")
+        res = subprocess.run([sys.executable, str(Path(privacy_scan.__file__)), "--counsel", str(data), str(d / "00 Cover.md"), str(d / "10 Questions.md")],
+                             capture_output=True, text=True)
+        self.assertEqual(res.returncode, 1)
+        self.assertNotIn("00 Cover.md", res.stdout)
+        self.assertIn("10 Questions.md", res.stdout)
+        self.assertEqual(res.stdout.count("| email |"), 2)
+
+    def test_docx_files_are_read(self):
+        d = tempfile.mkdtemp()
+        p = Path(d) / "d.json"
+        p.write_text(json.dumps(BuildDocs.DATA | {"founders": {"do_next": ["Email owner@bakery.example"]}}))
+        build_docs.main([str(p), str(Path(d) / "o")])
+        res = subprocess.run([sys.executable, str(Path(privacy_scan.__file__)), str(Path(d) / "o")], capture_output=True, text=True)
+        self.assertEqual(res.returncode, 1)
+        self.assertIn("email", res.stdout)

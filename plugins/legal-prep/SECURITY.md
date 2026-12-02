@@ -17,8 +17,9 @@ library only. Nothing is installed and nothing is downloaded.
 | `coverage_check.py` | A checkout you name; with `--site`, seven fixed pages of one site | Nothing | None; with `--site` it makes plain `GET` requests to that one host |
 | `thin_chunks.py` | Chunk files and reader output | Nothing | None |
 | `carry_check.py` | Evidence file and result file | Nothing | None |
+| `build_package.py` | One JSON file and the research note files it names | A folder you name, holding Word files, one HTML page and manifest.json | Runs the sibling `run_state.py` to check the gate; no network |
 | `build_docs.py` | One JSON file you name | Three files in the folder you name (two Word files and one HTML page) | None; writes the Word files directly, no macros, no network |
-| `privacy_scan.py` | Your documents | Nothing; it prints matches with the sensitive part masked | None |
+| `privacy_scan.py` | Your documents, including Word files and the data file's counsel block | Nothing; it prints matches with the sensitive part masked | None |
 | `run_state.py` | The work folder | `manifest.json` in the work folder | None |
 | `score_run.py` | A known-answer key and a result | Nothing | None |
 | `gen_codex_agents.py` | The pack's agent files | The pack's `codex-agents/` files | None |

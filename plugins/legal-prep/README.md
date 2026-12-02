@@ -111,10 +111,11 @@ Two kinds of work, kept apart because they cost very differently. **Scripts are 
 | `coverage_check.py` | The standard topics (policies, GDPR, transfers, VAT, EU AI Act, licenses, notices, security contact, unsubscribe links, absolute claims, trial-day mismatches) checked from a checkout and a site; a word found is a lead, a word missing is a finding |
 | `thin_chunks.py` | After a Middle run, lists the chunks the readers found little in, so an upgrade to Full reads only those |
 | `reading_log.py` | Cuts documents into about ten-page chunks and keeps the log; same-named files stay separate |
-| `privacy_scan.py` | Emails, phone numbers, street addresses, keys and tokens, masked in its output |
+| `privacy_scan.py` | Emails, phone numbers, street addresses, keys and tokens, masked in its output; reads Word files; lets counsel's contact details appear only on the cover and brief page 1 |
 | `run_state.py` | The run record: setting used, tokens, which checks ran, which the legal assistant thinks are needed, the gate, and the "checks that did not run" block both documents carry |
 | `carry_check.py` | Fails when a finding the scripts printed is missing from the written result |
 | `build_docs.py` | Builds the counsel brief and the founders summary from one JSON file, so counts and labels match in both |
+| `build_package.py` | Builds the whole package: the two briefs first, then the checks gate, the full-detail files, and a one-page cover with counsel details and read times |
 | `score_run.py` | Scores a run against a known-answer key (for testing the skill itself) |
 
 **Where the files go.** A run keeps its work in one folder: the facts sheet, the reading log, the evidence output, each reader's tables (one file per chunk), the drafts and `manifest.json`. Because nothing is held only in a chat, a check you skipped can be run later against the saved files, and `run_state.py stale` shows whether the inputs changed since.

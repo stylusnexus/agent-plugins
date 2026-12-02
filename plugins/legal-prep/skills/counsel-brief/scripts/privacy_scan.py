@@ -8,7 +8,10 @@ Finds email addresses, phone numbers, street addresses and common key or token f
 Prints one row per hit: file, line, kind and a masked snippet (never the full value).
 --allow names a text file with one string per line (for example the business's public
 support email); a hit containing an allowed string is skipped.
-Exit code 1 when anything is found. Standard library only. A person still reads the hits:
+--counsel names the package data file: the contact details in its "counsel" block (lawyer,
+contact, conflict, meeting) are allowed in files named "00 ..." (cover) and "01 ..." (brief page 1)
+and flagged everywhere else, so owner or counsel details do not leak into the other files.
+Word (.docx) files are read as text. Exit code 1 when anything is found. Standard library only. A person still reads the hits:
 the script cannot judge names or context.
 """
 import argparse
@@ -33,6 +36,28 @@ def mask(s):
     return s[:3] + "..." + s[-2:] if len(s) > 8 else s[:2] + "..."
 
 
+def docx_text(path):
+    import zipfile
+    with zipfile.ZipFile(path) as z:
+        xml = z.read("word/document.xml").decode("utf-8")
+    return "\n".join(re.findall(r"<w:t[^>]*>([^<]*)</w:t>", xml))
+
+
+def counsel_strings(path):
+    """Contact strings from the data file's counsel block: each email, phone and the lawyer's name."""
+    import json
+    co = json.loads(Path(path).read_text(encoding="utf-8")).get("counsel") or {}
+    out = []
+    for key in ("lawyer", "contact", "conflict", "meeting"):
+        v = co.get(key)
+        v = v if isinstance(v, list) else [v] if v else []
+        for s in v:
+            out.append(str(s))
+            for kind, rx in PATTERNS[:3]:
+                out += [m.group(0) for m in rx.finditer(str(s))]
+    return out
+
+
 def scan_text(text, allow=()):
     """Return [(line number, kind, masked snippet)] for every hit in `text`."""
     hits = []
@@ -49,18 +74,21 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("paths", nargs="+")
     ap.add_argument("--allow")
+    ap.add_argument("--counsel")
     a = ap.parse_args(argv)
     allow = [l.strip() for l in Path(a.allow).read_text(encoding="utf-8").splitlines()] if a.allow else []
+    cstr = counsel_strings(a.counsel) if a.counsel else []
     rows = []
     for root in a.paths:
         root = Path(root)
         files = [root] if root.is_file() else sorted(p for p in root.rglob("*") if p.is_file())
         for f in files:
             try:
-                text = f.read_text(encoding="utf-8")
-            except (UnicodeDecodeError, OSError):
+                text = docx_text(f) if f.suffix == ".docx" else f.read_text(encoding="utf-8")
+            except (UnicodeDecodeError, OSError, KeyError, ValueError):
                 continue
-            for n, kind, snip in scan_text(text, allow):
+            allowed = allow + (cstr if f.name[:3] in ("00 ", "01 ") else [])
+            for n, kind, snip in scan_text(text, allowed):
                 rows.append("| {} | {} | {} | {} |".format(f.name, n, kind, snip))
     if rows:
         print("| File | Line | Kind | Masked |\n|---|---|---|---|")
