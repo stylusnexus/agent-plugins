@@ -71,7 +71,7 @@
     {
       "name": "legal-prep",
       "source": "./plugins/legal-prep",
-      "description": "Eleven read-only roles and one skill for getting a small-business product ready for a lawyer. legal-package builds a counsel brief and a plain-words founders summary: for every legal question it shows the question, the open sub-questions, the decisions made and who made them, what is live or not live, and the linked issues with their status. A legal-assistant lead coordinates the roles: facts-checker, stale-statement-auditor, fix-confirmer, contract-reviewer, software-license-reviewer, ip-reviewer, patent-reviewer, privacy-redactor, legal-consultant-reviewer and general-counsel-reviewer. These are AI preparation roles. They are not a lawyer, give no legal advice, and state every legal reading as a question for counsel."
+      "description": "Eleven read-only roles and one skill for getting a small-business product ready for a lawyer. counsel-brief builds a counsel brief and a plain-words founders summary: for every legal question it shows the question, the open sub-questions, the decisions made and who made them, what is live or not live, and the linked issues with their status. A legal-assistant lead coordinates the roles: facts-checker, stale-statement-auditor, fix-confirmer, contract-reviewer, software-license-reviewer, ip-reviewer, patent-reviewer, privacy-redactor, legal-consultant-reviewer and general-counsel-reviewer. These are AI preparation roles. They are not a lawyer, give no legal advice, and state every legal reading as a question for counsel."
     }
   ]
 }

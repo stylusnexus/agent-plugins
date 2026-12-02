@@ -1,5 +1,5 @@
 ---
-name: legal-package
+name: counsel-brief
 description: "Build a lawyer-ready legal package for a small business: one register that shows each legal question, what is still open, what was decided, what is live, and the linked tracker issues, plus a plain-words founders summary. Use before a lawyer consult, a launch, or a funding or partner review - \"prep for the lawyer\", \"legal package\", \"what do we need to ask counsel\". Prepares you for counsel; it is not legal advice."
 metadata:
   argument-hint: "<folder or tracker with the legal material> [--audience counsel|founders|both]"

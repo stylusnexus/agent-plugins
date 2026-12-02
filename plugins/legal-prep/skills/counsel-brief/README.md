@@ -1,5 +1,5 @@
 <!-- skill-readme:begin -->
-# legal-package
+# counsel-brief
 
 Build a lawyer-ready legal package for a small business: one register that shows each legal question, what is still open, what was decided, what is live, and the linked tracker issues, plus a plain-words founders summary. Use before a lawyer consult, a launch, or a funding or partner review - "prep for the lawyer", "legal package", "what do we need to ask counsel". Prepares you for counsel; it is not legal advice.
 
@@ -61,7 +61,7 @@ claude plugin install legal-prep@stylus-nexus
 
 Inside a session, `/plugin marketplace add stylusnexus/agent-plugins` and `/plugin install legal-prep@stylus-nexus` do the same.
 
-Call it as `/legal-prep:legal-package`, or let it start on its own when your request matches.
+Call it as `/legal-prep:counsel-brief`, or let it start on its own when your request matches.
 
 </details>
 
@@ -82,7 +82,7 @@ codex plugin marketplace add stylusnexus/agent-plugins
 codex plugin add legal-prep@stylus-nexus
 ```
 
-In Codex, type `$` and the skill name (`$legal-prep:legal-package`), or run `/skills` to pick it.
+In Codex, type `$` and the skill name (`$legal-prep:counsel-brief`), or run `/skills` to pick it.
 
 </details>
 
@@ -92,10 +92,10 @@ In Codex, type `$` and the skill name (`$legal-prep:legal-package`), or run `/sk
 The [Skills CLI](https://github.com/vercel-labs/skills) finds the agents you have and writes the skill into each one's skills folder.
 
 ```bash
-npx skills add stylusnexus/agent-plugins --skill legal-package
+npx skills add stylusnexus/agent-plugins --skill counsel-brief
 ```
 
-Skills arrive without a pack prefix: `/legal-package` in most agents and `@legal-package` in Windsurf. opencode shows `/legal-package` only when the skill sets an opencode-specific metadata field, and Gemini CLI starts a skill itself after you approve it.
+Skills arrive without a pack prefix: `/counsel-brief` in most agents and `@counsel-brief` in Windsurf. opencode shows `/counsel-brief` only when the skill sets an opencode-specific metadata field, and Gemini CLI starts a skill itself after you approve it.
 
 **Note:** The helper scripts need Python 3, and the tracker script needs the GitHub CLI. Without helper agents the stages run in order.
 
@@ -111,7 +111,7 @@ Copy the skill folder:
 ```bash
 git clone --depth 1 https://github.com/stylusnexus/agent-plugins
 mkdir -p .agents/skills
-cp -R agent-plugins/plugins/legal-prep/skills/legal-package .agents/skills/
+cp -R agent-plugins/plugins/legal-prep/skills/counsel-brief .agents/skills/
 ```
 
 **Note:** The helper scripts need Python 3, and the tracker script needs the GitHub CLI. Without helper agents the stages run in order.
@@ -122,15 +122,15 @@ cp -R agent-plugins/plugins/legal-prep/skills/legal-package .agents/skills/
 <summary>Claude app (partial)</summary>
 
 1. Turn on **Code execution and file creation** in **Settings > Capabilities**. On Team and Enterprise plans, an owner controls this.
-2. Zip the skill folder, so the ZIP holds the `legal-package` folder:
+2. Zip the skill folder, so the ZIP holds the `counsel-brief` folder:
 
    ```bash
    git clone --depth 1 https://github.com/stylusnexus/agent-plugins
    cd agent-plugins/plugins/legal-prep/skills
-   zip -r legal-package.zip legal-package
+   zip -r counsel-brief.zip counsel-brief
    ```
 
-3. In Claude, open **Customize > Skills**, click **+**, then **+ Create skill**, choose **Upload a skill** and pick `legal-package.zip`.
+3. In Claude, open **Customize > Skills**, click **+**, then **+ Create skill**, choose **Upload a skill** and pick `counsel-brief.zip`.
 
 **Limit:** Works from files you upload and runs the stages in order, with no helper agents. It cannot open your tracker, code or live site, so those facts are labelled reported, and the helper scripts need a local machine.
 

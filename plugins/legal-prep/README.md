@@ -10,7 +10,7 @@ These are AI preparation roles. They are not a lawyer, they give no legal advice
 
 | Skill | Use it when |
 | --- | --- |
-| `legal-package` | You are preparing for a lawyer consult, a launch, or a partner or funding review, and need every legal question laid out with the question, the open sub-questions, the decisions made and by whom, what is live or not live, and the linked issues and their status. It works for any product or service and assumes no tracker, repo or website. |
+| `counsel-brief` | You are preparing for a lawyer consult, a launch, or a partner or funding review, and need every legal question laid out with the question, the open sub-questions, the decisions made and by whom, what is live or not live, and the linked issues and their status. It works for any product or service and assumes no tracker, repo or website. |
 
 ## The agents
 
@@ -57,14 +57,14 @@ Writing both documents and any optional check (fix-confirmer, cold review, speci
 
 | Skill | Claude Code | Claude app | Codex | ChatGPT | Other agents |
 | --- | --- | --- | --- | --- | --- |
-| legal-package | ✔ | ◐ | ✔ | ◐ | ✔ |
+| counsel-brief | ✔ | ◐ | ✔ | ◐ | ✔ |
 
 </details>
 
 The example below is a short sample of the skill's output. It uses one invented business, **Hartwell Bakery**. The contracts, dates and findings are made up. The skill sends, posts and shares nothing; the package is a draft for you and your lawyer.
 
 <details>
-<summary><code>legal-package</code>: a five-column register a lawyer can read in one pass</summary>
+<summary><code>counsel-brief</code>: a five-column register a lawyer can read in one pass</summary>
 
 [![Claude: Code full, app partial](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%97%90-brightgreen)](../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT partial](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%97%90-brightgreen)](../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../README.md#compatibility)
 

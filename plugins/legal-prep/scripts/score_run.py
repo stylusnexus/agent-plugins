@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Score a test run of the legal-package skill against an answer key.
+"""Score a test run of the counsel-brief skill against an answer key.
 
     score_run.py KEY.json RESULT.md
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Keep a record of which checks ran in a legal-package run, and print the block for the documents.
+"""Keep a record of which checks ran in a counsel-brief run, and print the block for the documents.
 
 Usage:
     run_state.py FOLDER mark NAME ran|skipped [--tokens N] [--files F ...]
