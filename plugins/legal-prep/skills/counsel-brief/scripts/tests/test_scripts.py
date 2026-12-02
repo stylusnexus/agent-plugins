@@ -403,12 +403,12 @@ class CounselPrivacy(unittest.TestCase):
         data = d / "d.json"
         data.write_text(json.dumps({"counsel": {"lawyer": "Dana Whitlock, Whitlock & Pryor LLP", "contact": "dwhitlock@example.com, 555-014-0134"}}))
         (d / "00 Cover.md").write_text("Contact dwhitlock@example.com 555-014-0134")
-        (d / "10 Questions.md").write_text("Ask dwhitlock@example.com or owner@bakery.example")
-        res = subprocess.run([sys.executable, str(Path(privacy_scan.__file__)), "--counsel", str(data), str(d / "00 Cover.md"), str(d / "10 Questions.md")],
+        (d / "03 Questions.md").write_text("Ask dwhitlock@example.com or owner@bakery.example")
+        res = subprocess.run([sys.executable, str(Path(privacy_scan.__file__)), "--counsel", str(data), str(d / "00 Cover.md"), str(d / "03 Questions.md")],
                              capture_output=True, text=True)
         self.assertEqual(res.returncode, 1)
         self.assertNotIn("00 Cover.md", res.stdout)
-        self.assertIn("10 Questions.md", res.stdout)
+        self.assertIn("03 Questions.md", res.stdout)
         self.assertEqual(res.stdout.count("| email |"), 2)
 
     def test_docx_files_are_read(self):
@@ -425,7 +425,7 @@ class PackageFiles(unittest.TestCase):
     def test_unknown_names_are_reported_and_known_ones_are_not(self):
         import build_package
         d = Path(tempfile.mkdtemp())
-        for n in ("00 Cover and Index.docx", "02 Founders Summary.html", "12a Research - X.docx", "manifest.json", "owner notes.txt", "Founders private.docx"):
+        for n in ("00 Cover and Index.docx", "02 Founders Summary.html", "05a Research - X.docx", "manifest.json", "owner notes.txt", "Founders private.docx"):
             (d / n).write_text("x")
         self.assertEqual(build_package.unknown_names(d), ["Founders private.docx", "owner notes.txt"])
 

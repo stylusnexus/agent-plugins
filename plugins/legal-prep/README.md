@@ -56,6 +56,49 @@ It will not tell you what the law is or whether you are compliant. It makes sure
 | `legal-consultant-reviewer` | An independent cold read for gaps, over-claiming and consistency. | Optional cold review, recommended |
 | `general-counsel-reviewer` | A business-level ranking of risks, what the founders decide, and the order to ask outside counsel. | Optional, on request |
 
+## What you get
+
+One folder of Word files, built in two tiers. Nothing in it is a PDF.
+
+```text
+Counsel Package <business> <date>/
+  00 Cover and Index.docx          tier 1   one page: counsel details, what is attached, read times
+  01 Counsel Brief.docx            tier 1   for the lawyer: the questions, in order
+  02 Founders Summary.docx         tier 1   for the owners: one page, plain words
+  03 Full Questions.docx           tier 2   every question in full
+  04 Suggested Drafts.docx         tier 2   wording for counsel to mark up
+  05a Research - <topic>.docx      tier 2   one sourced note per topic (05b, 05c, ...)
+  06 Status Update.docx            tier 2   tracker status and what is live
+  07 Partner Summary.docx          tier 2   plain guide by topic for a second reader
+  08 Sources and Checks Log.docx   tier 2   checks that ran and did not run
+  manifest.json                    word counts, read times, labels (do not send)
+```
+
+**Tier 1 is built first, tier 2 after.** The briefs are built, then the checks gate runs, then the full-detail files, and the cover last because it reads the other files' sizes. If the gate fails, the briefs exist but nothing else is built. Read 00, 01 and 02 first (about half an hour). Everything else is reference.
+
+| File | Reader | What is in it |
+| --- | --- | --- |
+| 00 Cover and Index | Counsel | Conflict-check line, lawyer, contact, meeting, matter, scope, budget (the owner's statement), what the owners want, what they bring. A draft privilege legend for counsel to accept or reject. A table of every file with tier, read time and label. |
+| 01 Counsel Brief | Counsel | Landscape. Page 1 has a counsel strip, the top ASK TODAY questions, what changed since the old documents, and what could not be verified. Then the checks that ran and did not run, the register by topic (five columns), a three-row coverage strip, a redline table of stale statements, and a live snapshot. |
+| 02 Founders Summary | Owners, and counsel | One portrait page: what this is, do this next (at most five), decisions only the owners can make, what looks off, what to bring, and the plain-word labels. Counsel sees what the owners were told. |
+| 03 to 08 | Counsel | Full wording, drafts, research, status, partner guide, and the log of checks. Research notes and one paragraph per topic in the partner guide are written by an agent; the rest is generated from the same data as the briefs, so counts and labels agree. |
+
+**Every row is labeled with where it came from.** Four words, in brackets: `[FACT]` (checked, with date and method), `[OWNER SAYS]` (told to us, not checked), `[AI RESEARCH]` (a sourced reading by an AI, not a lawyer's), `[AI DRAFT]` (suggested wording, not approved until marked APPROVED). The six live labels map into them: SEEN LIVE, DEPLOYED, CODE SHOWS and NOT LIVE count as FACT; REPORTED counts as OWNER SAYS; NOT FOUND stays its own word. A tint sits behind the word, but the word carries the meaning, so black-and-white prints still read.
+
+**The redline is a table.** Each stale statement gets a row: where it appears, the old wording struck through, the new wording underlined, the source and date, and an Accept or Reject column for counsel. The skill does not edit your old documents and does not write Word tracked changes.
+
+**How it is built.** The lead agent writes the rows once as one JSON file, then runs `build_package.py DATA.json OUTDIR --work WORKFOLDER`. Both briefs and every full-detail file read that one file, so a number never differs between them. A missing field is written as "None." or "Not found." and printed as a warning; the lead fixes every warning before handing over. `build_docs.py` builds only the two briefs when that is all you need, and `--html` adds an HTML copy of the founders page if owners want to read it on a phone. The Word files are written directly by the scripts, with nothing to install.
+
+**Before you send it.**
+
+1. Open the Word files in Microsoft Word and check they open without a repair message.
+2. Run `privacy_scan.py --counsel DATA.json` on the folder. Counsel's contact details are allowed on the cover and brief page 1 and flagged anywhere else. A person reads every hit.
+3. Fill in the counsel details yourself: the skill never invents a lawyer, a budget, or privilege wording. The cover's privilege legend is a draft for counsel, not a claim that anything is privileged.
+4. Keep owner-only notes in the work folder. The build warns about any file in the package folder that is not part of the layout.
+5. Send counsel a zip of the folder without `manifest.json`.
+
+**Limits.** No lawyer has tested this layout yet. The read-time rate (200 words a minute) is a guess. The conflict-check line holds the owners' names, so the skill asks for the owner's yes before filling it.
+
 ## How it works
 
 Two kinds of work, kept apart because they cost very differently. **Scripts are free** (standard-library Python, no model). **Helper agents cost about 100,000 tokens each** before they read a word. So scripts do every check that is mechanical, and a helper is started only for reading and judgment.

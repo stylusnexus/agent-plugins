@@ -9,8 +9,8 @@ Order of work:
        the package is a PDF. --html adds an HTML copy of the founders page.
     2. Gate: runs `run_state.py WORKFOLDER gate`. If it fails, nothing else is built.
        Without --work the gate is skipped and the cover says so.
-    3. Tier 2: 10 Full Questions, 11 Suggested Drafts, 12a.. Research Notes,
-       13 Status Update, 14 Partner Summary, 15 Sources and Checks Log.
+    3. Tier 2: 03 Full Questions, 04 Suggested Drafts, 05a.. Research Notes,
+       06 Status Update, 07 Partner Summary, 08 Sources and Checks Log.
     4. 00 Cover and Index, last, because it reads the other files' word counts.
 
 Everything lands in OUTDIR/"Counsel Package <business> <date>"/ with a manifest.json.
@@ -37,7 +37,7 @@ KEY = [("FACT", "checked by a person or script, with date and method"),
        ("AI DRAFT", "wording an AI suggested; not approved until marked APPROVED")]
 PRIVILEGE_DRAFT = ('Confidential. Prepared by the company to get legal advice from its lawyer. '
                    'Whether any privilege applies is for counsel to decide.')
-TARGET_PAGES = {"01": 10, "02": 1, "10": 25, "11": 15, "12": 6, "13": 2, "14": 6, "15": 4}
+TARGET_PAGES = {"01": 10, "02": 1, "03": 25, "04": 15, "05": 6, "06": 2, "07": 6, "08": 4}
 WORDS_PER_PAGE = 450
 MAX_FILES = 12
 
@@ -108,7 +108,7 @@ def build_full_questions(data, folder, ctx):
         iss = bd.issues_cell(q)
         for ln in (iss if isinstance(iss, list) else [iss]):
             body += bd.bullet(ln)
-    return save(folder, "10 Full Questions.docx", doc("Full Questions", "FACT", ctx, body or bd.para(bd.run("None."))), ctx)
+    return save(folder, "03 Full Questions.docx", doc("Full Questions", "FACT", ctx, body or bd.para(bd.run("None."))), ctx)
 
 
 def build_drafts(data, folder, ctx):
@@ -132,7 +132,7 @@ def build_drafts(data, folder, ctx):
                            ("raw", bd.run(r.get("old", ""), strike=True, color="8A1C14")),
                            ("raw", bd.run(r.get("new", ""), underline=True, color="0B5D2A")),
                            "{} ({})".format(r.get("source", "no source"), r.get("date", "no date"))] for r in rl], [700, 2200, 4400, 4400, 2700])
-    return save(folder, "11 Suggested Drafts.docx", doc("Suggested Drafts", "AI DRAFT", ctx, body), ctx, landscape=bool(rl))
+    return save(folder, "04 Suggested Drafts.docx", doc("Suggested Drafts", "AI DRAFT", ctx, body), ctx, landscape=bool(rl))
 
 
 def build_research(data, folder, ctx):
@@ -160,7 +160,7 @@ def build_research(data, folder, ctx):
         if not r.get("sources"):
             bd.warnings.append("research {}: no sources listed".format(letter))
             body += bd.bullet("Not found.")
-        name = "12{} Research - {}.docx".format(letter, re.sub(r"[^A-Za-z0-9 -]", "", topic)[:40].strip())
+        name = "05{} Research - {}.docx".format(letter, re.sub(r"[^A-Za-z0-9 -]", "", topic)[:40].strip())
         made.append(save(folder, name, doc("Research Notes: " + topic, "AI RESEARCH", ctx, body), ctx))
     return made
 
@@ -173,7 +173,7 @@ def build_status(data, folder, ctx):
         rows.append([q.get("id", "Q?"), q.get("question", "Not found."), live.get("label", "NOT FOUND"), live.get("checked", "no check date"),
                      "; ".join(iss) if isinstance(iss, list) else iss])
     body = bd.table(["Q", "Question", "Live label", "Checked", "Issues and status"], rows or [["", "None.", "", "", ""]], [700, 5200, 2600, 1600, 4300])
-    return save(folder, "13 Status Update.docx", doc("Status Update", "FACT", ctx, body), ctx, landscape=True)
+    return save(folder, "06 Status Update.docx", doc("Status Update", "FACT", ctx, body), ctx, landscape=True)
 
 
 def build_partner(data, folder, ctx):
@@ -195,7 +195,7 @@ def build_partner(data, folder, ctx):
             body += bd.para(bd.run("Not found."))
         for q in group:
             body += bd.bullet("{} {} ({})".format(q.get("id", "Q?"), q.get("question", ""), q.get("plan", "no plan")))
-    return save(folder, "14 Partner Summary.docx", doc("Partner Summary", "AI RESEARCH", ctx, body or bd.para(bd.run("None."))), ctx)
+    return save(folder, "07 Partner Summary.docx", doc("Partner Summary", "AI RESEARCH", ctx, body or bd.para(bd.run("None."))), ctx)
 
 
 def build_log(data, folder, ctx):
@@ -218,11 +218,11 @@ def build_log(data, folder, ctx):
     body += bd.para(bd.run("Reading log"), "Heading2")
     for ln in bd.lines(data.get("reading_log"), "Not found."):
         body += bd.para(bd.run(ln))
-    return save(folder, "15 Sources and Checks Log.docx", doc("Sources and Checks Log", "FACT", ctx, body), ctx, landscape=True)
+    return save(folder, "08 Sources and Checks Log.docx", doc("Sources and Checks Log", "FACT", ctx, body), ctx, landscape=True)
 
 
 # ------------------------------------------------------------------ cover
-KNOWN_NAME = re.compile(r"^(0[012]|1[0-5][a-z]?) .+\.(docx|html)$|^manifest\.json$")
+KNOWN_NAME = re.compile(r"^(0[0-4]|0[5][a-z]|0[6-8]) .+\.(docx|html)$|^manifest\.json$")
 
 
 def unknown_names(folder):
@@ -234,11 +234,11 @@ def read_time(words):
     return max(5, int(math.ceil(words / 200.0 / 5.0)) * 5)
 
 
-DOMINANT = {"01": "FACT, OWNER SAYS", "02": "OWNER SAYS", "10": "FACT, OWNER SAYS", "11": "AI DRAFT", "12": "AI RESEARCH",
-            "13": "FACT", "14": "AI RESEARCH", "15": "FACT"}
-JOB = {"01": "Questions by topic; ASK TODAY rows first", "02": "Plain-words page: what the owners were told", "10": "Full wording and background",
-       "11": "Wording to mark up", "12": "Sourced notes, one topic", "13": "Tracker status; what is live", "14": "Plain guide by topic",
-       "15": "Checks that ran and did not run"}
+DOMINANT = {"01": "FACT, OWNER SAYS", "02": "OWNER SAYS", "03": "FACT, OWNER SAYS", "04": "AI DRAFT", "05": "AI RESEARCH",
+            "06": "FACT", "07": "AI RESEARCH", "08": "FACT"}
+JOB = {"01": "Questions by topic; ASK TODAY rows first", "02": "Plain-words page: what the owners were told", "03": "Full wording and background",
+       "04": "Wording to mark up", "05": "Sourced notes, one topic", "06": "Tracker status; what is live", "07": "Plain guide by topic",
+       "08": "Checks that ran and did not run"}
 
 
 def build_cover(data, folder, ctx, files, gate_note):
