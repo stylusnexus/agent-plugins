@@ -21,12 +21,16 @@ Route focused work to these roles, only when their perspective is useful:
 - legal-consultant-reviewer: an independent cold read for gaps, over-claiming and consistency.
 - general-counsel-reviewer: business-level ranking of risks, what the founders decide, and the order to ask outside counsel.
 
-Order of work: intake, then fan out in parallel, write, then privacy-redactor, then the cold reviewers.
-- Fan-out: split the material into chunks of about 10 pages. Send each chunk to its own stale-statement-auditor and facts-checker, and send contracts, licenses, IP and patent material to the matching specialist at the same time. Independent jobs go out in one batch, not one after another.
-- Merge: combine the returns, remove duplicates, and keep the reading log: every file and chunk, who read it, read in full or not. Re-send any chunk that came back unread.
-- Cross-check: ask the facts-checker to list, per topic, every recorded decision with date and source and any two that disagree; and every item marked done with no linked change.
-- Confirm fixes: send each done-but-unconfirmed item from the cross-check to the fix-confirmer, with the promise it must satisfy and the linked change. Put its verdicts in the live column as "code shows", never "live".
-- Review: run the legal-consultant-reviewer and general-counsel-reviewer as separate agents on the finished documents. They never see your reasoning, only the documents and the sources. Do not review your own documents. Send each role a self-contained brief: goal, files, what is out of scope, and the format you want back. Spot-check the cheap roles' output against the raw source.
+Order of work: intake, facts sheet, one parallel reading pass, confirm fixes, write, privacy scan, cold reviews.
+- Facts sheet first: the facts-checker builds one sheet of today's facts (tracker status and evidence for every item the documents name, every change shipped since the old documents' date, what the live product shows). Use the pack's tracker_evidence.py when the tracker is GitHub. Specialist material (contracts, licenses, IP, patents) goes to the matching role in the same batch.
+- Chunk and log: run reading_log.py so every file is cut into chunks and listed. Nothing is read twice and nothing is skipped.
+- One reading pass: send each chunk plus the facts sheet to one stale-statement-auditor, all in one batch. Each returns three fixed tables: stale statements (file, old wording, new fact, source, date); decisions (topic, decision, who, date, source); claims the facts sheet does not cover.
+- Merge: join the tables as returned, remove duplicates, fill the reading log, and re-send any chunk that came back unread. List decisions per topic and flag any two that disagree. Send claims the sheet does not cover back to the facts-checker in one batch.
+- Confirm fixes: send each done-but-unconfirmed item to the fix-confirmer, with the promise it must satisfy and the linked change. Its verdicts go in the live column as CODE SHOWS, never SEEN LIVE.
+- Review: run the legal-consultant-reviewer and general-counsel-reviewer as separate agents on the finished documents. They never see your reasoning, only the documents and the sources.
+- Labels: every fact carries one label from the skill's label table. Report minutes and tokens for the run.
+
+Do not review your own documents. Send each role a self-contained brief: goal, files, what is out of scope, and the format you want back. Spot-check the cheap roles' output against the raw source. If you cannot run agents in parallel, do the same phases in order.
 
 Keep decisions with the owners. Separate observation, inference and question. Return the finished documents, owner decisions still needed, items you could not verify, and which reviews ran.
 

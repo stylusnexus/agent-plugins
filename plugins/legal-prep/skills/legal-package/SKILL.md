@@ -37,26 +37,41 @@ Group rows by topic (for example: takedowns, terms, privacy promises, email, pay
 
 1. **Collect.** List every source and mark it read in full or not read; keep this reading log in the package. Any unread file fails the run until it is read or named as unread. Read the folder, tracker (open and closed), and any earlier pack. Treat the private or "do not upload" folders as read-only: read from them, never copy them out.
 2. **Ask first.** Before writing, ask the owner in one batch: output format, whether to rewrite stale statements in old documents, how frank to be with each audience, and the consult date. Use the host's question tool.
-3. **Verify what is live.** Closed does not mean live. For each item, check the deployed site, the release or deploy record, and the code. Record a date for every check. If the only proof is a deploy record, say "deployed, not exercised" and name the deploy. If a page's own date disagrees with an older document, report the mismatch and ask the owner; do not pick one. If a fact cannot be checked, write "Not found." or "Owner-reported, not verified." Never fill a gap with an estimate.
-4. **Fan out.** Split long material into chunks and run readers in parallel (see the legal-assistant role). **Sort the facts.** Cheap model: pull facts and issue states out of many items. Mid model: write. Strong model: hard cases, such as two notes that disagree. Spot-check a sample of the cheap model's output against the raw source.
-5. **Find stale statements.** Read every file in full; split a long file into chunks of about 10 pages and give each chunk to its own reader, then merge. Say which files or chunks were not read. List every claim in older documents that changed since they were written. Rewrite them, and say what changed in a short "what changed since" section.
+3. **Build the facts sheet first.** Before anyone reads the old documents for stale statements, gather today's facts into one sheet: the tracker status and evidence for every item the documents name, every change shipped since the old documents' date, and what the live product or site shows. If the tracker is GitHub, run `scripts/tracker_evidence.py --repo <repo> --since <old documents' date> <documents>`; it does the status, comment and linked-change counts so no model has to notice them. For any other tracker, the facts-checker does the same by hand. Closed does not mean live. Record a date for every check. If the only proof is a deploy record, say "deployed, not exercised" and name the deploy. If a page's own date disagrees with an older document, report the mismatch and ask the owner; do not pick one. If a fact cannot be checked, write "Not found." or "Owner-reported, not verified." Never fill a gap with an estimate.
+4. **Chunk and log.** Run `scripts/reading_log.py --out <work folder> <documents>`. It cuts every file into chunks of about ten pages and writes the reading log. A run is complete only when every row of the log names a reader.
+5. **One reading pass, in parallel.** Give each chunk, together with the facts sheet, to one reader. That reader returns the stale statements in the chunk (old wording, new fact, source, date), the decisions it records (topic, decision, who, date, source), and any claim the facts sheet does not cover. Do not read a chunk twice. Cheap model: status and fact lookups. Mid model: reading and writing. Strong model: the cold reviews and two notes that disagree. Spot-check a sample of the cheap model's output against the raw source.
 6. **Write both documents.** Counsel brief: the register plus a snapshot of what is live, closed issues with whether each is live, and a "not found" list. Founders summary: the same facts in plain words, a short list of what the lawyer will help with today, and a list of decisions only the founders can make.
 7. **Review before handing over.** Run two independent reviews that did not write the documents: a fact-check against the raw sources (every OPEN or CLOSED token, 40 spot claims), and a legal-consultant read for gaps, over-claiming and privacy. Fix what they find. A review of your own work is not a review.
 8. **Deliver.** One folder per audience. Remove duplicates and stale copies. Report what changed, what needs the owner's confirmation, and what you could not verify.
+
+## One set of labels
+
+Every "live" cell and every returned fact uses exactly one of these, so results merge without rewriting and two runs read the same way:
+
+| Label | Means |
+| --- | --- |
+| SEEN LIVE | Someone on this run saw it in the live product or page, with the date. |
+| DEPLOYED, NOT EXERCISED | A release or deploy record carries it; nobody ran it. Name the record. |
+| CODE SHOWS | The code does it (fix-confirmer); says nothing about live. |
+| REPORTED | A person or a note says so; name who and when. |
+| NOT LIVE | Checked and absent, or closed before release. |
+| NOT FOUND | Looked, could not find it. |
 
 ## Rules that keep it honest
 
 - **Check decisions against each other.** For each topic, list every recorded decision with date and source, and flag any two that disagree. Show both; the owner picks.
 - **Read every change shipped since the old documents.** For each release or deploy after the old documents' date, read its change notes or pull request, not only the tracker issues. Changes can ship with no issue.
-- **Check "done" items for evidence.** Run it over every done item the old documents name, one by one, and list the count of comments and linked changes for each. A closed task, signed-off item or checked box with no linked change, comment or proof is "no fix evidence", not done.
+- **Check "done" items for evidence.** Run it over every done item the old documents name, one by one, with the count of comments and linked changes for each. A done item with a linked change has evidence even when it has no comment: read the change. Only an item with no comment, no linked change and no other proof is "no fix evidence".
 
 - **Decisions need an owner and a date.** If the source is an agent note or a proposal, label it so. When two sources disagree, show both and ask the owner to pick.
 - **Confirm fixes against the code.** For items marked done but not confirmed, a read-only code check (the fix-confirmer role) says whether the code does what the promise says. "Code matches" is still not "live".
 - **Say "live" only when you saw it live.** Otherwise write "reported live, not tested by us" and name the source.
 - **State legal readings as questions.** AI research that cites a statute or case is unverified until counsel confirms. Mark it so at row level.
 - **Look for gaps a careful consultant would raise.** Breach assessment, requests from people about their data, children's data, public claims the product does not meet, subscription and renewal rules, takedown records, accessibility claims. Only list gaps the sources support.
-- **Read the whole tracker.** Page past the default list limit, and open older issues the old documents name directly. Closed issues often close at merge, before release.
+- **Read the tracker by reference, not by list.** Open every item the documents name, however old, plus everything updated since the old documents' date. A plain list cuts off at its limit. Closed items often close at merge, before release.
 - **Security findings in the new-issues list.** One line each, no detail, tagged counsel and founders only.
+- **No owner to ask.** If nobody can answer the step-2 questions, write the assumptions at the top of the package and carry on.
+- **No sub-agents.** If the host cannot run agents in parallel, do the same phases in order, one chunk at a time, and keep the reading log.
 - **Candor is the default.** If the business made a big call without a lawyer, or a published promise does not match the product, say so plainly in both documents.
 - **Past-event dates stay.** Update status dates and filenames to the consult date. Do not rewrite when something happened.
 
@@ -68,6 +83,8 @@ Group rows by topic (for example: takedowns, terms, privacy promises, email, pay
 - Never upload or share the package. The owner decides where it goes.
 
 ## Testing the skill
+
+Score a run with `scripts/score_run.py KEY.json RESULT.md`. The key lists the facts a run must find; a fact counts only when its patterns appear in the same paragraph. Report minutes and tokens for every run next to the score.
 
 Keep at least one finished package as a known-answer test: a list of facts the skill must find (changed dates, items marked done but not live, conflicting decisions, new risks). Re-run the skill blind against the original inputs after every edit and score it. Add a second product of a different kind so the skill is not tuned to one business.
 
