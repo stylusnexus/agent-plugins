@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import carry_check
 import privacy_scan
 import reading_log
 import run_state
@@ -222,3 +223,16 @@ class ScanPack(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             run_state.main([d, "level", "middle", "--tokens", "500000"])
             self.assertIn("Setting used:** middle; about 500,000 tokens", run_state.report(run_state.load(d)))
+
+
+class CarryCheck(unittest.TestCase):
+    EVIDENCE = ("| #12 | CLOSED | 2026-01-01 | 0 | 0 | NO FIX EVIDENCE | title |\n"
+                "## Status mismatches\n| Item | Document | Document says | Tracker says |\n|---|---|---|---|\n"
+                "| #30 | a.md | OPEN | CLOSED |\n")
+
+    def test_lists_findings_missing_from_the_result(self):
+        gaps = carry_check.missing(self.EVIDENCE, "Item #12 was checked.")
+        self.assertEqual(gaps, {30: "status mismatch"})
+
+    def test_nothing_missing_when_all_are_named(self):
+        self.assertEqual(carry_check.missing(self.EVIDENCE, "#12 and #30 are covered."), {})

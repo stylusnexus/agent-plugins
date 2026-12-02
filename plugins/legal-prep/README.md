@@ -14,23 +14,70 @@ These are AI preparation roles. They are not a lawyer, they give no legal advice
 
 ## The agents
 
-| Agent | Role |
+| Agent | Role | When it runs |
+| --- | --- | --- |
+| `legal-assistant` | The lead. Runs intake, the scripts and the scan, starts the helpers, merges the returns, assembles both documents and asks you about the checks it thinks are needed. Never reviews its own work. | Always |
+| `facts-checker` | What is live, with a source and a check date, and every OPEN or CLOSED status against the tracker. | Always (one helper) |
+| `stale-statement-auditor` | Older documents compared with current facts, with exact replacement wording. | Middle and Full: the readers |
+| `fix-confirmer` | For done-but-unconfirmed items, whether the code does what the published promise says. A match never means live. | Optional, recommended |
+| `contract-reviewer` | A vendor, customer or partner contract: money, term, liability, data, IP, termination. | Optional, if the folder has contracts |
+| `software-license-reviewer` | Software, SaaS and open-source license terms, entitlements and end-of-support dates. | Optional, if the folder has licences |
+| `ip-reviewer` | Copyright, takedowns, trademarks, open licenses, ownership of user and generated content. | Optional, if the folder has IP material |
+| `patent-reviewer` | Possible inventions and public disclosures, as questions for a patent attorney. | Optional, if there are possible inventions |
+| `privacy-redactor` | Personal details, secrets and unfixed security findings, before anything is shared. | Optional second look after the free privacy scan |
+| `legal-consultant-reviewer` | An independent cold read for gaps, over-claiming and consistency. | Optional cold review, recommended |
+| `general-counsel-reviewer` | A business-level ranking of risks, what the founders decide, and the order to ask outside counsel. | Optional, on request |
+
+## How it works
+
+Two kinds of work, kept apart because they cost very differently. **Scripts are free** (standard-library Python, no model). **Helper agents cost about 100,000 tokens each** before they read a word. So scripts do every check that is mechanical, and a helper is started only for reading and judgment.
+
+```text
+ YOUR DOCUMENTS + tracker + live site + code
+        |
+  1 intake (ask the owner once: format, frankness, consult date, token limit)
+        |
+  2 facts sheet ............ tracker_evidence.py (free): status, evidence, items
+        |                     the documents never name, stated-status mismatches
+        |                    + facts-checker (1 helper): live pages, decisions
+        |
+  3 scan ................... scan_pack.py (free) picks the setting:
+        |                     LEAN   lead reads, no readers
+        |                     MIDDLE three readers, whole documents (default)
+        |                     FULL   a reader per chunk, offered once on strong signals
+        |
+  4 chunk and log .......... reading_log.py (free)
+  5 reading pass ........... stale-statement-auditor readers: stale statements,
+        |                     decisions, claims the facts sheet does not cover
+        |
+  6 write both documents ... counsel brief (five columns) + founders summary
+        |
+  7 check, decide, ask ..... privacy_scan.py (free); the lead records the optional
+        |                     checks it thinks are needed (run_state.py need) and
+        |                     MUST ask you about each; run_state.py gate blocks
+        |                     delivery until you answer
+        |                     OPTIONAL: fix-confirmer, cold review, specialists,
+        |                                general-counsel ranking
+  8 review ................. carry_check.py + tracker_evidence.py on the finished
+        |                     documents (free); your picked independent reads
+  9 deliver ................ both documents list which checks ran and which did not
+```
+
+**What each script does**
+
+| Script | Free check |
 | --- | --- |
-| `legal-assistant` | The lead. Runs intake, fans work out in parallel, merges the returns, and assembles both documents. Never reviews its own work. |
-| `facts-checker` | What is live, with a source and a check date, and every OPEN or CLOSED status against the tracker. |
-| `stale-statement-auditor` | Older documents compared with current facts, with exact replacement wording. |
-| `fix-confirmer` | For done-but-unconfirmed items, whether the code does what the published promise says. A match never means live. |
-| `contract-reviewer` | A vendor, customer or partner contract: money, term, liability, data, IP, termination. |
-| `software-license-reviewer` | Software, SaaS and open-source license terms, entitlements and end-of-support dates. |
-| `ip-reviewer` | Copyright, takedowns, trademarks, open licenses, ownership of user and generated content. |
-| `patent-reviewer` | Possible inventions and public disclosures, as questions for a patent attorney. |
-| `privacy-redactor` | Personal details, secrets and unfixed security findings, before anything is shared. |
-| `legal-consultant-reviewer` | An independent cold read for gaps, over-claiming and consistency. |
-| `general-counsel-reviewer` | A business-level ranking of risks, what the founders decide, and the order to ask outside counsel. |
+| `tracker_evidence.py` | Status and evidence for every `#N` the documents name; items the documents never name (`--related`, `--search`, `--since`); statuses a document states that the tracker contradicts; digests of item text |
+| `scan_pack.py` | Sizes the pack and picks Lean, Middle or an offer of Full |
+| `reading_log.py` | Cuts documents into about ten-page chunks and keeps the log; same-named files stay separate |
+| `privacy_scan.py` | Emails, phone numbers, street addresses, keys and tokens, masked in its output |
+| `run_state.py` | The run record: setting used, tokens, which checks ran, which the legal assistant thinks are needed, the gate, and the "checks that did not run" block both documents carry |
+| `carry_check.py` | Fails when a finding the scripts printed is missing from the written result |
+| `score_run.py` | Scores a run against a known-answer key (for testing the skill itself) |
 
-## How a run goes
+**Where the files go.** A run keeps its work in one folder: the facts sheet, the reading log, the evidence output, each reader's tables (one file per chunk), the drafts and `manifest.json`. Because nothing is held only in a chat, a check you skipped can be run later against the saved files, and `run_state.py stale` shows whether the inputs changed since.
 
-Intake and questions to the owner, a facts sheet, one reading pass over chunks of the material in small batches, a merge with a reading log, fix confirmation, writing, a privacy scan, then a free privacy scan. The fix-confirmer, the cold review, the specialists and the general-counsel ranking are optional: the legal assistant decides which ones the package needs, must ask you about each one it thinks is needed, and cannot deliver until you have answered. Anything not run is listed in both documents as not run, with what that leaves unchecked. Every row carries five columns, and "live" is claimed only for what was seen live.
+**What the lead must do.** It decides which optional checks the package needs and records each with the evidence. It must ask you about every one it thinks is needed, and it cannot deliver until you have answered. It never reviews its own documents.
 
 ## What a run costs
 
