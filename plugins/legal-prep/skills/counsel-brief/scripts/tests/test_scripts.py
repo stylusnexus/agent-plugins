@@ -195,6 +195,14 @@ class StatusMismatch(unittest.TestCase):
             self.assertEqual(tracker_evidence.stated_statuses([d])[11430], [("s.md", "OPEN")])
 
 
+class PullRequestLabel(unittest.TestCase):
+    def test_a_closed_pull_request_is_not_an_item_with_no_fix(self):
+        item = {"state": "CLOSED", "comments": [], "closedByPullRequestsReferences": [], "is_pr": True}
+        self.assertEqual(tracker_evidence.classify(item), "closed pull request (is the change)")
+        item.pop("is_pr")
+        self.assertEqual(tracker_evidence.classify(item), "NO FIX EVIDENCE")
+
+
 class RelatedWords(unittest.TestCase):
     def test_years_come_first_and_generic_words_are_skipped(self):
         titles = ["fix(legal): the 2014 table has no source", "fix(legal): calculator budget", "feat: calculator export notice", "fix: legal pages"]

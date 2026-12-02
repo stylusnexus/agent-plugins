@@ -107,6 +107,8 @@ def classify(item):
         return "open"
     if item.get("stateReason") == "NOT_PLANNED":
         return "closed, not planned"
+    if item.get("is_pr"):
+        return "closed pull request (is the change)"
     if comments == 0 and linked == 0:
         return "NO FIX EVIDENCE"
     if linked == 0:
@@ -152,6 +154,24 @@ def last_word(item, width=300):
         return ""
     c = cs[-1]
     return "{}: {}".format((c.get("createdAt") or "")[:10], " ".join((c.get("body") or "").split())[:width])
+
+
+def is_pull_request(num, repo):
+    """True when item number `num` is a pull request (a merged change is not an issue with no fix)."""
+    if Path(repo).is_dir():
+        path, cwd = "repos/{owner}/{repo}/issues/%d" % num, repo
+    else:
+        path, cwd = "repos/%s/issues/%d" % (repo, num), None
+    try:
+        out = subprocess.run(["gh", "api", path, "--jq", ".pull_request != null"], cwd=cwd, capture_output=True, text=True)
+    except OSError:
+        return False
+    return out.returncode == 0 and out.stdout.strip() == "true"
+
+
+def label_names(repo):
+    code, out, _ = gh(["label", "list", "--limit", "200", "--json", "name"], repo)
+    return [x["name"] for x in json.loads(out)] if code == 0 and out.strip() else []
 
 
 def gh(args, repo):
@@ -211,6 +231,8 @@ def main(argv=None):
         item = json.loads(out)
         if item.get("state") != "OPEN" and not item.get("closedByPullRequestsReferences"):
             item["commits"] = commit_refs(a.repo, n)
+        if classify(item) == "NO FIX EVIDENCE" and is_pull_request(n, a.repo):
+            item["is_pr"] = True
         if classify(item) in ("NO FIX EVIDENCE", "closed, no linked change"):
             no_link += 1
         for fname, word in stated.get(n, []):
@@ -235,6 +257,10 @@ def main(argv=None):
         print("\nNot found in the tracker: " + ", ".join("#%d" % n for n in missing))
 
     related = [w + " in:title" for w in title_words(titles, a.related)] if a.related else []
+    known = label_names(a.repo) if a.label else []
+    for lb in a.label:
+        if known and lb not in known:
+            print("\nLabel \"{}\" does not exist in this tracker. Labels that do: {}.".format(lb, ", ".join(known[:40])))
     searches = [("topic", ["--search", w], w) for w in a.search + related] + [("label", ["--label", lb], lb) for lb in a.label]
     for kind, flag, words in searches:
         code, out, _ = gh(["issue", "list", "--state", "all", "--limit", "200"] + flag + ["--json", FIELDS], a.repo)
