@@ -1,9 +1,9 @@
 > [!IMPORTANT]
 > **What this is, and what it is not.**
 >
-> **It is** preparation for a lawyer: it gathers what is live, what changed and what your old documents now get wrong, then writes a brief for counsel and a plain-words summary for founders, with every legal question laid out, its evidence and its status.
+> **It is** preparation for a lawyer: it gathers what is live, what changed and what your old documents now get wrong, flags where your documents, your product and your tracker disagree, then writes a brief for counsel and a plain-words summary for founders, with every legal question laid out, its evidence and its status. It also checks a standard list of topics (privacy and GDPR, VAT, the EU AI Act, licences, takedowns and more) and tells you which ones your own documents never raise.
 >
-> **It is not** legal advice or a replacement for a lawyer. It is not a compliance check, a certification, or a guarantee that nothing was missed (our best test run still missed 3 of 17 known facts). It never decides, files, sends or publishes anything. Every legal reading comes out as a question for counsel.
+> **It is not** legal advice or a replacement for a lawyer. It is not a compliance check, a certification, or a guarantee that nothing was missed (our best test run still missed 3 of 17 known facts). It flags a disagreement but never says whether it is unlawful. It never decides, files, sends or publishes anything. Every legal reading comes out as a question for counsel.
 
 <!-- skill-readme:begin -->
 # counsel-brief

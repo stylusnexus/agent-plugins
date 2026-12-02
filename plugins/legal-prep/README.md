@@ -5,9 +5,9 @@ Get a small-business product ready for a lawyer. One skill builds a counsel brie
 > [!IMPORTANT]
 > **What this is, and what it is not.**
 >
-> **It is** preparation for a lawyer: it gathers what is live, what changed and what your old documents now get wrong, then writes a brief for counsel and a plain-words summary for founders, with every legal question laid out, its evidence and its status.
+> **It is** preparation for a lawyer: it gathers what is live, what changed and what your old documents now get wrong, flags where your documents, your product and your tracker disagree, then writes a brief for counsel and a plain-words summary for founders, with every legal question laid out, its evidence and its status. It also checks a standard list of topics (privacy and GDPR, VAT, the EU AI Act, licences, takedowns and more) and tells you which ones your own documents never raise.
 >
-> **It is not** legal advice or a replacement for a lawyer. It is not a compliance check, a certification, or a guarantee that nothing was missed (our best test run still missed 3 of 17 known facts). It never decides, files, sends or publishes anything. Every legal reading comes out as a question for counsel.
+> **It is not** legal advice or a replacement for a lawyer. It is not a compliance check, a certification, or a guarantee that nothing was missed (our best test run still missed 3 of 17 known facts). It flags a disagreement but never says whether it is unlawful. It never decides, files, sends or publishes anything. Every legal reading comes out as a question for counsel.
 
 > [!WARNING]
 > **This skill uses a lot of tokens.** A run on a large pack (about 65 documents' worth of text and a tracker with hundreds of items) cost about 800,000 tokens at the Middle setting and 1.3 to 1.6 million at Full. Each helper agent costs about 100,000 tokens before it reads anything. A small pack (under about 100,000 characters) costs about 170,000 to 300,000. On a metered plan that is real money; on a subscription it can use up a large share of your usage limit. The skill asks for your token limit first and stops at it, and it asks before it starts the optional checks. See [What a run costs](#what-a-run-costs).
@@ -15,6 +15,22 @@ Get a small-business product ready for a lawyer. One skill builds a counsel brie
 These are AI preparation roles. They are not a lawyer, they give no legal advice, and every output states legal readings as questions for counsel.
 
 ---
+
+## Why would I use this?
+
+A lawyer's hour is expensive, and most of it goes on finding out what is true. This skill does that first part, so the hour goes on advice.
+
+| Use case | What you get |
+| --- | --- |
+| **A lawyer consult is coming** | Every open legal question in one register: what is asked, what you decided, what is live, and the evidence. Counsel starts at the questions, not at "what is the situation?" |
+| **You changed the product since you last wrote it down** | A list of statements in your Terms, Privacy page, notes and emails that are now out of date, with the old wording, the new fact and the source. |
+| **A launch, a funding round or a partner review is coming** | A brief you can hand over, and a founders summary in plain words, built from the same facts. |
+| **"Done" does not mean live** | Items closed on the tracker that are not released, not confirmed in production, or closed with no sign of a fix. |
+| **Nobody has asked about GDPR, VAT, AI rules or licences yet** | A standard list of topics checked against your repo and site, with the ones your documents never raise called out. |
+| **You want to adopt or host open-source software** | The licence, contribution terms, security policy and dependency licences laid out as questions for counsel. |
+| **A founder is leaving, or a new one joins** | One record of what was decided, by whom, and what is still open. |
+
+It will not tell you what the law is or whether you are compliant. It makes sure your lawyer is working from the facts.
 
 ## The skill
 
