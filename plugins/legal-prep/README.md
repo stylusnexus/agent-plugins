@@ -67,10 +67,10 @@ Counsel Package <business> <date>/
   02 Founders Summary.docx         tier 1   for the owners: one page, plain words
   03 Full Questions.docx           tier 2   every question in full
   04 Suggested Drafts.docx         tier 2   wording for counsel to mark up
-  05a Research - <topic>.docx      tier 2   one sourced note per topic (05b, 05c, ...)
-  06 Status Update.docx            tier 2   tracker status and what is live
-  07 Partner Summary.docx          tier 2   plain guide by topic for a second reader
-  08 Sources and Checks Log.docx   tier 2   checks that ran and did not run
+  05 Status Update.docx            tier 2   tracker status and what is live
+  06 Partner Summary.docx          tier 2   plain guide by topic for a second reader
+  07 Sources and Checks Log.docx   tier 2   checks that ran and did not run
+  08 Research - <topic>.docx       tier 2   one sourced note per topic (09, 10, ... for more)
   manifest.json                    word counts, read times, labels (do not send)
 ```
 
@@ -81,7 +81,7 @@ Counsel Package <business> <date>/
 | 00 Cover and Index | Counsel | Conflict-check line, lawyer, contact, meeting, matter, scope, budget (the owner's statement), what the owners want, what they bring. A draft privilege legend for counsel to accept or reject. A table of every file with tier, read time and label. |
 | 01 Counsel Brief | Counsel | Landscape. Page 1 has a counsel strip, the top ASK TODAY questions, what changed since the old documents, and what could not be verified. Then the checks that ran and did not run, the register by topic (five columns), a three-row coverage strip, a redline table of stale statements, and a live snapshot. |
 | 02 Founders Summary | Owners, and counsel | One portrait page: what this is, do this next (at most five), decisions only the owners can make, what looks off, what to bring, and the plain-word labels. Counsel sees what the owners were told. |
-| 03 to 08 | Counsel | Full wording, drafts, research, status, partner guide, and the log of checks. Research notes and one paragraph per topic in the partner guide are written by an agent; the rest is generated from the same data as the briefs, so counts and labels agree. |
+| 03 to 07, then 08 and up | Counsel | Full wording, drafts, research, status, partner guide, and the log of checks. Research notes and one paragraph per topic in the partner guide are written by an agent; the rest is generated from the same data as the briefs, so counts and labels agree. |
 
 **Every row is labeled with where it came from.** Four words, in brackets: `[FACT]` (checked, with date and method), `[OWNER SAYS]` (told to us, not checked), `[AI RESEARCH]` (a sourced reading by an AI, not a lawyer's), `[AI DRAFT]` (suggested wording, not approved until marked APPROVED). The six live labels map into them: SEEN LIVE, DEPLOYED, CODE SHOWS and NOT LIVE count as FACT; REPORTED counts as OWNER SAYS; NOT FOUND stays its own word. A tint sits behind the word, but the word carries the meaning, so black-and-white prints still read.
 

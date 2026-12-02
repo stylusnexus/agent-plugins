@@ -425,7 +425,7 @@ class PackageFiles(unittest.TestCase):
     def test_unknown_names_are_reported_and_known_ones_are_not(self):
         import build_package
         d = Path(tempfile.mkdtemp())
-        for n in ("00 Cover and Index.docx", "02 Founders Summary.html", "05a Research - X.docx", "manifest.json", "owner notes.txt", "Founders private.docx"):
+        for n in ("00 Cover and Index.docx", "02 Founders Summary.html", "08 Research - X.docx", "manifest.json", "owner notes.txt", "Founders private.docx"):
             (d / n).write_text("x")
         self.assertEqual(build_package.unknown_names(d), ["Founders private.docx", "owner notes.txt"])
 

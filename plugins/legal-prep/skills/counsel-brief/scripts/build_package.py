@@ -9,8 +9,8 @@ Order of work:
        the package is a PDF. --html adds an HTML copy of the founders page.
     2. Gate: runs `run_state.py WORKFOLDER gate`. If it fails, nothing else is built.
        Without --work the gate is skipped and the cover says so.
-    3. Tier 2: 03 Full Questions, 04 Suggested Drafts, 05a.. Research Notes,
-       06 Status Update, 07 Partner Summary, 08 Sources and Checks Log.
+    3. Tier 2: 03 Full Questions, 04 Suggested Drafts, 05 Status Update, 06 Partner Summary,
+       07 Sources and Checks Log, then the Research Notes, one per topic, numbered 08, 09, ...
     4. 00 Cover and Index, last, because it reads the other files' word counts.
 
 Everything lands in OUTDIR/"Counsel Package <business> <date>"/ with a manifest.json.
@@ -37,7 +37,7 @@ KEY = [("FACT", "checked by a person or script, with date and method"),
        ("AI DRAFT", "wording an AI suggested; not approved until marked APPROVED")]
 PRIVILEGE_DRAFT = ('Confidential. Prepared by the company to get legal advice from its lawyer. '
                    'Whether any privilege applies is for counsel to decide.')
-TARGET_PAGES = {"01": 10, "02": 1, "03": 25, "04": 15, "05": 6, "06": 2, "07": 6, "08": 4}
+TARGET_PAGES = {"01": 10, "02": 1, "03": 25, "04": 15, "05": 2, "06": 6, "07": 4, "R": 6}  # "R" = every research note
 WORDS_PER_PAGE = 450
 MAX_FILES = 12
 
@@ -138,7 +138,7 @@ def build_drafts(data, folder, ctx):
 def build_research(data, folder, ctx):
     made = []
     for i, r in enumerate(data.get("research") or []):
-        letter = "abcdefghijklmnopqrstuvwxyz"[i % 26]
+        letter = str(8 + i)
         topic = r.get("topic", "topic not given")
         body = bd.para(bd.run("Topic: {}  |  questions: {}  |  verdict: {}".format(topic, ", ".join(r.get("question_ids", [])) or "none", r.get("verdict", "Not found.")), bold=True))
         body += bd.para(bd.run("Checked: {}".format(r.get("checked", "Not found.")), size=9))
@@ -160,7 +160,7 @@ def build_research(data, folder, ctx):
         if not r.get("sources"):
             bd.warnings.append("research {}: no sources listed".format(letter))
             body += bd.bullet("Not found.")
-        name = "05{} Research - {}.docx".format(letter, re.sub(r"[^A-Za-z0-9 -]", "", topic)[:40].strip())
+        name = "{:02d} Research - {}.docx".format(8 + i, re.sub(r"[^A-Za-z0-9 -]", "", topic)[:40].strip())
         made.append(save(folder, name, doc("Research Notes: " + topic, "AI RESEARCH", ctx, body), ctx))
     return made
 
@@ -173,7 +173,7 @@ def build_status(data, folder, ctx):
         rows.append([q.get("id", "Q?"), q.get("question", "Not found."), live.get("label", "NOT FOUND"), live.get("checked", "no check date"),
                      "; ".join(iss) if isinstance(iss, list) else iss])
     body = bd.table(["Q", "Question", "Live label", "Checked", "Issues and status"], rows or [["", "None.", "", "", ""]], [700, 5200, 2600, 1600, 4300])
-    return save(folder, "06 Status Update.docx", doc("Status Update", "FACT", ctx, body), ctx, landscape=True)
+    return save(folder, "05 Status Update.docx", doc("Status Update", "FACT", ctx, body), ctx, landscape=True)
 
 
 def build_partner(data, folder, ctx):
@@ -195,7 +195,7 @@ def build_partner(data, folder, ctx):
             body += bd.para(bd.run("Not found."))
         for q in group:
             body += bd.bullet("{} {} ({})".format(q.get("id", "Q?"), q.get("question", ""), q.get("plan", "no plan")))
-    return save(folder, "07 Partner Summary.docx", doc("Partner Summary", "AI RESEARCH", ctx, body or bd.para(bd.run("None."))), ctx)
+    return save(folder, "06 Partner Summary.docx", doc("Partner Summary", "AI RESEARCH", ctx, body or bd.para(bd.run("None."))), ctx)
 
 
 def build_log(data, folder, ctx):
@@ -218,11 +218,11 @@ def build_log(data, folder, ctx):
     body += bd.para(bd.run("Reading log"), "Heading2")
     for ln in bd.lines(data.get("reading_log"), "Not found."):
         body += bd.para(bd.run(ln))
-    return save(folder, "08 Sources and Checks Log.docx", doc("Sources and Checks Log", "FACT", ctx, body), ctx, landscape=True)
+    return save(folder, "07 Sources and Checks Log.docx", doc("Sources and Checks Log", "FACT", ctx, body), ctx, landscape=True)
 
 
 # ------------------------------------------------------------------ cover
-KNOWN_NAME = re.compile(r"^(0[0-4]|0[5][a-z]|0[6-8]) .+\.(docx|html)$|^manifest\.json$")
+KNOWN_NAME = re.compile(r"^\d\d .+\.(docx|html)$|^manifest\.json$")
 
 
 def unknown_names(folder):
@@ -234,11 +234,11 @@ def read_time(words):
     return max(5, int(math.ceil(words / 200.0 / 5.0)) * 5)
 
 
-DOMINANT = {"01": "FACT, OWNER SAYS", "02": "OWNER SAYS", "03": "FACT, OWNER SAYS", "04": "AI DRAFT", "05": "AI RESEARCH",
-            "06": "FACT", "07": "AI RESEARCH", "08": "FACT"}
+DOMINANT = {"01": "FACT, OWNER SAYS", "02": "OWNER SAYS", "03": "FACT, OWNER SAYS", "04": "AI DRAFT", "05": "FACT",
+            "06": "AI RESEARCH", "07": "FACT", "R": "AI RESEARCH"}
 JOB = {"01": "Questions by topic; ASK TODAY rows first", "02": "Plain-words page: what the owners were told", "03": "Full wording and background",
-       "04": "Wording to mark up", "05": "Sourced notes, one topic", "06": "Tracker status; what is live", "07": "Plain guide by topic",
-       "08": "Checks that ran and did not run"}
+       "04": "Wording to mark up", "05": "Tracker status; what is live", "06": "Plain guide by topic",
+       "07": "Checks that ran and did not run", "R": "Sourced notes, one topic"}
 
 
 def build_cover(data, folder, ctx, files, gate_note):
@@ -324,14 +324,15 @@ def main(argv=None):
         if p.suffix != ".docx":
             continue
         no = p.name[:2]
+        key = no if no < "08" else "R"
         words = docx_words(p)
-        label = DOMINANT.get(no, "FACT")
+        label = DOMINANT.get(key, "FACT")
         pages = max(1, math.ceil(words / WORDS_PER_PAGE))
-        if no in TARGET_PAGES and pages > TARGET_PAGES[no]:
+        if key in TARGET_PAGES and pages > TARGET_PAGES[key]:
             bd.warnings.append("{}: about {} pages, over the {}-page target; split it by topic".format(p.name, pages, TARGET_PAGES[no]))
         sibs = [s.suffix[1:] for s in sorted(built) if s.stem == p.stem]
-        files.append({"no": p.name[:3].strip(), "name": p.name, "formats": sibs, "tier": 1 if no in ("01", "02") else 2, "words": words,
-                      "read": read_time(words), "label": label, "job": JOB.get(no, "")})
+        files.append({"no": p.name[:2], "name": p.name, "formats": sibs, "tier": 1 if no in ("01", "02") else 2, "words": words,
+                      "read": read_time(words), "label": label, "job": JOB.get(key, "")})
     files.insert(0, {"no": "00", "name": "00 Cover and Index.docx", "tier": 1, "words": 0, "read": 5, "label": "FACT", "job": "This page"})
     cover = build_cover(data, folder, ctx, files, gate_note)
     files[0]["words"] = docx_words(cover)

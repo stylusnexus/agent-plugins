@@ -6,7 +6,7 @@
 > **It is not** legal advice or a replacement for a lawyer. It is not a compliance check, a certification, or a guarantee that nothing was missed (our best test run still missed 3 of 17 known facts). It flags a disagreement but never says whether it is unlawful. It never decides, files, sends or publishes anything. Every legal reading comes out as a question for counsel.
 
 > [!NOTE]
-> **What comes out:** one folder of Word files, built in two tiers: the cover and the two briefs first (00 to 02), then the full-detail files (03 to 08). No PDFs. See [What you get](../../README.md#what-you-get) in the pack README for the file list, labels, and how to send it.
+> **What comes out:** one folder of Word files, built in two tiers: the cover and the two briefs first (00 to 02), then the full-detail files (03 and up). No PDFs. See [What you get](../../README.md#what-you-get) in the pack README for the file list, labels, and how to send it.
 
 <!-- skill-readme:begin -->
 # counsel-brief
