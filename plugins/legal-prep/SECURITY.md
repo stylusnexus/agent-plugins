@@ -14,6 +14,7 @@ library only. Nothing is installed and nothing is downloaded.
 | `tracker_evidence.py` | Your documents; the tracker through `gh`; git history through `git log` | The folder you give to `--digest` | `gh issue view`, `gh issue list`, `gh pr list` and `git log` only, all read-only |
 | `scan_pack.py` | Your documents; the evidence file | Nothing | None |
 | `reading_log.py` | Your documents | Chunk files and `reading-log.md` in the folder you name | None |
+| `coverage_check.py` | A checkout you name; with `--site`, six fixed pages of one site | Nothing | None; with `--site` it makes plain `GET` requests to that one host |
 | `thin_chunks.py` | Chunk files and reader output | Nothing | None |
 | `carry_check.py` | Evidence file and result file | Nothing | None |
 | `privacy_scan.py` | Your documents | Nothing; it prints matches with the sensitive part masked | None |
@@ -21,8 +22,7 @@ library only. Nothing is installed and nothing is downloaded.
 | `score_run.py` | A known-answer key and a result | Nothing | None |
 | `gen_codex_agents.py` | The pack's agent files | The pack's `codex-agents/` files | None |
 
-No script opens a network connection itself. The only network traffic is `gh`
-talking to GitHub, using your existing `gh` login. No script uses a shell, `eval`
+The only network traffic is `gh` talking to GitHub, using your existing `gh` login, and `coverage_check.py --site`, which sends plain `GET` requests to six fixed paths on the one site you name, with a generic User-Agent and no cookies or login. No script uses a shell, `eval`
 or `exec`; programs are started with an argument list, so item numbers and
 search words are never run as commands.
 

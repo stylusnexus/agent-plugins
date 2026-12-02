@@ -92,6 +92,7 @@ Two kinds of work, kept apart because they cost very differently. **Scripts are 
 | --- | --- |
 | `tracker_evidence.py` | Status and evidence for every `#N` the documents name; the last comment on each closed item; what each merged change says shipped (change notes); items the documents never name (`--label`, `--related`, `--search`, `--since`); statuses a document states that the tracker contradicts; digests of item text |
 | `scan_pack.py` | Sizes the pack and picks Lean, Middle or an offer of Full |
+| `coverage_check.py` | The standard topics (policies, GDPR, transfers, VAT, EU AI Act, licences, notices, security contact, unsubscribe links, absolute claims, trial-day mismatches) checked from a checkout and a site; a word found is a lead, a word missing is a finding |
 | `thin_chunks.py` | After a Middle run, lists the chunks the readers found little in, so an upgrade to Full reads only those |
 | `reading_log.py` | Cuts documents into about ten-page chunks and keeps the log; same-named files stay separate |
 | `privacy_scan.py` | Emails, phone numbers, street addresses, keys and tokens, masked in its output |

@@ -7,6 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import carry_check
+import coverage_check
 import privacy_scan
 import reading_log
 import run_state
@@ -261,3 +262,28 @@ class CarryCheck(unittest.TestCase):
 
     def test_nothing_missing_when_all_are_named(self):
         self.assertEqual(carry_check.missing(self.EVIDENCE, "#12 and #30 are covered."), {})
+
+
+class CoverageCheck(unittest.TestCase):
+    def test_flags_copyleft_and_unlicensed_dependencies(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "composer.lock").write_text(json.dumps({"packages": [
+                {"name": "a/ok", "license": ["MIT"]}, {"name": "b/gpl", "license": ["GPL-3.0-only"]}, {"name": "c/none"}]}))
+            count, flagged = coverage_check.dependency_licences(d)
+            self.assertEqual(count, 3)
+            self.assertEqual(len(flagged), 2)
+
+    def test_repo_rows_find_license_and_missing_notice(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "LICENSE").write_text("MIT")
+            rows = {t: r for t, r, e in coverage_check.repo_rows(Path(d))}
+            self.assertEqual(rows[12], "FOUND")
+            self.assertEqual(rows[14], "NOT FOUND")
+
+    def test_mention_rows_report_missing_topics(self):
+        rows = {t: r for t, r, e in coverage_check.mention_rows("We charge VAT. Content is AI-generated.", "docs")}
+        self.assertEqual((rows[29], rows[30], rows[27]), ("FOUND", "FOUND", "NOT FOUND"))
+
+    def test_day_counts_compare(self):
+        self.assertEqual(coverage_check.day_counts("a 30-day trial"), [30])
+        self.assertEqual(coverage_check.day_counts("31 day trial and 14-day refund"), [14, 31])
