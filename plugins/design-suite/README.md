@@ -95,9 +95,9 @@ The ethics and design-system checks also have read-only agents: `ethics-reviewer
 
 </details>
 
-The usual order of work, starting from `ui-ux`. The task and flow come first, the specialist perspectives next, and the polish and accessibility passes once the structure holds.
+The design workflow starts with `ui-ux`, brings in Creative Partner for open-ended briefs, and uses specialist review, polish and accessibility passes to refine the design. Start with `screenshot-feedback` to review test screenshots and choose which findings to act on.
 
-![UI/UX routes open-ended briefs to Creative Partner and resumes interface design after the user chooses a direction, then coordinates specialists, polish and accessibility review.](assets/design-suite-workflow.svg)
+![UI/UX routes open-ended briefs to Creative Partner and resumes when the user chooses a direction. Screenshot feedback starts with test screenshots, ranks findings from read-only design review, and applies only changes the user approves.](assets/design-suite-workflow.svg)
 
 Each example below is a short sample of a skill's output. They all use one invented product, **Quill**, an invoicing app for freelancers. The screens, numbers and findings are made up. No skill publishes or changes anything on its own; every sample is a draft for you to review.
 
