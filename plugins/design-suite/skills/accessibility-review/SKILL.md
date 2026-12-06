@@ -34,6 +34,7 @@ Do not install dependencies. Use tools already present, or list the check as nee
 | `component-patterns.md` | A named widget is present: toggle, switch, tabs, collapsible, menus, tooltip or toggletip, carousel, theme switch, load more; also how to group findings by component |
 | `forms-and-errors.md` | Inputs, validation, submit flows, login, async updates, toasts, live regions |
 | `target-size-and-motion.md` | Small controls, drag and drop, responsive layout, zoom, animation, auto-playing content, timeouts |
+| `adhd-readers.md` | Content pages, READMEs and docs, or any request about readers with ADHD or attention difficulties |
 | `testing-methods.md` | Planning or running browser, screen-reader, or axe checks; findings log; report wording |
 
 ## Priority scale
