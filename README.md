@@ -10,7 +10,7 @@
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-7C3AED)
 ![Codex](https://img.shields.io/badge/Codex-plugin-10A37F)
 
-A plugin marketplace for AI coding agents — **12 plugins, 98 skills**. Installs natively into **Claude
+A plugin marketplace for AI coding agents — **12 plugins, 99 skills**. Installs natively into **Claude
 Code** and **OpenAI Codex**, and installs into roughly 77 more agents' skill folders through the
 Skills CLI. Documented skill support has been checked for only a few of those: Gemini CLI/Antigravity
 CLI, Cursor, GitHub Copilot, Windsurf, opencode and Cline. See [Compatibility](#compatibility).
@@ -46,7 +46,7 @@ Nine packs, grouped by the job rather than the technology. Each pack's README ca
 | [**release-ops**](./plugins/release-ops) | 10 | Deciding the version, waiting on CI, publishing, keeping dependencies current, watching production, handling incidents and support tickets, and auditing model API spend. | `version-check` `pr-wait` `the-waiting` `npm-publish` `dependency-upgrade` `observability-setup` `incident-response` `customer-support-triage` `llm-cost-audit` `vscode-marketplace-publish` |
 | [**product-strategy**](./plugins/product-strategy) | 15 | Deciding what to build and why — vision, strategy, value, objectives, roadmaps, discovery and pricing, taught as it goes. | `product-manager` `pm-vision` `pm-strategy` `pm-strategy-fit` `pm-canvas` `pm-value-proposition` `pm-objectives` `pm-roadmap` `pm-discovery` `pm-growth` `pm-market-analysis` `pm-capabilities` `pm-teams` `pm-visuals` `pricing-review` |
 | [**go-to-market**](./plugins/go-to-market) | 12 | Getting a product noticed on a small team's hours — positioning, copy, launches, community, outreach, email and measurement. | `marketing-lead` `mk-positioning` `mk-audience` `mk-copy` `mk-brand-kit` `mk-search` `mk-launch` `mk-community` `mk-founder-content` `mk-outreach` `mk-lifecycle` `mk-measurement` |
-| [**design-suite**](./plugins/design-suite) | 11 | Brainstorming unusual concepts and reviewing and shaping UI and UX work — flows and states, interface polish, art direction, accessibility against WCAG 2.2, dashboards, mobile, Apple and Android platform conventions, information architecture, and chat and assistant interfaces. | `ui-ux` `interface-polish` `art-direction` `accessibility-review` `dashboard-design` `mobile-design` `apple-platform-design` `android-platform-design` `information-architecture` `conversation-design` `creative-partner` |
+| [**design-suite**](./plugins/design-suite) | 12 | Brainstorming unusual concepts and reviewing and shaping UI and UX work — flows and states, interface polish, art direction, accessibility against WCAG 2.2, dashboards, mobile, Apple and Android platform conventions, information architecture, chat and assistant interfaces, and screenshot feedback. | `ui-ux` `interface-polish` `art-direction` `accessibility-review` `dashboard-design` `mobile-design` `apple-platform-design` `android-platform-design` `information-architecture` `conversation-design` `creative-partner` `screenshot-feedback` |
 | [**legal-prep**](./plugins/legal-prep) | 2 | Getting a product ready for a lawyer — `counsel-brief` builds a two-tier package of Word files (a cover, a counsel brief and a founders summary first, then the full-detail files), led by a legal assistant that coordinates ten read-only checking and review roles. `patent-prep` readies an invention for patent counsel. Not legal advice. | `counsel-brief` `patent-prep` |
 | [**codebase-intel**](./plugins/codebase-intel) | 5 | Building an accurate picture of a codebase, and the libraries it leans on, before changing it. | `codebase-health` `codebase-architecture-scanner` `grill-with-docs` `read-the-damn-docs` `teach-code-to-mastery` |
 
@@ -208,7 +208,7 @@ Agents (Claude Code): `audience-scout` `marketing-lead`
 </details>
 
 <details>
-<summary><b>design-suite</b> · 11 skills · 12 agents</summary>
+<summary><b>design-suite</b> · 12 skills · 12 agents</summary>
 
 | Skill | What it covers |
 |---|---|
@@ -222,6 +222,7 @@ Agents (Claude Code): `audience-scout` `marketing-lead`
 | `information-architecture` | You are organising navigation, labels, taxonomy, URLs or content types, or chasing a "people cannot find X" report. |
 | `interface-polish` | A screen works but looks uneven: spacing, radii, shadows, type, colour, dark mode, motion, or missing hover, focus, loading, empty and error states. |
 | `mobile-design` | A flow must work on phones and small windows: touch targets, navigation, mobile forms, slow or offline networks, and web-versus-native questions. |
+| `screenshot-feedback` | You tested a terminal box, a web page or an app screen and sent screenshots. It reads only what is visible, asks several design agents in parallel, ranks the findings, and applies only the items you approve. |
 | `ui-ux` | You are designing or reviewing a flow, screen, form, or state, or want a design brief or an implementation handoff. The entry point: it frames the user task, then routes to the skills below. |
 
 Agents (Claude Code): `accessibility-expert` `android-design-expert` `apple-design-expert` `dashboard-designer` `design-system-auditor` `design-ui-engineer` `direction-reviewer` `ethics-reviewer` `information-architect` `mobile-design-expert` `ui-ux-lead` `ux-designer`
@@ -345,6 +346,7 @@ Agents (Claude Code): `contract-reviewer` `facts-checker` `fix-confirmer` `gener
 | `redline` | [reporting-comms](./plugins/reporting-comms) |
 | `review-merge-pipeline` | [ship-pipeline](./plugins/ship-pipeline) |
 | `review-slop` | [ship-pipeline](./plugins/ship-pipeline) |
+| `screenshot-feedback` | [design-suite](./plugins/design-suite) |
 | `scrub-ai-tells` | [reporting-comms](./plugins/reporting-comms) |
 | `secrets-leak-audit` | [hardening](./plugins/hardening) |
 | `security-headers` | [hardening](./plugins/hardening) |
@@ -447,7 +449,7 @@ brief in its own `references/` folder and runs that step inline when the agent i
 ## Install
 
 Two steps: **add the marketplace once**, then **install whichever packs you want**. Skipping to
-"install everything" is a valid choice — it's 98 skills, all inert until their trigger matches.
+"install everything" is a valid choice — it's 99 skills, all inert until their trigger matches.
 
 Pick your tool, copy the command, then open its section below for the rest.
 
@@ -524,7 +526,7 @@ writes to each one's skills directory. No marketplace step — one command does 
 
 ```bash
 npx skills add stylusnexus/agent-plugins                    # choose interactively
-npx skills add stylusnexus/agent-plugins --skill '*'        # all 98 skills
+npx skills add stylusnexus/agent-plugins --skill '*'        # all 99 skills
 ```
 
 Skills install without a pack prefix. How you call one depends on the agent: `/prove-it` in Cursor,
