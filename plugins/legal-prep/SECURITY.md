@@ -28,6 +28,21 @@ The only network traffic is `gh` talking to GitHub, using your existing `gh` log
 or `exec`; programs are started with an argument list, so item numbers and
 search words are never run as commands.
 
+## patent-prep
+
+The scripts are in [`skills/patent-prep/scripts/`](skills/patent-prep/scripts/). They make no network requests.
+
+| Command | Reads | Writes | Runs other programs |
+| --- | --- | --- | --- |
+| `inventory`, `validate`, `next-question` | The matter folder | Nothing | `pdftotext` for PDF sources |
+| `render`, `leads`, `filing` | The matter folder or runs file | New numbered Word files in the folder you name | `pdftotext`, `pdfinfo` |
+| `approve-query`, `approve-files` | The approvals or filing file | The same file | `pdfinfo` |
+| `search` | The approvals file | Nothing | Opens your browser at the approved query URL |
+
+Approving and sending a query each need a person typing `yes` in a terminal. It guards against mistakes, not against a program that can already edit your files.
+
+An unpublished invention is sensitive. Your model provider receives what the agent reads. Approve that host before you use a real matter.
+
 ## What to know before you run it
 
 - **It reads private text.** Tracker items, comments and your documents can hold

@@ -1,0 +1,9 @@
+[
+  {
+    "destination": "espacenet",
+    "query": "irrigation median soil moisture valve",
+    "operator": "demo",
+    "date": "2026-01-15",
+    "sha256": "e161be294fe3fb02852b7a86c603c3d51eae39b8c2796f64586c7fd5d5d36fdd"
+  }
+]

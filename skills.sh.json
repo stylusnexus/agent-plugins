@@ -142,9 +142,10 @@
     },
     {
       "title": "legal-prep",
-      "description": "Getting a product ready for a lawyer — one skill builds a two-tier package of Word files (a cover, a counsel brief and a founders summary first, then the full-detail files), led by a legal assistant that coordinates ten read-only checking and review roles. Not legal advice.",
+      "description": "Getting a product ready for a lawyer — counsel-brief builds a two-tier package of Word files (a cover, a counsel brief and a founders summary first, then the full-detail files), led by a legal assistant that coordinates ten read-only checking and review roles. Not legal advice.",
       "skills": [
-        "counsel-brief"
+        "counsel-brief",
+        "patent-prep"
       ]
     },
     {

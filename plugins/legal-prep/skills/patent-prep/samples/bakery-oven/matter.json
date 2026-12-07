@@ -1,0 +1,66 @@
+{
+  "matter_id": "FX-002",
+  "title": "Crust-guided oven control",
+  "decision": "Whether a search is worth running.",
+  "evidence": [
+    {
+      "id": "E1",
+      "status": "documented",
+      "statement": "Camera feedback was added after the first sketch, so the sketch does not show it.",
+      "source": "S2",
+      "locator": "20 November",
+      "mechanism": "feedback loop",
+      "version": "20 November"
+    },
+    {
+      "id": "E2",
+      "status": "missing",
+      "statement": "No test of the effect on loaf quality.",
+      "source": "",
+      "locator": "",
+      "mechanism": "",
+      "version": ""
+    }
+  ],
+  "exposure": [
+    {
+      "id": "X1",
+      "status": "documented",
+      "event": "design",
+      "date": "12 October",
+      "content": "sketch",
+      "audience": "none",
+      "source": "S2",
+      "locator": "12 October"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "priority": 1,
+      "decision": "Is the feedback loop worth a search?",
+      "evidence": [
+        "E1",
+        "E2"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "path": "idea.md",
+      "type": "md",
+      "date": "unknown",
+      "status": "read",
+      "sha256": "02d0208680191149f59a85d3c5ed00328e2bf0e7b85a7436771cba0a49a246bb"
+    },
+    {
+      "id": "S2",
+      "path": "log.md",
+      "type": "md",
+      "date": "unknown",
+      "status": "read",
+      "sha256": "bd2a9bfc3bf242c608894ae90450d86cf1d255639cbebfaeca8e6b40aa042c56"
+    }
+  ]
+}

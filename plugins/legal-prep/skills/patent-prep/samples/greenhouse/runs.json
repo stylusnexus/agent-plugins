@@ -1,0 +1,20 @@
+[
+  {
+    "destination": "espacenet",
+    "query": "irrigation median soil moisture valve",
+    "operator": "demo",
+    "date": "2026-01-15",
+    "status": "opened",
+    "coverage": "incomplete: one query, one destination",
+    "leads": [
+      {
+        "publication": "EXAMPLE-0001 (invented)",
+        "date": "2019-05-02",
+        "passage": "paragraph 12",
+        "element": "median reading",
+        "question": "Does it act per zone?",
+        "verified": false
+      }
+    ]
+  }
+]

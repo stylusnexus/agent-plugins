@@ -39,6 +39,9 @@ It will not tell you what the law is or whether you are compliant. It makes sure
 | Skill | Use it when |
 | --- | --- |
 | `counsel-brief` | You are preparing for a lawyer consult, a launch, or a partner or funding review, and need every legal question laid out with the question, the open sub-questions, the decisions made and by whom, what is live or not live, and the linked issues and their status. It works for any product or service and assumes no tracker, repo or website. |
+| `patent-prep` | You have an invention and want patent counsel's time spent on judgment: dated evidence, open questions, a safe prior-art search and a filing checklist. |
+
+`patent-prep` runs by itself. It uses none of the agents below, and its scripts are in `skills/patent-prep/scripts/`.
 
 ## The agents
 
@@ -308,6 +311,7 @@ Writing both documents and any optional check (fix-confirmer, cold review, speci
 | Skill | Claude Code | Claude app | Codex | ChatGPT | Other agents |
 | --- | --- | --- | --- | --- | --- |
 | counsel-brief | ✔ | ◐ | ✔ | ◐ | ✔ |
+| patent-prep | ✔ | ◐ | ✔ | ◐ | ✔ |
 
 </details>
 
@@ -352,6 +356,31 @@ Stale in the September summary
 - "Online ordering is not live yet" -> launched October 12 (page text seen)
 - "Nothing signed with the delivery service" -> agreement signed October 20
 Removed before sharing: the owner's home address (1 place)
+```
+
+</details>
+
+<details>
+<summary><code>patent-prep</code>: dated evidence and open questions for patent counsel</summary>
+
+[![Claude: Code full, app partial](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%97%90-brightgreen)](../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT partial](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%97%90-brightgreen)](../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../README.md#compatibility)
+
+> **Limits.** Claude app and ChatGPT: Works from files you upload. The checks, the Word export and the search approval need a local machine.
+
+**Use it when:** You are about to talk to a patent attorney about something you built.
+
+**Try:** `Prepare the greenhouse sample matter for patent counsel.`
+
+**Skip it when:** You want claims drafted or a patentability opinion. Ask a patent attorney.
+
+Example output, invented data. This is AI preparation, not legal advice.
+
+```text
+COUNSEL UPDATE: Zoned irrigation controller
+Priority questions
+1. Which of these differences should be searched first? (Evidence: E1, E5, E6, E7)
+2. Does the March demo affect filing options? Missing: demo date and content (Evidence: X3)
+3. What contribution record do you need? (Evidence: E8)
 ```
 
 </details>

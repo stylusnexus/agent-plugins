@@ -1,0 +1,212 @@
+{
+  "matter_id": "FX-001",
+  "title": "Zoned irrigation controller",
+  "decision": "Which mechanism to search first and which filing routes remain.",
+  "jurisdictions": "unknown",
+  "evidence": [
+    {
+      "id": "E1",
+      "status": "documented",
+      "statement": "The median of sensor readings drives the valve decision.",
+      "source": "S2",
+      "locator": "Check of 2 June, item 1",
+      "mechanism": "valve decision",
+      "version": "2 June"
+    },
+    {
+      "id": "E2",
+      "status": "documented",
+      "statement": "Approval is required only for manual overrides.",
+      "source": "S2",
+      "locator": "item 2",
+      "mechanism": "approval",
+      "version": ""
+    },
+    {
+      "id": "E3",
+      "status": "documented",
+      "statement": "Only zones with a paired sensor are covered.",
+      "source": "S2",
+      "locator": "item 3",
+      "mechanism": "coverage",
+      "version": ""
+    },
+    {
+      "id": "E4",
+      "status": "documented",
+      "statement": "Visitors see a read-only dashboard.",
+      "source": "S2",
+      "locator": "item 4",
+      "mechanism": "dashboard",
+      "version": ""
+    },
+    {
+      "id": "E5",
+      "status": "documented",
+      "statement": "The 40 litre cap can be exceeded by one cycle.",
+      "source": "S2",
+      "locator": "item 5",
+      "mechanism": "water cap",
+      "version": ""
+    },
+    {
+      "id": "E6",
+      "status": "conflicting",
+      "statement": "Zones are chosen by sensor reading.",
+      "source": "S2",
+      "locator": "item 6",
+      "mechanism": "zone choice",
+      "version": "",
+      "conflicts_with": [
+        "E7"
+      ]
+    },
+    {
+      "id": "E7",
+      "status": "conflicting",
+      "statement": "Zones are chosen by a schedule.",
+      "source": "S1",
+      "locator": "Mechanism",
+      "mechanism": "zone choice",
+      "version": "",
+      "conflicts_with": [
+        "E6"
+      ]
+    },
+    {
+      "id": "E8",
+      "status": "missing",
+      "statement": "No dated record of who proposed the median step.",
+      "source": "",
+      "locator": "",
+      "mechanism": "",
+      "version": ""
+    }
+  ],
+  "exposure": [
+    {
+      "id": "X1",
+      "status": "documented",
+      "event": "merge",
+      "date": "3 March",
+      "content": "controller code",
+      "audience": "team",
+      "source": "S3",
+      "locator": "line 2"
+    },
+    {
+      "id": "X2",
+      "status": "documented",
+      "event": "deploy start",
+      "date": "5 March",
+      "content": "controller code",
+      "audience": "unknown",
+      "source": "S3",
+      "locator": "line 3",
+      "missing": "go-live time"
+    },
+    {
+      "id": "X3",
+      "status": "documented",
+      "event": "public mention",
+      "date": "March, day unknown",
+      "content": "demo",
+      "audience": "trade show",
+      "source": "S3",
+      "locator": "line 4",
+      "missing": "what was shown"
+    }
+  ],
+  "interview": {
+    "baseline": {
+      "answer": "A timer opens each valve on a schedule.",
+      "source": "S1",
+      "locator": "Mechanism"
+    },
+    "difference": {
+      "answer": "The median of paired sensor readings drives each zone.",
+      "source": "S2",
+      "locator": "item 1"
+    },
+    "effect": {
+      "answer": "One faulty sensor should not open a valve. No test yet."
+    }
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "priority": 1,
+      "decision": "Which of these differences should be searched first?",
+      "evidence": [
+        "E1",
+        "E5",
+        "E6",
+        "E7"
+      ]
+    },
+    {
+      "id": "Q2",
+      "priority": 2,
+      "decision": "Does the March demo affect filing options?",
+      "evidence": [
+        "X3"
+      ],
+      "missing": "demo date and content"
+    },
+    {
+      "id": "Q3",
+      "priority": 3,
+      "decision": "What contribution record do you need?",
+      "evidence": [
+        "E8"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "path": "disclosure.md",
+      "type": "md",
+      "date": "unknown",
+      "sha256": "984da747dc9eeec09775f7802553ee16d9e5045a9e651a41234ad91f1fdbfdc3",
+      "status": "read",
+      "reason": ""
+    },
+    {
+      "id": "S2",
+      "path": "engineering.md",
+      "type": "md",
+      "date": "unknown",
+      "sha256": "ae6e3e929deeabb887613df0115d555969c7d8aa5cf7cf0ae72aaee05613cc61",
+      "status": "read",
+      "reason": ""
+    },
+    {
+      "id": "S3",
+      "path": "exposure.md",
+      "type": "md",
+      "date": "unknown",
+      "sha256": "e6e3de6e99effcac460873899275e45cec7a812ee0bb749e95ca0f047cbe3aef",
+      "status": "read",
+      "reason": ""
+    },
+    {
+      "id": "S4",
+      "path": "whiteboard.png",
+      "type": "png",
+      "date": "unknown",
+      "sha256": "4c4b6a3be1314ab86138bef4314dde022e600960d8689a2c8f8631802d20dab6",
+      "status": "skipped",
+      "reason": "unsupported type .png"
+    },
+    {
+      "id": "S5",
+      "path": "interview-transcript.txt",
+      "type": "txt",
+      "date": "unknown",
+      "sha256": "",
+      "status": "missing",
+      "reason": "file not found"
+    }
+  ]
+}
