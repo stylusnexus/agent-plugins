@@ -9,6 +9,7 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 import threading
 import unittest
@@ -431,7 +432,10 @@ class KeepCli(unittest.TestCase):
         )
 
     def record(self, url, *extra):
-        return self.keep("record", url, "--out", str(self.out), *extra)
+        res = self.keep("record", url, "--out", str(self.out), *extra)
+        if res.returncode and "already exists" not in res.stderr:
+            print(f"keep.mjs record exited {res.returncode}: {res.stderr}{res.stdout}", file=sys.stderr)
+        return res
 
     def check(self, url, *extra):
         return self.keep("check", url, "--out", str(self.out), *extra)
