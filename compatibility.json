@@ -844,6 +844,31 @@
         "note": "The helper scripts need Python 3, and the tracker script needs the GitHub CLI. Without helper agents the stages run in order."
       }
     },
+    "patent-prep": {
+      "pack": "legal-prep",
+      "claude": {
+        "code": {
+          "level": "full"
+        },
+        "app": {
+          "level": "partial",
+          "note": "Works from files you upload. The checks, the Word export and the search approval need a local machine."
+        }
+      },
+      "codex_chatgpt": {
+        "codex": {
+          "level": "full"
+        },
+        "chatgpt": {
+          "level": "partial",
+          "note": "Works from files you upload. The checks, the Word export and the search approval need a local machine."
+        }
+      },
+      "other": {
+        "level": "full",
+        "note": "The scripts need Python 3.9 or later. PDF input needs pdftotext."
+      }
+    },
     "llm-app-security": {
       "pack": "hardening",
       "claude": {

@@ -518,3 +518,9 @@ IAITAM
 CSAM
 itam
 COGA
+pdftotext
+pdfinfo
+inventorship
+espacenet
+patentscope
+USPTO

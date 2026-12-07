@@ -1,0 +1,28 @@
+{
+  "discrepancies": [
+    {
+      "claim": "averaged readings",
+      "evidence": "E1"
+    },
+    {
+      "claim": "always waits for approval",
+      "evidence": "E2"
+    },
+    {
+      "claim": "every zone covered",
+      "evidence": "E3"
+    },
+    {
+      "claim": "same dashboard for all",
+      "evidence": "E4"
+    },
+    {
+      "claim": "hard water cap",
+      "evidence": "E5"
+    },
+    {
+      "claim": "chosen by schedule",
+      "evidence": "E6"
+    }
+  ]
+}

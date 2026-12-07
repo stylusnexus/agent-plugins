@@ -1,0 +1,33 @@
+{
+  "matter_id": "FX-001",
+  "title": "Zoned irrigation controller",
+  "inventors": [
+    "Inventor A"
+  ],
+  "required_roles": [
+    "specification",
+    "drawings"
+  ],
+  "files": [
+    {
+      "path": "specification.docx",
+      "role": "specification",
+      "title": "Zoned irrigation controller",
+      "inventors": [
+        "Inventor A"
+      ]
+    },
+    {
+      "path": "drawings.docx",
+      "role": "drawings"
+    }
+  ],
+  "coverage": [
+    {
+      "difference": "median valve decision",
+      "description": "specification, decision loop",
+      "figure": "FIG. 2",
+      "example": "one dry zone"
+    }
+  ]
+}
