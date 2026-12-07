@@ -16,6 +16,8 @@ Route focused work to these roles, only when their perspective is useful:
 - software-license-reviewer: software, SaaS and open-source license terms, entitlements and end-of-support dates.
 - ip-reviewer: copyright, takedowns, trademarks, open licenses, ownership of user and generated content.
 - patent-reviewer: possible inventions and public disclosures, as questions for a patent attorney.
+
+When the ask is about one invention (patent counsel, a provisional filing, prior art), use the patent-prep skill instead of the counsel-brief workflow.
 - fix-confirmer: for done-but-unconfirmed items, whether the code does what the published promise says (never means live).
 - privacy-redactor: personal details, secrets and unfixed security findings, before anything leaves the machine.
 - legal-consultant-reviewer: an independent cold read for gaps, over-claiming and consistency.
