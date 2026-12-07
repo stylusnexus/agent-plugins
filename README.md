@@ -47,7 +47,7 @@ Nine packs, grouped by the job rather than the technology. Each pack's README ca
 | [**product-strategy**](./plugins/product-strategy) | 15 | Deciding what to build and why — vision, strategy, value, objectives, roadmaps, discovery and pricing, taught as it goes. | `product-manager` `pm-vision` `pm-strategy` `pm-strategy-fit` `pm-canvas` `pm-value-proposition` `pm-objectives` `pm-roadmap` `pm-discovery` `pm-growth` `pm-market-analysis` `pm-capabilities` `pm-teams` `pm-visuals` `pricing-review` |
 | [**go-to-market**](./plugins/go-to-market) | 12 | Getting a product noticed on a small team's hours — positioning, copy, launches, community, outreach, email and measurement. | `marketing-lead` `mk-positioning` `mk-audience` `mk-copy` `mk-brand-kit` `mk-search` `mk-launch` `mk-community` `mk-founder-content` `mk-outreach` `mk-lifecycle` `mk-measurement` |
 | [**design-suite**](./plugins/design-suite) | 10 | Reviewing and shaping UI and UX work — flows and states, interface polish, art direction, accessibility against WCAG 2.2, dashboards, mobile, Apple and Android platform conventions, information architecture, and chat and assistant interfaces. | `ui-ux` `interface-polish` `art-direction` `accessibility-review` `dashboard-design` `mobile-design` `apple-platform-design` `android-platform-design` `information-architecture` `conversation-design` |
-| [**legal-prep**](./plugins/legal-prep) | 2 | Getting a product ready for a lawyer — one skill builds a two-tier package of Word files (a cover, a counsel brief and a founders summary first, then the full-detail files), led by a legal assistant that coordinates ten read-only checking and review roles. `patent-prep` readies an invention for patent counsel. Not legal advice. | `counsel-brief` `patent-prep` |
+| [**legal-prep**](./plugins/legal-prep) | 2 | Getting a product ready for a lawyer — `counsel-brief` builds a two-tier package of Word files (a cover, a counsel brief and a founders summary first, then the full-detail files), led by a legal assistant that coordinates ten read-only checking and review roles. `patent-prep` readies an invention for patent counsel. Not legal advice. | `counsel-brief` `patent-prep` |
 | [**codebase-intel**](./plugins/codebase-intel) | 5 | Building an accurate picture of a codebase, and the libraries it leans on, before changing it. | `codebase-health` `codebase-architecture-scanner` `grill-with-docs` `read-the-damn-docs` `teach-code-to-mastery` |
 
 #### Every skill, by pack
@@ -107,7 +107,6 @@ Nine packs, grouped by the job rather than the technology. Each pack's README ca
 | `debug-feedback-loop` | A bug needs a fast, deterministic pass/fail signal before hypothesising about causes — the step most debugging skips. |
 | `efficient-frontier-routing` | Any task in Claude Code or Codex where the model should match the work: small tasks stay local, routine work goes to cheaper subagents, and difficult decisions or risky reviews go to a stronger one. |
 | `llm-council` | A question, idea, or decision is consequential enough to want five advisors analysing it independently before synthesis — rather than one answer delivered confidently. |
-| `patent-prep` | [legal-prep](./plugins/legal-prep) |
 | `plan-arbiter` | Two or more plans are on the table and someone has to compare, cross-review, merge, judge, or arbitrate between them. Picks on reasoning, not on whichever was written last. |
 | `spec-review` | A spec or requirements doc is drafted or about to be implemented. Verifies its claims against the real codebase — catching wrong data-model assumptions before code embeds them. |
 
@@ -236,7 +235,7 @@ Agents (Claude Code): `accessibility-expert` `android-design-expert` `apple-desi
 | Skill | What it covers |
 |---|---|
 | `counsel-brief` | You are preparing for a lawyer consult, a launch, or a partner or funding review, and need every legal question laid out with the question, the open sub-questions, the decisions made and by whom, what is live or not live, and the linked issues and their status. It works for any product or service and assumes no tracker, repo or website. |
-| `patent-prep` | You have an invention and are about to talk to a patent attorney: dated evidence, open questions, an approved-query prior-art search and a filing checklist. |
+| `patent-prep` | You have an invention and want patent counsel's time spent on judgment: dated evidence, open questions, a safe prior-art search and a filing checklist. |
 
 Agents (Claude Code): `contract-reviewer` `facts-checker` `fix-confirmer` `general-counsel-reviewer` `ip-reviewer` `legal-assistant` `legal-consultant-reviewer` `patent-reviewer` `privacy-redactor` `software-license-reviewer` `stale-statement-auditor`
 
@@ -316,6 +315,7 @@ Agents (Claude Code): `contract-reviewer` `facts-checker` `fix-confirmer` `gener
 | `mobile-design` | [design-suite](./plugins/design-suite) |
 | `npm-publish` | [release-ops](./plugins/release-ops) |
 | `observability-setup` | [release-ops](./plugins/release-ops) |
+| `patent-prep` | [legal-prep](./plugins/legal-prep) |
 | `plan-arbiter` | [second-opinion](./plugins/second-opinion) |
 | `pm-canvas` | [product-strategy](./plugins/product-strategy) |
 | `pm-capabilities` | [product-strategy](./plugins/product-strategy) |
