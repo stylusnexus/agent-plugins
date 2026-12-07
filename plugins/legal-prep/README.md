@@ -2,6 +2,8 @@
 
 Get a small-business product ready for a lawyer. One skill builds a counsel brief and a plain-words founders summary from the same facts, and a lead agent coordinates ten read-only roles that check, compare and review it.
 
+A second skill, `patent-prep`, does the same kind of homework for an invention before you see patent counsel.
+
 > [!IMPORTANT]
 > **What this is, and what it is not.**
 >
@@ -22,6 +24,7 @@ A lawyer's hour is expensive, and most of it goes on finding out what is true. T
 
 | Use case | What you get |
 | --- | --- |
+| **You built something you may want to patent** | `patent-prep`: a dated evidence table, a one-page update for patent counsel, a prior-art search you approve, and a filing checklist. |
 | **A lawyer consult is coming** | Every open legal question in one register: what is asked, what you decided, what is live, and the evidence. Counsel starts at the questions, not at "what is the situation?" |
 | **You changed the product since you last wrote it down** | A list of statements in your Terms, Privacy page, notes and emails that are now out of date, with the old wording, the new fact and the source. |
 | **A launch, a funding round or a partner review is coming** | A brief you can hand over, and a founders summary in plain words, built from the same facts. |
@@ -32,7 +35,7 @@ A lawyer's hour is expensive, and most of it goes on finding out what is true. T
 
 It will not tell you what the law is or whether you are compliant. It makes sure your lawyer is working from the facts.
 
-## The skill
+## The skills
 
 **Install.** The scripts live inside the skill folder (`skills/counsel-brief/scripts/`), so they install with the skill, whether you install the whole pack as a plugin or copy only the `counsel-brief` skill into an agent's skills folder. They need Python 3 and nothing else, and the evidence script also needs the [`gh` CLI](https://cli.github.com/) signed in if your tracker is on GitHub. The agents (`agents/`) come only with the full plugin install; without them the roles are not predefined, so the skill's helpers run as general-purpose agents given the role rules in their prompts (our test runs worked this way). See [SECURITY.md](SECURITY.md) for what the scripts read and write.
 
@@ -59,7 +62,15 @@ It will not tell you what the law is or whether you are compliant. It makes sure
 | `legal-consultant-reviewer` | An independent cold read for gaps, over-claiming and consistency. | Optional cold review, recommended |
 | `general-counsel-reviewer` | A business-level ranking of risks, what the founders decide, and the order to ask outside counsel. | Optional, on request |
 
+## The flow
+
+![counsel-brief checks your documents and product, writes a brief and a founders summary, and hands them to your lawyer; patent-prep records dated evidence and your answers, writes a counsel update for patent counsel, runs a prior-art search only when you approve it, then checks the filing files that you submit yourself.](assets/legal-prep-workflow.svg)
+
 ## What you get
+
+**From `patent-prep`:** a one-page counsel update and an evidence table as numbered Word files, plus a prior-art leads file or filing checklist when you ask. A finished example is in [`samples/greenhouse/drafts/`](skills/patent-prep/samples/greenhouse/drafts).
+
+**From `counsel-brief`:**
 
 One folder of Word files, built in two tiers. Nothing in it is a PDF.
 
@@ -213,6 +224,8 @@ Preparation, not legal advice. Every legal reading is a question for counsel.
 
 ## How it works
 
+### counsel-brief
+
 Two kinds of work, kept apart because they cost very differently. **Scripts are free** (standard-library Python, no model). **Helper agents cost about 100,000 tokens each** before they read a word. So scripts do every check that is mechanical, and a helper is started only for reading and judgment.
 
 ```text
@@ -278,6 +291,17 @@ Two kinds of work, kept apart because they cost very differently. **Scripts are 
 **Known limits.** The status check can flag a status word that sits near an item number but belongs to another item (it flagged #4185 once in error). An item that nobody labeled, no document names, nothing has touched since, and whose title shares no search word is not found. Whether a change merged into dev has reached production cannot be proved from the tracker when changes reach main as squashed batches; the facts checker uses the release notes' list of included changes. `run_state.py level --tokens N` adds N to the running total.
 
 **What the lead must do.** It decides which optional checks the package needs and records each with the evidence. It must ask you about every one it thinks is needed, and it cannot deliver until you have answered. It never reviews its own documents.
+
+### patent-prep
+
+1. Hashes the files you select. It reads nothing else in the matter.
+2. Builds evidence rows labeled documented, reported, inferred, conflicting or missing.
+3. Asks you five questions about the invention, one at a time.
+4. Writes the counsel update and evidence table.
+5. On request, opens a prior-art search after you type `yes` in your own terminal.
+6. On request, checks a U.S. provisional filing package. You sign, pay and submit.
+
+It starts no helper agents. The cost figures below are for `counsel-brief` only.
 
 ## What a run costs
 
