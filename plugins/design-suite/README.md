@@ -1,8 +1,8 @@
 # Design Suite
 
-A design lead plus nine focused skills for UI/UX work: user flows and screen states, interface polish (spacing, type, colour, motion), art direction for websites and app screens, accessibility review against WCAG 2.2, dashboards, mobile and responsive design, Apple and Android platform conventions, information architecture, and chat and assistant interfaces.
+A design lead plus ten focused skills for creative exploration and UI/UX work: brainstorming unusual concepts, user flows and screen states, interface polish (spacing, type, colour, motion), art direction for websites and app screens, accessibility review against WCAG 2.2, dashboards, mobile and responsive design, Apple and Android platform conventions, information architecture, and chat and assistant interfaces.
 
-These are AI review perspectives. They inspect your real interface and return specific, checkable findings, but they are not user research, an accessibility audit, or a stand-in for testing with real people. Every skill labels its output as expert review and lists the checks that still need real users, a browser, or assistive technology.
+The creative partner develops ideas with you. For interface reviews, the design team inspects the available evidence, labels findings as expert review and identifies checks that still need real users, a browser or assistive technology.
 
 ---
 
@@ -15,6 +15,7 @@ These are AI review perspectives. They inspect your real interface and return sp
 | `art-direction` | A page or screen looks generic, templated or "AI-made", or you are building a landing page, portfolio, product page or app screen and want a deliberate look: it deals researched directions, enforces a no-slop house style and checks the result in a real browser. |
 | `accessibility-review` | You want a keyboard, screen-reader, contrast, reflow, target-size or motion review against WCAG 2.2 AA, with prioritised findings and fixes. |
 | `dashboard-design` | You are designing or fixing a dashboard, console, status view, or data-heavy screen, including stale, missing and partial data. |
+| `creative-partner` | Explore three increasingly daring ideas, then develop one or a combination through conversation. |
 | `conversation-design` | You are designing or reviewing a chat, assistant or bot: replies and openers, what happens when input fails, escape routes to a person, context across turns, tone, and the chat screen itself (typing, streaming, stop, retry). |
 | `mobile-design` | A flow must work on phones and small windows: touch targets, navigation, mobile forms, slow or offline networks, and web-versus-native questions. |
 | `apple-platform-design` | A screen ships on iOS, iPadOS, macOS or watchOS and must follow Apple conventions: tab bars and sheets, Dynamic Type, SF Symbols, safe areas, haptics, the Mac menu bar, VoiceOver and Reduce Motion handling. |
@@ -38,6 +39,7 @@ The `ux-review` skill in the [`ship-pipeline`](../ship-pipeline) pack rates scre
 | `art-direction` | The visual idea and look of a page or screen: the chosen direction, type system, palette, photographs, section blueprints, the browser inspection and look-and-fix loop, a source lint whose rules can be waived with a recorded reason, and a redesign check that the new page kept the old page's links, forms and fields, with an up-front warning on framework pages whose click handlers it cannot see |
 | `accessibility-review` | WCAG 2.2 AA findings, evidence tags (verified or needs test), component-pattern checks reported by component, and the list of checks not performed. Never states that an interface is compliant |
 | `dashboard-design` | Decision-first layout, freshness and provenance, data states, thresholds, chart and number choices, and chart integrity checks |
+| `creative-partner` | Three creative directions, one move at a time on the chosen idea, and a visual prototype or technical handoff when requested |
 | `conversation-design` | The script and flow of a conversation: bounded choices, repair paths for every input that can fail, escape and handoff, context rules, voice, drop-off measurement, and the chat-specific states. Accessibility and consent details defer to `accessibility-review` and `ui-ux` |
 | `mobile-design` | Platform-neutral touch (including reach zones and target sizes), narrow-width layout, input and keyboards, asset and loading checks, offline behaviour, and the web-versus-native question |
 | `apple-platform-design` | Apple conventions: tab bars, navigation stacks, sheets, SF Symbols, Dynamic Type, safe areas, haptics, iPad multitasking, the macOS menu bar and windows, watchOS screens, and the design-level VoiceOver and Reduce Motion hooks |
@@ -79,6 +81,7 @@ The ethics and design-system checks also have read-only agents: `ethics-reviewer
 | apple-platform-design | ✔ | ✔ | ✔ | ✔ | ✔ |
 | art-direction | ✔ | ◐ | ✔ | ◐ | ◐ |
 | dashboard-design | ✔ | ✔ | ✔ | ✔ | ✔ |
+| creative-partner | ✔ | ◐ | ✔ | ◐ | ◐ |
 | conversation-design | ✔ | ✔ | ✔ | ✔ | ✔ |
 | information-architecture | ✔ | ✔ | ✔ | ✔ | ✔ |
 | interface-polish | ✔ | ◐ | ✔ | ◐ | ✔ |
@@ -94,6 +97,27 @@ The usual order of work, starting from `ui-ux`. The task and flow come first, th
 ![ui-ux frames the task and routes to the specialist skills it needs; the usual order then runs through interface-polish and accessibility-review, whose findings go back to ui-ux.](assets/design-suite-workflow.svg)
 
 Each example below is a short sample of a skill's output. They all use one invented product, **Quill**, an invoicing app for freelancers. The screens, numbers and findings are made up. No skill publishes or changes anything on its own; every sample is a draft for you to review.
+
+<details>
+<summary><code>creative-partner</code>: three ways to reimagine an invoice</summary>
+
+[![Claude: Code full, app partial](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%97%90-brightgreen)](../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT partial](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%97%90-brightgreen)](../../README.md#compatibility) [![Other agents: partial](https://img.shields.io/badge/Other%20agents-%E2%97%90-yellow)](../../README.md#compatibility)
+
+> **Limits.** Claude app and ChatGPT and Other agents: Visual prototypes depend on the available rendering and preview tools. In a text-only session the partner can provide a captioned storyboard.
+
+**Use it when:** You want wild ideas or have a strange idea you want someone to explore with you.
+
+**Try:** `What could a Quill invoice let a client experience?`
+
+**Skip it when:** You already chose a flow and need its screens and states designed. Use ui-ux.
+
+1. Tap a line item to hear the freelancer recall the moment a stubborn problem finally gave way.
+2. Unfold the invoice into an illustrated map. Each stop shows a decision the client made that changed the work.
+3. The client writes the last line item themselves, naming what mattered most and assigning it a price. One client might welcome the chance to reward invisible work. Another might resent negotiating after delivery.
+
+Which detail would you keep, combine, or push further?
+
+</details>
 
 <details>
 <summary><code>ui-ux</code>: a design brief with findings tagged by kind</summary>
@@ -433,7 +457,7 @@ Codex agent files have no tool list, so the no-edit rule of the ux-designer, eth
 ### Everything else — Cursor, Copilot, Gemini CLI, Windsurf, Zed, opencode, Cline, Continue, Hermes, and ~60 more
 
 ```bash
-npx skills add stylusnexus/agent-plugins --skill accessibility-review android-platform-design apple-platform-design art-direction conversation-design dashboard-design information-architecture interface-polish mobile-design ui-ux
+npx skills add stylusnexus/agent-plugins --skill accessibility-review android-platform-design apple-platform-design art-direction conversation-design creative-partner dashboard-design information-architecture interface-polish mobile-design ui-ux
 ```
 
 Skills arrive un-namespaced on this path, so most agents invoke them as `/ui-ux`; Windsurf uses `@ui-ux`, opencode shows `/ui-ux` only when the skill sets an opencode-specific metadata field, and Gemini CLI activates a skill itself after you approve it.

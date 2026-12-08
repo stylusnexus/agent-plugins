@@ -7,6 +7,8 @@ description: "Use when the user asks to design, review, critique or improve a pr
 
 Help the product owner shape an interface around a real user task. Inspect the current product, its users and its existing conventions first. Do not invent user research, product requirements or evidence. Everything here is an AI design perspective, not user research.
 
+For a brief that asks for wild ideas or wants to develop a strange seed, route to `creative-partner` and use its conversational format. Return to interface design when the user chooses that direction.
+
 ## When to use
 
 - Designing or reviewing a flow, screen, form, empty or error state, or interaction.
