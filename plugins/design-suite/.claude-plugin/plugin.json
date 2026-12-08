@@ -1,6 +1,6 @@
 {
   "name": "design-suite",
-  "description": "A design lead plus nine focused skills for UI/UX work: user flows and screen states, interface polish (spacing, type, colour, motion), art direction for websites and app screens, accessibility review against WCAG 2.2, dashboards, mobile and responsive design, Apple and Android platform conventions, information architecture, and chat and assistant interfaces. These are AI review perspectives that give specific, checkable findings; they do not replace testing with real users or assistive-technology audits.",
+  "description": "A design lead plus ten focused skills for creative exploration and UI/UX work: brainstorming unusual concepts, user flows and screen states, interface polish (spacing, type, colour, motion), art direction for websites and app screens, accessibility review against WCAG 2.2, dashboards, mobile and responsive design, Apple and Android platform conventions, information architecture, and chat and assistant interfaces. The creative partner develops ideas through conversation. Interface reviews give specific, checkable findings for validation with real users and assistive technology.",
   "author": {
     "name": "Stylus Nexus"
   },
@@ -9,6 +9,7 @@
   "license": "MIT",
   "keywords": [
     "design",
+    "brainstorming",
     "ui",
     "ux",
     "accessibility",

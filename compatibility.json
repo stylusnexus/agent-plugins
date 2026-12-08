@@ -352,6 +352,31 @@
         "note": "Optional cross-references to other pack skills need the whole pack."
       }
     },
+    "creative-partner": {
+      "pack": "design-suite",
+      "claude": {
+        "code": {
+          "level": "full"
+        },
+        "app": {
+          "level": "partial",
+          "note": "Visual prototypes depend on the available rendering and preview tools. In a text-only session the partner can provide a captioned storyboard."
+        }
+      },
+      "codex_chatgpt": {
+        "codex": {
+          "level": "full"
+        },
+        "chatgpt": {
+          "level": "partial",
+          "note": "Visual prototypes depend on the available rendering and preview tools. In a text-only session the partner can provide a captioned storyboard."
+        }
+      },
+      "other": {
+        "level": "partial",
+        "note": "Visual prototypes depend on the available rendering and preview tools. In a text-only session the partner can provide a captioned storyboard."
+      }
+    },
     "customer-support-triage": {
       "pack": "release-ops",
       "claude": {
