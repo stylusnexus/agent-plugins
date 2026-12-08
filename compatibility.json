@@ -1984,6 +1984,31 @@
         "level": "full"
       }
     },
+    "screenshot-feedback": {
+      "pack": "design-suite",
+      "claude": {
+        "code": {
+          "level": "full"
+        },
+        "app": {
+          "level": "partial",
+          "note": "Requires image input. Without specialist agents, the host reviews from the four perspectives itself."
+        }
+      },
+      "codex_chatgpt": {
+        "codex": {
+          "level": "full"
+        },
+        "chatgpt": {
+          "level": "partial",
+          "note": "Requires image input. Without specialist agents, the host reviews from the four perspectives itself."
+        }
+      },
+      "other": {
+        "level": "partial",
+          "note": "Requires image input. Without specialist agents, the host reviews from the four perspectives itself."
+      }
+    },
     "scrub-ai-tells": {
       "pack": "reporting-comms",
       "claude": {

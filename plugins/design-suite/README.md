@@ -1,6 +1,6 @@
 # Design Suite
 
-A design lead plus ten focused skills for creative exploration and UI/UX work: brainstorming unusual concepts, user flows and screen states, interface polish (spacing, type, colour, motion), art direction for websites and app screens, accessibility review against WCAG 2.2, dashboards, mobile and responsive design, Apple and Android platform conventions, information architecture, and chat and assistant interfaces.
+A design lead plus eleven focused skills for creative exploration and UI/UX work: brainstorming unusual concepts, user flows and screen states, interface polish (spacing, type, colour, motion), art direction for websites and app screens, accessibility review against WCAG 2.2, dashboards, mobile and responsive design, Apple and Android platform conventions, information architecture, chat and assistant interfaces, and screenshot feedback.
 
 The creative partner develops ideas with you. For interface reviews, the design team inspects the available evidence, labels findings as expert review and identifies checks that still need real users, a browser or assistive technology.
 
@@ -20,11 +20,12 @@ The creative partner develops ideas with you. For interface reviews, the design 
 | `mobile-design` | A flow must work on phones and small windows: touch targets, navigation, mobile forms, slow or offline networks, and web-versus-native questions. |
 | `apple-platform-design` | A screen ships on iOS, iPadOS, macOS or watchOS and must follow Apple conventions: tab bars and sheets, Dynamic Type, SF Symbols, safe areas, haptics, the Mac menu bar, VoiceOver and Reduce Motion handling. |
 | `android-platform-design` | A screen ships on Android and must follow Material 3 and platform behaviour: navigation bar, rail and drawer by window size, edge-to-edge, predictive back, dynamic color, 48dp targets, TalkBack and font scaling. |
+| `screenshot-feedback` | You tested a terminal box, a web page or an app screen and sent screenshots. It reads only what is visible, asks several design agents in parallel, ranks the findings, and applies only the items you approve. |
 | `information-architecture` | You are organising navigation, labels, taxonomy, URLs or content types, or chasing a "people cannot find X" report. |
 
 Twelve Claude Code agents ship alongside, each a bounded role that reads the matching skill first: `ui-ux-lead` (the design lead), `design-ui-engineer` (implements an approved design), `dashboard-designer`, `accessibility-expert`, `mobile-design-expert`, `apple-design-expert`, `android-design-expert`, `information-architect`, `ux-designer` (checks that users can find things, reviews changes for UX regressions, files issues), `ethics-reviewer` (read-only: manipulative patterns, consent, cancellation and data handling; design-level, not legal advice), `design-system-auditor` (read-only: duplicates, naming, intake rules and token discipline) and `direction-reviewer` (judges a built page from screenshots and the direction sheet only; pages, not app screens). They ship as Claude Code agents in `agents/` and as Codex agents in `codex-agents/` (generated from the Claude ones, with a test that keeps them in step). The Skills CLI installs skills, not agents. Every skill works without them. How the agents work together: `ui-ux-lead` routes to the specialists; a specialist never delegates. When a finding belongs to another role, it ends with `Out of scope: <role>, <reason>` and the caller (the lead, or you) decides whether to route it. This is a convention of this pack, written into each agent's instructions. Neither Claude Code nor Codex documents how a specialist treats such a line, so the agents follow it as an instruction rather than a platform feature. If you run a specialist directly, with no lead agent, you get the one-line `Out of scope` notes and start the named agent yourself.
 
-The `ux-review` skill in the [`ship-pipeline`](../ship-pipeline) pack rates screenshots against a UX checklist. This pack's skills are complementary: they work from the product, its code and your description rather than from a folder of screenshots, and `ux-review` can feed them findings to act on.
+The `ux-review` skill in the [`ship-pipeline`](../ship-pipeline) pack rates screenshots against a UX checklist. This pack's skills are complementary: they work from the product, its code and your description rather than from a folder of screenshots, and `ux-review` can feed them findings to act on. Start directly with `screenshot-feedback` when you have test screenshots. Design reviewers return ranked findings, and you choose which changes to apply. With your permission, `ux-review` can capture screenshots of a web page.
 
 ---
 
@@ -44,6 +45,7 @@ The `ux-review` skill in the [`ship-pipeline`](../ship-pipeline) pack rates scre
 | `mobile-design` | Platform-neutral touch (including reach zones and target sizes), narrow-width layout, input and keyboards, asset and loading checks, offline behaviour, and the web-versus-native question |
 | `apple-platform-design` | Apple conventions: tab bars, navigation stacks, sheets, SF Symbols, Dynamic Type, safe areas, haptics, iPad multitasking, the macOS menu bar and windows, watchOS screens, and the design-level VoiceOver and Reduce Motion hooks |
 | `android-platform-design` | Android and Material 3 conventions: navigation bar, rail and drawer, window size classes, edge-to-edge, predictive back, dynamic color, snackbars and dialogs, and the design-level TalkBack and font-scale hooks |
+| `screenshot-feedback` | Reading screenshots without inventing text, the finding format, ranking to 7 items, and asking before any change. Hands screen capture to `ux-review` (ship-pipeline pack) when the person agrees. |
 | `information-architecture` | Hierarchy, navigation, labels, taxonomy, URLs and the content model, with a redirect plan for any move |
 
 Exact contrast ratios, target sizes and screen-reader behaviour belong to `accessibility-review`; `interface-polish` and the two platform skills point there rather than restating them. `mobile-design` keeps the rules that hold on any phone (touch, offline, forms); `apple-platform-design` and `android-platform-design` own what is specific to one platform, and each says which platform value (44 pt, 48 dp) it is quoting. Product strategy, pricing and priority stay with you.
@@ -86,17 +88,48 @@ The ethics and design-system checks also have read-only agents: `ethics-reviewer
 | information-architecture | ✔ | ✔ | ✔ | ✔ | ✔ |
 | interface-polish | ✔ | ◐ | ✔ | ◐ | ✔ |
 | mobile-design | ✔ | ✔ | ✔ | ✔ | ✔ |
+| screenshot-feedback | ✔ | ◐ | ✔ | ◐ | ◐ |
 | ui-ux | ✔ | ✔ | ✔ | ✔ | ✔ |
 
 ✔ full · ◐ partial · ✖ no. What each host means, and the limits behind each mark: [Compatibility](../../README.md#compatibility).
 
 </details>
 
-The usual order of work, starting from `ui-ux`. The task and flow come first, the specialist perspectives next, and the polish and accessibility passes once the structure holds.
+The design workflow starts with `ui-ux`, brings in Creative Partner for open-ended briefs, and uses specialist review, polish and accessibility passes to refine the design. Start with `screenshot-feedback` to review test screenshots and choose which findings to act on.
 
-![UI/UX routes open-ended briefs to Creative Partner and resumes interface design after the user chooses a direction, then coordinates specialists, polish and accessibility review.](assets/design-suite-workflow.svg)
+![UI/UX routes open-ended briefs to Creative Partner and resumes when the user chooses a direction. Screenshot feedback starts with test screenshots, ranks findings from read-only design review, and applies only changes the user approves.](assets/design-suite-workflow.svg)
 
 Each example below is a short sample of a skill's output. They all use one invented product, **Quill**, an invoicing app for freelancers. The screens, numbers and findings are made up. No skill publishes or changes anything on its own; every sample is a draft for you to review.
+
+<details>
+<summary><code>screenshot-feedback</code>: ranked design feedback from your test screenshots</summary>
+
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app partial · Codex full · ChatGPT partial · Other agents partial
+> **Limits.** Claude app and ChatGPT and Other agents: Requires image input. Without specialist agents, the host reviews from the four perspectives itself.
+
+**Use it when:** You tested a terminal box, a web page or an app screen and want design feedback from the screenshots.
+
+**Try:** `Here is a screenshot of the Quill invoice form after I tried to send it. Give design feedback on this.`
+
+**Skip it when:** You want a review of the UI source code, a contrast calculation from code or a full redesign. Use the matching skill.
+
+Example output, invented data (fictional product). Only what the image shows is judged.
+
+```text
+Image: shot-1-send-error     Expected: a clear reason the invoice did not send
+Visible      red banner "Error 4021"; Send button still active; no field highlighted
+Not visible  the full page; any text below the fold
+
+F1  blocker    bug      banner gives a code and no cause or next step
+F2  important  clarity  Send still looks active after the failure. Whether a second click retries is not visible.
+F3  polish     polish   the red error text blends into the pink background
+Agents differ  accessibility-expert ranks F3 important: the error message is hard to read
+
+Which items do you want to apply?   (asked before any file changes)
+Re-test: send once more and share a new screenshot of the banner.
+```
+
+</details>
 
 <details>
 <summary><code>creative-partner</code>: three ways to reimagine an invoice</summary>
@@ -457,7 +490,7 @@ Codex agent files have no tool list, so the no-edit rule of the ux-designer, eth
 ### Everything else — Cursor, Copilot, Gemini CLI, Windsurf, Zed, opencode, Cline, Continue, Hermes, and ~60 more
 
 ```bash
-npx skills add stylusnexus/agent-plugins --skill accessibility-review android-platform-design apple-platform-design art-direction conversation-design creative-partner dashboard-design information-architecture interface-polish mobile-design ui-ux
+npx skills add stylusnexus/agent-plugins --skill accessibility-review android-platform-design apple-platform-design art-direction conversation-design creative-partner dashboard-design information-architecture interface-polish mobile-design screenshot-feedback ui-ux
 ```
 
 Skills arrive un-namespaced on this path, so most agents invoke them as `/ui-ux`; Windsurf uses `@ui-ux`, opencode shows `/ui-ux` only when the skill sets an opencode-specific metadata field, and Gemini CLI activates a skill itself after you approve it.
