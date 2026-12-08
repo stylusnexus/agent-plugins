@@ -105,6 +105,7 @@ Each example below is a short sample of a skill's output. They all use one inven
 <summary><code>screenshot-feedback</code>: ranked design feedback from your test screenshots</summary>
 
 [Compatibility](../../README.md#compatibility) · Claude Code full · Claude app partial · Codex full · ChatGPT partial · Other agents partial
+> **Limits.** Claude app and ChatGPT and Other agents: Requires image input. Without specialist agents, the host reviews from the four perspectives itself.
 
 **Use it when:** You tested a terminal box, a web page or an app screen and want design feedback from the screenshots.
 
@@ -120,9 +121,9 @@ Visible      red banner "Error 4021"; Send button still active; no field highlig
 Not visible  the full page; any text below the fold
 
 F1  blocker    bug      banner gives a code and no cause or next step
-F2  important  clarity  Send stays active after the failure, so a second click repeats it
-F3  polish     polish   red text on pink is the only signal of failure
-Agents differ  accessibility-expert ranks F3 important: colour is the only cue
+F2  important  clarity  Send still looks active after the failure. Whether a second click retries is not visible.
+F3  polish     polish   the red error text blends into the pink background
+Agents differ  accessibility-expert ranks F3 important: the error message is hard to read
 
 Which items do you want to apply?   (asked before any file changes)
 Re-test: send once more and share a new screenshot of the banner.

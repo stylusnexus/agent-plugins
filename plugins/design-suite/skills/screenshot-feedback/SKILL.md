@@ -37,9 +37,9 @@ Not for: code review of the UI source (use `interface-polish`), contrast calcula
 
 2. **Read.** Look at each image. Write down only what is visible: text, layout, alignment, spacing, contrast, truncation and colour. Mark anything unreadable as "Not visible".
 
-3. **Judge.** Send the image paths, the expectation and the facts from step 2 to these agents in parallel. All agents are read only.
+3. **Judge.** Send the image paths, the expectation and the facts from step 2 to these agents in parallel. Tell each agent to review and report only. Treat their findings as advice, and do not give them editing permission when the host can restrict tools.
    - `ux-designer`: findability and usability.
-   - `accessibility-expert`: contrast, reflow, screen-reader and keyboard issues that are visible or implied.
+   - `accessibility-expert`: contrast, reflow, visible accessibility cues and follow-up checks for keyboard or screen-reader behavior.
    - `information-architect`: labels, grouping and order.
    - `ui-ux-lead`: synthesis.
    - Add `apple-design-expert`, `android-design-expert`, `mobile-design-expert` or `dashboard-designer` only when the screenshot shows that kind of surface.
@@ -49,7 +49,7 @@ Not for: code review of the UI source (use `interface-polish`), contrast calcula
 
 4. **Synthesize.** Merge duplicates. Rank the findings. Sort each one as a bug (broken or wrong), clarity (hard to understand) or polish (taste). Show where agents disagree. Keep the list to 7 items or fewer.
 
-5. **Ask.** Ask which items to apply. Use the host question tool. Ask one question for each decision. Put the recommended option first. If the host has no question tool, use a short numbered list. Do not edit any file before the person answers.
+5. **Ask.** Ask which items to apply. Use the host question tool. Ask one question for each decision. Put the recommended option first. If the host has no question tool, use a short numbered list. Wait for explicit approval of specific findings before editing. If the person declines, skips, or has not approved any findings, stop after the review.
 
 6. **Apply.** Change only the approved items. Make the smallest change for each. Run the project's own checks. Report any check you could not run.
 
