@@ -126,13 +126,14 @@
     },
     {
       "title": "design-suite",
-      "description": "Reviewing and shaping UI and UX work — flows and states, interface polish, art direction, accessibility against WCAG 2.2, dashboards, mobile, Apple and Android platform conventions, information architecture, and chat and assistant interfaces.",
+      "description": "Brainstorming unusual concepts and reviewing and shaping UI and UX work — flows and states, interface polish, art direction, accessibility against WCAG 2.2, dashboards, mobile, Apple and Android platform conventions, information architecture, and chat and assistant interfaces.",
       "skills": [
         "accessibility-review",
         "android-platform-design",
         "apple-platform-design",
         "art-direction",
         "conversation-design",
+        "creative-partner",
         "dashboard-design",
         "information-architecture",
         "interface-polish",
