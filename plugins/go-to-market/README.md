@@ -66,7 +66,7 @@ Each example below is a short sample of a skill's output. They all use one inven
 <details>
 <summary><code>marketing-lead</code>: a goal-first plan sized to your hours</summary>
 
-[![Claude: Code full, app full](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%9C%94-brightgreen)](../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT full](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%9C%94-brightgreen)](../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../README.md#compatibility)
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
 
 **Use it when:** You have a product, a few hours a week, and no marketing plan.
 
@@ -95,7 +95,7 @@ Next action  today: write the forum intro post as a draft for your review
 <details>
 <summary><code>mk-audience</code>: an ideal customer profile from evidence</summary>
 
-[![Claude: Code full, app full](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%9C%94-brightgreen)](../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT full](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%9C%94-brightgreen)](../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../README.md#compatibility)
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
 
 **Use it when:** You do not know who your first customer is.
 
@@ -123,7 +123,7 @@ Buying roles   initiator and user are the same person; partner may share the app
 <details>
 <summary><code>mk-positioning</code>: the positioning canvas and a one-liner</summary>
 
-[![Claude: Code full, app full](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%9C%94-brightgreen)](../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT full](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%9C%94-brightgreen)](../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../README.md#compatibility)
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
 
 **Use it when:** You cannot say in one line why your product beats the alternative.
 
@@ -152,7 +152,7 @@ Stakeholder check
 <details>
 <summary><code>mk-brand-kit</code>: a brand kit canvas with measured contrast</summary>
 
-[![Claude: Code full, app full](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%9C%94-brightgreen)](../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT full](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%9C%94-brightgreen)](../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../README.md#compatibility)
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
 
 **Use it when:** Your colors and fonts differ from page to page.
 
@@ -176,7 +176,7 @@ Type roles: heading and body only, from one font family. The product voice sheet
 <details>
 <summary><code>mk-copy</code>: a landing-page draft with a claim-to-source table</summary>
 
-[![Claude: Code full, app full](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%9C%94-brightgreen)](../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT full](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%9C%94-brightgreen)](../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../README.md#compatibility)
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
 
 **Use it when:** You must write a landing page, README intro, or store listing.
 
@@ -205,7 +205,7 @@ Persuasion levers used   none. Social proof is left out until a real result exis
 <details>
 <summary><code>mk-search</code>: an AI test-question panel log</summary>
 
-[![Claude: Code full, app full](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%9C%94-brightgreen)](../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT full](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%9C%94-brightgreen)](../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../README.md#compatibility)
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
 
 **Use it when:** You want a page to be found in search or cited by AI assistants.
 
@@ -228,7 +228,7 @@ Quotable answer on the page: "Plant Ledger builds a separate watering schedule f
 <details>
 <summary><code>mk-launch</code>: a launch-day checklist</summary>
 
-[![Claude: Code full, app full](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%9C%94-brightgreen)](../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT full](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%9C%94-brightgreen)](../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../README.md#compatibility)
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
 
 **Use it when:** You launch on a set day and need a plan for it.
 
@@ -258,7 +258,7 @@ End of day
 <details>
 <summary><code>mk-community</code>: a participation log with the rules checked first</summary>
 
-[![Claude: Code full, app full](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%9C%94-brightgreen)](../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT full](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%9C%94-brightgreen)](../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../README.md#compatibility)
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
 
 **Use it when:** You want to take part in a forum, Discord, or subreddit.
 
@@ -279,7 +279,7 @@ Example output, invented data (fictional community). The rules page is fetched a
 <details>
 <summary><code>mk-founder-content</code>: a week of posts cut from one source piece</summary>
 
-[![Claude: Code full, app full](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%9C%94-brightgreen)](../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT full](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%9C%94-brightgreen)](../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../README.md#compatibility)
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
 
 **Use it when:** You must post each week but have no idea what to write.
 
@@ -303,7 +303,7 @@ Hours this week: 2. Stop rule: if waitlist sign-ups from posts don't move after 
 <details>
 <summary><code>mk-outreach</code>: a tracked, one-to-one design-partner ask</summary>
 
-[![Claude: Code full, app full](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%9C%94-brightgreen)](../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT full](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%9C%94-brightgreen)](../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../README.md#compatibility)
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
 
 **Use it when:** You want to write to one named person, such as a design partner.
 
@@ -333,7 +333,7 @@ Reply-rate assumption: 1 in 10 (ASSUMPTION until the first batch of 20)
 <details>
 <summary><code>mk-lifecycle</code>: a lifecycle map and a behaviour-triggered sequence</summary>
 
-[![Claude: Code full, app full](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%9C%94-brightgreen)](../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT full](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%9C%94-brightgreen)](../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../README.md#compatibility)
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
 
 **Use it when:** You have sign-ups and need emails that move them to active use.
 
@@ -362,7 +362,7 @@ Results are read from clicks, replies, and unsubscribes. Open rate is context on
 <details>
 <summary><code>mk-measurement</code>: a scorecard and an experiment card</summary>
 
-[![Claude: Code full, app full](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%9C%94-brightgreen)](../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT full](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%9C%94-brightgreen)](../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../README.md#compatibility)
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
 
 **Use it when:** You cannot tell if your marketing works.
 

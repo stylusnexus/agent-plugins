@@ -3,7 +3,7 @@
 
 Presents information as a well-formed table for comparing options, listing items with shared attributes, summarizing findings across cases, or restructuring prose that already carries repeated fields. Use when the human asks for information as a table. For a recap of what changed, use recap-table. Triggers on /table and on phrases like 'put that in a table', 'tabulate this', 'compare these side by side', 'show me the options in a grid'.
 
-[![Claude: Code full, app full](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%9C%94-brightgreen)](../../../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT full](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%9C%94-brightgreen)](../../../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../../../README.md#compatibility)
+[Compatibility](../../../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
 
 Part of the [reporting-comms](../../README.md) pack.
 

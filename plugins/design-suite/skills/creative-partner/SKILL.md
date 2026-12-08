@@ -29,6 +29,10 @@ For a seed about music played by rain in two cities, someone might want either c
 
 When asked for a visual prototype, make one. When spatial layout, timing or interaction is hard to picture, offer a visual as the next move. Choose a still, sequence or working interaction based on what the person wants to understand. Follow the [visual prototype guide](references/visual-prototypes.md). Return the actual artifact with a short cue for what to look at or try.
 
+## Return a chosen interface direction to UI/UX
+
+When the person chooses or combines a direction and wants to design the interface, hand it back to `ui-ux`. Pass the intended experience, their choices, open questions and any prototype. UI/UX uses these to define the flow and states and to involve specialists as needed.
+
 ## Hand a chosen idea to a technical agent
 
 On request, write a brief someone outside the conversation can use. Include the intended experience, choices the person actually made, creative questions still open, the smallest experiment that can answer one of them, and what to observe. Link the prototype if one exists. Distinguish simulated behavior and proposed mechanisms from tested capabilities. For the rain duet, try each part alone, a second entrance mid-phrase, and either part dropping out before choosing a weather service. Bring feasibility options back for a creative decision.

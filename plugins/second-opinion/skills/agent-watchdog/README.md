@@ -3,7 +3,7 @@
 
 Watch, babysit, audit, review, compare or repair another agent's work. Use when given a Codex session ID, a Claude Code session or transcript, a chat or thread link, a PR, a branch, a log, or a pasted run summary. Monitors the run until it is done or blocked, reconstructs what the user actually asked for, checks the real changes and verification, reports gaps with labels, and fixes only when the user authorizes it.
 
-[![Claude: Code full, app partial](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%97%90-brightgreen)](../../../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT partial](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%97%90-brightgreen)](../../../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../../../README.md#compatibility)
+[Compatibility](../../../../README.md#compatibility) · Claude Code full · Claude app partial · Codex full · ChatGPT partial · Other agents full
 
 > **Limits.** Claude app and ChatGPT: Audits a pasted transcript or summary only; no repo diff, CI or session-file access.
 

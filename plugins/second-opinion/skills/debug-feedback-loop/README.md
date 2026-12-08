@@ -3,7 +3,7 @@
 
 Build a fast, repeatable pass/fail check for a bug before guessing at causes. Fits bugs that are hard to reproduce, flaky or nondeterministic, lack a clear repro, or where getting any signal at all is the bottleneck. A companion to the systematic-debugging skill, which owns root-cause discipline; this does not replace it. Run only when the user explicitly asks, for example with /debug-feedback-loop or by asking for a feedback loop for a bug. Never start this skill on your own.
 
-[![Claude: Code full, app no](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%9C%96-brightgreen)](../../../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT no](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%9C%96-brightgreen)](../../../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../../../README.md#compatibility)
+[Compatibility](../../../../README.md#compatibility) · Claude Code full · Claude app no · Codex full · ChatGPT no · Other agents full
 
 > **Limits.** Claude app: The loop needs a shell. ChatGPT: No access to your local repo or git and gh credentials by default.
 

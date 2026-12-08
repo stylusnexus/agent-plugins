@@ -3,7 +3,7 @@
 
 Take a batch of GitHub issues from intake through merge — and, only for a ship/deploy/release request, on through a production deploy and validation. 'Ship' means deploying to production: for that request it grounds every issue, reports status and grouping before any edit, implements each group, merges, deploys, and validates against production, calling start-issue, prove-it, review-merge-pipeline and deploy rather than restating them. An 'implement and merge' request stops after the merges — no promotion, no deploy. Repo-agnostic; defers to a repo-local ship-issues when one exists. Use on /ship-issues <N> <N> ..., or when asked to implement and ship/deploy/release several issues (deploys), or to implement and merge them (does not deploy).
 
-[![Claude: Code full, app no](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%9C%96-brightgreen)](../../../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT no](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%9C%96-brightgreen)](../../../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../../../README.md#compatibility)
+[Compatibility](../../../../README.md#compatibility) · Claude Code full · Claude app no · Codex full · ChatGPT no · Other agents full
 
 > **Limits.** Claude app: Runs in a remote sandbox without your local repo, git remotes or credentials. ChatGPT: No access to your local repo or git and gh credentials by default.
 

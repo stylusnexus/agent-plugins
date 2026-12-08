@@ -3,7 +3,7 @@
 
 Report and remove characters in prose: zero-width and other invisible characters, narrow no-break spaces, em dashes, curly quotes, ellipsis glyphs. Use before publishing a blog post, doc, or README written or edited with AI help, and when someone asks about invisible characters or AI watermarks, or wants invisible Unicode stripped. It removes characters only; it does not detect or remove watermarks.
 
-[![Claude: Code full, app partial](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%97%90-brightgreen)](../../../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT partial](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%97%90-brightgreen)](../../../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../../../README.md#compatibility)
+[Compatibility](../../../../README.md#compatibility) · Claude Code full · Claude app partial · Codex full · ChatGPT partial · Other agents full
 
 > **Limits.** Claude app and ChatGPT: Runs the script on pasted text or uploaded files when code execution is available; cannot scan or rewrite files on your machine.
 

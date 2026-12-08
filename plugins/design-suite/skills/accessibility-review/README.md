@@ -3,7 +3,7 @@
 
 Use when reviewing a UI for accessibility: keyboard operation, focus order and visibility, screen reader behavior, ARIA, accessible names and labels, forms and error messages, color contrast, reflow and zoom, target size, motion and reduced motion, status messages and live regions. Targets WCAG 2.2 AA in Next.js/React and Tailwind-style CSS. Produces prioritized findings with fixes and a list of checks that still need a browser or assistive technology.
 
-[![Claude: Code full, app partial](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%97%90-brightgreen)](../../../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT partial](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%97%90-brightgreen)](../../../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../../../README.md#compatibility)
+[Compatibility](../../../../README.md#compatibility) · Claude Code full · Claude app partial · Codex full · ChatGPT partial · Other agents full
 
 > **Limits.** Claude app and ChatGPT: Reviews code or screenshots you paste or upload; the source pass over a whole project needs the repo. The optional contrast script takes colours you type in.
 
