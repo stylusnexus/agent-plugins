@@ -6,6 +6,7 @@ The design lead is the entry point. Bring in only the specialists the problem ne
 
 | Signal in the request | Route to | What to send | Expect back |
 | --- | --- | --- | --- |
+| Wild ideas or a strange seed | Creative Partner (/creative-partner) | Brief or seed and the constraints the user gave | The user’s chosen direction, open questions and any prototype. Resume here when the user wants interface design. |
 | Navigation, menus, labels, grouping, "can't find X" | Information architect (/information-architecture) | Task list, current structure, content inventory | Sitemap or hierarchy, taxonomy, task paths |
 | Dashboard, console, metrics, status summary | Dashboard designer (/dashboard-design) | Decisions supported, data sources with owners | Layout by decision, state and freshness design |
 | Phone, touch, responsive, offline, forms on small screens | Mobile design expert (/mobile-design) | Target devices if known, flows, current breakpoints | Mobile states, responsive rules |

@@ -9,12 +9,12 @@ the Skills CLI. This check fails when:
      skill folder, or an entry names the wrong pack;
   2. a level is not one of full / partial / no, or a partial / no level has
      no note;
-  3. a pack README's badge line, limits line or "Compatibility at a glance"
+  3. a pack README's compatibility line, limits line or "Compatibility at a glance"
      table row no longer matches the JSON (or a skill is missing from them);
-  4. a skill folder has no README.md, or its README's badge line or limits
+  4. a skill folder has no README.md, or its README's compatibility line or limits
      line no longer matches the JSON (scripts/gen-skill-readme.py writes them).
 
-The badges and table rows are rendered here from the JSON and compared as
+The compatibility lines and table rows are rendered here from the JSON and compared as
 exact text, so editing the JSON means updating the README lines to match.
 
 Pure standard library so CI needs no install step.
@@ -23,14 +23,12 @@ import json
 import os
 import re
 import sys
-import urllib.parse
 
 PLUGINS_DIR = "plugins"
 COMPAT = "compatibility.json"
 LEVELS = ("full", "partial", "no")
 HOSTS = ("claude_code", "claude_app", "codex", "chatgpt", "other")
 SYMBOL = {"full": "✔", "partial": "◐", "no": "✖"}
-COLOR = {"full": "brightgreen", "partial": "yellow", "no": "lightgrey"}
 ROOT_LINK = "../../README.md#compatibility"
 SKILL_ROOT_LINK = "../../../../README.md#compatibility"  # from plugins/<pack>/skills/<skill>/
 SECTION = "## What it looks like"
@@ -50,25 +48,9 @@ def sub_levels(entry):
     ]
 
 
-def _part(text):
-    return urllib.parse.quote(text.replace("-", "--").replace("_", "__"), safe="")
-
-
-def badge(label, message, local_level, alt, link=ROOT_LINK):
-    url = f"https://img.shields.io/badge/{_part(label)}-{_part(message)}-{COLOR[local_level]}"
-    return f"[![{alt}]({url})]({link})"
-
-
-def badge_line(entry, link=ROOT_LINK):
-    c, a = entry["claude"]["code"]["level"], entry["claude"]["app"]["level"]
-    x, g = entry["codex_chatgpt"]["codex"]["level"], entry["codex_chatgpt"]["chatgpt"]["level"]
-    o = entry["other"]["level"]
-    return " ".join([
-        badge("Claude", f"Code {SYMBOL[c]} · app {SYMBOL[a]}", c, f"Claude: Code {c}, app {a}", link),
-        badge("Codex / ChatGPT", f"Codex {SYMBOL[x]} · ChatGPT {SYMBOL[g]}", x,
-              f"Codex / ChatGPT: Codex {x}, ChatGPT {g}", link),
-        badge("Other agents", SYMBOL[o], o, f"Other agents: {o}", link),
-    ])
+def compatibility_line(entry, link=ROOT_LINK):
+    statuses = " · ".join(f"{label} {host['level']}" for label, host in sub_levels(entry))
+    return f"[Compatibility]({link}) · {statuses}"
 
 
 def limits_line(entry):
@@ -187,7 +169,7 @@ def check_readme(pack, names, skills):
         lines = fh.read().splitlines()
     start, end = section_lines(lines)
     if start is None:
-        errors.append(f"{readme}: no '{SECTION}' section to hold the compatibility badges")
+        errors.append(f"{readme}: no '{SECTION}' section to hold the compatibility lines")
         return
 
     # Glance table: one row per skill in the pack, each matching the JSON.
@@ -207,49 +189,49 @@ def check_readme(pack, names, skills):
         for n in sorted(set(rows) - set(names)):
             errors.append(f"{readme}: glance table lists '{n}', which is not a skill in this pack")
 
-    # Badge line (and limits line) as the first lines of each skill's <details> body.
-    expected = {badge_line(skills[n]) for n in names if n in skills}
+    # Compatibility line (and limits line) as the first lines of each skill's <details> body.
+    expected = {compatibility_line(skills[n]) for n in names if n in skills}
     for i in range(start, end):
         m = SUMMARY_RE.match(lines[i].strip())
         if not m or m.group(1) not in skills or m.group(1) not in names:
             continue
         n = m.group(1)
         body = [k for k in range(i + 1, end) if lines[k].strip()]
-        want = badge_line(skills[n])
+        want = compatibility_line(skills[n])
         if not body or lines[body[0]] != want:
-            errors.append(f"{readme}:{i + 2}: '{n}' badge line should be the first line in its <details> "
+            errors.append(f"{readme}:{i + 2}: '{n}' compatibility line should be the first line in its <details> "
                           f"body and read:\n      {want}")
             continue
         lim = limits_line(skills[n])
         nxt = lines[body[1]] if len(body) > 1 else ""
         if lim and nxt != lim:
-            errors.append(f"{readme}:{body[0] + 2}: '{n}' limits line should follow its badges and read:\n      {lim}")
+            errors.append(f"{readme}:{body[0] + 2}: '{n}' limits line should follow its compatibility line and read:\n      {lim}")
         if not lim and nxt.startswith("> **Limits.**"):
             errors.append(f"{readme}:{body[1] + 1}: '{n}' is full everywhere, so it takes no limits line")
 
-    # Every badge line anywhere in the README must be a current one for this pack.
+    # Every compatibility line anywhere in the README must be a current one for this pack.
     for i, line in enumerate(lines):
-        if "img.shields.io/badge/Claude-" in line and line not in expected:
-            errors.append(f"{readme}:{i + 1}: badge line does not match {COMPAT} for any skill in this pack")
+        if line.startswith("[Compatibility](") and line not in expected:
+            errors.append(f"{readme}:{i + 1}: compatibility line does not match {COMPAT} for any skill in this pack")
 
 
 def check_skill_readme(pack, name, entry):
-    """The skill's own README carries exactly one badge line, and the limits line, from the JSON."""
+    """The skill's own README carries exactly one compatibility line, and the limits line, from the JSON."""
     readme = os.path.join(PLUGINS_DIR, pack, "skills", name, "README.md")
     if not os.path.isfile(readme):
         errors.append(f"{readme}: file not found -- run python3 scripts/gen-skill-readme.py")
         return
     with open(readme, encoding="utf-8") as fh:
         lines = fh.read().splitlines()
-    want = badge_line(entry, SKILL_ROOT_LINK)
-    hits = [i for i, line in enumerate(lines) if "img.shields.io/badge/Claude-" in line]
+    want = compatibility_line(entry, SKILL_ROOT_LINK)
+    hits = [i for i, line in enumerate(lines) if line.startswith("[Compatibility](")]
     if len(hits) != 1 or lines[hits[0]] != want:
-        errors.append(f"{readme}: needs exactly one badge line, reading:\n      {want}")
+        errors.append(f"{readme}: needs exactly one compatibility line, reading:\n      {want}")
         return
     nxt = next((line for line in lines[hits[0] + 1:] if line.strip()), "")
     lim = limits_line(entry)
     if lim and nxt != lim:
-        errors.append(f"{readme}:{hits[0] + 1}: limits line should follow the badges and read:\n      {lim}")
+        errors.append(f"{readme}:{hits[0] + 1}: limits line should follow the compatibility line and read:\n      {lim}")
     if not lim and nxt.startswith("> **Limits.**"):
         errors.append(f"{readme}:{hits[0] + 1}: '{name}' is full everywhere, so it takes no limits line")
 
@@ -276,8 +258,8 @@ def main():
         for e in errors:
             print(f"  {e}", file=sys.stderr)
         return 1
-    print(f"{COMPAT} covers all {len(disk)} skills and matches every pack README's badges and table "
-          f"and every skill README's badges")
+    print(f"{COMPAT} covers all {len(disk)} skills and matches every pack README's compatibility line and table "
+          f"and every skill README's compatibility line")
     return 0
 
 

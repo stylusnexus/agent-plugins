@@ -3,7 +3,7 @@
 
 This skill scans a branch diff before opening a PR for needless casts, unsupported abstractions, missing validation, misleading tests, and prose tells. Requires evidence and behavior-based repair criteria. Report-only, never fixes. Repo-agnostic; defers to a repo-local review-slop when one exists. Triggers on /review-slop and phrases like 'check this for slop', 'scan before the PR', 'does this read like AI wrote it'.
 
-[![Claude: Code full, app no](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%9C%96-brightgreen)](../../../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT no](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%9C%96-brightgreen)](../../../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../../../README.md#compatibility)
+[Compatibility](../../../../README.md#compatibility) · Claude Code full · Claude app no · Codex full · ChatGPT no · Other agents full
 
 > **Limits.** Claude app: Runs in a remote sandbox without your local repo, git remotes or credentials. ChatGPT: No access to your local repo or git and gh credentials by default.
 

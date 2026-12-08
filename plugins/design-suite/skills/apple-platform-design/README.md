@@ -3,7 +3,7 @@
 
 Use when designing or reviewing an interface for Apple platforms (iOS, iPadOS, macOS, watchOS) against the Human Interface Guidelines: tab bars, navigation stacks, sheets and alerts, SF Symbols, Dynamic Type, safe areas, system gestures, haptics, iPad multitasking and sidebars, macOS menu bar, windows and keyboard shortcuts, watchOS glanceable screens, VoiceOver and Reduce Motion handling, dark mode.
 
-[![Claude: Code full, app full](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%9C%94-brightgreen)](../../../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT full](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%9C%94-brightgreen)](../../../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../../../README.md#compatibility)
+[Compatibility](../../../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
 
 Part of the [design-suite](../../README.md) pack.
 

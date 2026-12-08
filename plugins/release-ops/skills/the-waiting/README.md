@@ -3,7 +3,7 @@
 
 Use while waiting on CI, a deploy, or a release run and you want to know how long is really left. Estimates each running job's finish from its own recent history, spots runs stuck behind a cancelled run that never stopped, and suggests a few small tasks for the meantime. Report-only; never cancels, reruns, or merges. Triggers on /the-waiting and phrases like 'how long is CI going to take', 'why is this still pending', 'what's the hold-up', 'the waiting is the hardest part'.
 
-[![Claude: Code full, app no](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%9C%96-brightgreen)](../../../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT no](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%9C%96-brightgreen)](../../../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../../../README.md#compatibility)
+[Compatibility](../../../../README.md#compatibility) · Claude Code full · Claude app no · Codex full · ChatGPT no · Other agents full
 
 > **Limits.** Claude app: Runs in a remote sandbox without your local repo, git remotes or credentials. ChatGPT: No access to your local repo or git and gh credentials by default.
 

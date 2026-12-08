@@ -5,7 +5,7 @@
   - compatibility.json: the level and note per host, which drive the
     collapsed Install steps.
   - the skill's entry in its pack README's "## What it looks like" section:
-    the badge line, the limits line, the Use it when / Try / Skip it when
+    the compatibility line, the limits line, the Use it when / Try / Skip it when
     lines and the example. These are copied verbatim, with relative links
     rewritten so they resolve from the skill folder. The pack README stays
     the one place this text is written.
@@ -113,7 +113,7 @@ def trim(block):
 
 
 def pack_entries(pack):
-    """skill -> {badges, limits, usage[3], example[]} from the pack README."""
+    """skill -> {compatibility, limits, usage[3], example[]} from the pack README."""
     readme = os.path.join(PLUGINS_DIR, pack, "README.md")
     with open(readme, encoding="utf-8") as fh:
         lines = fh.read().splitlines()
@@ -144,8 +144,8 @@ def pack_entries(pack):
         body = lines[i + 1:j]
         filled = [k for k, l in enumerate(body) if l.strip()]
         where = f"{readme}:{i + 1}: '{name}'"
-        if not filled or "img.shields.io/badge/Claude-" not in body[filled[0]]:
-            sys.exit(f"{where}: the first line of the entry must be its badge line")
+        if not filled or not body[filled[0]].startswith("[Compatibility]("):
+            sys.exit(f"{where}: the first line of the entry must be its compatibility line")
         k = 1
         limits = None
         if body[filled[k]].startswith("> **Limits.**"):
@@ -154,11 +154,11 @@ def pack_entries(pack):
         want = ("**Use it when:**", "**Try:**", "**Skip it when:**")
         usage = [body[filled[k + n]] for n in range(3)] if len(filled) >= k + 3 else []
         if len(usage) != 3 or not all(u.startswith(w) for u, w in zip(usage, want)):
-            sys.exit(f"{where}: after the badges (and limits) come the Use it when, Try and Skip it when lines")
+            sys.exit(f"{where}: after the compatibility line (and limits) come the Use it when, Try and Skip it when lines")
         example = trim(body[filled[k + 2] + 1:])
         if not example:
             sys.exit(f"{where}: no example after the Skip it when line")
-        entries[name] = {"badges": body[filled[0]], "limits": limits, "usage": usage, "example": example}
+        entries[name] = {"compatibility": body[filled[0]], "limits": limits, "usage": usage, "example": example}
         i = j + 1
     return entries
 
@@ -308,7 +308,7 @@ def install(skill, pack, siblings, entry):
 
 def render(skill, pack, siblings, desc, entry, compat):
     prefix = "../.."
-    lines = [BEGIN, f"# {skill}", "", desc, "", rewrite_links(entry["badges"], prefix), ""]
+    lines = [BEGIN, f"# {skill}", "", desc, "", rewrite_links(entry["compatibility"], prefix), ""]
     if entry["limits"]:
         lines += [rewrite_links(entry["limits"], prefix), ""]
     lines += [f"Part of the [{pack}](../../README.md) pack.", "",

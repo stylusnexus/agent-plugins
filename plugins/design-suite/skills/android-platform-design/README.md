@@ -3,7 +3,7 @@
 
 Use when designing or reviewing an interface for Android and Google platforms against Material Design 3 and the Android developer docs: navigation bar, rail and drawer, edge-to-edge and window insets, predictive back, adaptive layouts and window size classes for phones, tablets and foldables, dynamic color, 48dp touch targets, TalkBack, system font scaling, snackbars, permissions.
 
-[![Claude: Code full, app full](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%9C%94-brightgreen)](../../../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT full](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%9C%94-brightgreen)](../../../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../../../README.md#compatibility)
+[Compatibility](../../../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
 
 Part of the [design-suite](../../README.md) pack.
 

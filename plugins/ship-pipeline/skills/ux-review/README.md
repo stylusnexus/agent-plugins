@@ -3,7 +3,7 @@
 
 Reviews Playwright visual-snapshot screenshots (or any screenshot folder) against a UX checklist — layout, spacing, hierarchy, consistency, accessibility, and mobile responsiveness — and reports a rating and findings per screenshot; files GitHub issues only when asked. Use on '/ux-review', 'review these screenshots', 'check the UI on mobile', or 'do a visual UX pass'.
 
-[![Claude: Code full, app partial](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%97%90-brightgreen)](../../../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT partial](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%97%90-brightgreen)](../../../../README.md#compatibility) [![Other agents: partial](https://img.shields.io/badge/Other%20agents-%E2%97%90-yellow)](../../../../README.md#compatibility)
+[Compatibility](../../../../README.md#compatibility) · Claude Code full · Claude app partial · Codex full · ChatGPT partial · Other agents partial
 
 > **Limits.** Claude app and ChatGPT: You upload screenshots by hand; no snapshot discovery, diff mode or Playwright refresh. Other agents: Reading screenshots as images is the whole job, and image reading is not verified for each host.
 

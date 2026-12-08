@@ -3,7 +3,7 @@
 
 Publish a VS Code extension update to the Visual Studio Marketplace, and to Open VSX if the project uses it. Runs preflight checks, picks the version, packages and inspects the .vsix, waits for the user's yes, publishes with vsce, then confirms the new version is live. Use for VS Code extension releases and version bumps; not for npm packages (use npm-publish) or GitHub releases.
 
-[![Claude: Code full, app no](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%9C%96-brightgreen)](../../../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT no](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%9C%96-brightgreen)](../../../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../../../README.md#compatibility)
+[Compatibility](../../../../README.md#compatibility) · Claude Code full · Claude app no · Codex full · ChatGPT no · Other agents full
 
 > **Limits.** Claude app: Publishing needs a local extension repo, vsce and your publisher token. ChatGPT: No access to your local repo or git credentials by default.
 

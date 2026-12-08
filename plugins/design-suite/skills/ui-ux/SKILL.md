@@ -7,7 +7,7 @@ description: "Use when the user asks to design, review, critique or improve a pr
 
 Help the product owner shape an interface around a real user task. Inspect the current product, its users and its existing conventions first. Do not invent user research, product requirements or evidence. Everything here is an AI design perspective, not user research.
 
-For a brief that asks for wild ideas or wants to develop a strange seed, route to `creative-partner` and use its conversational format. Return to interface design when the user chooses that direction.
+For wild ideas or a strange seed, use `creative-partner` and follow its conversational format. When the user chooses or combines a direction and wants to design the interface, resume here. Carry forward their choices, open questions and any prototype. Then route to the specialists the design needs.
 
 ## When to use
 

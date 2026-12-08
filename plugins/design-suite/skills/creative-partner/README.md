@@ -3,7 +3,7 @@
 
 Use when someone wants a creative partner to dream up wild ideas, break out of familiar design directions, push a strange seed further, combine concepts, or make a visual prototype to explain an idea during brainstorming. Works across products, services, art, physical experiences and interactions.
 
-[![Claude: Code full, app partial](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%97%90-brightgreen)](../../../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT partial](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%97%90-brightgreen)](../../../../README.md#compatibility) [![Other agents: partial](https://img.shields.io/badge/Other%20agents-%E2%97%90-yellow)](../../../../README.md#compatibility)
+[Compatibility](../../../../README.md#compatibility) · Claude Code full · Claude app partial · Codex full · ChatGPT partial · Other agents partial
 
 > **Limits.** Claude app and ChatGPT and Other agents: Visual prototypes depend on the available rendering and preview tools. In a text-only session the partner can provide a captioned storyboard.
 

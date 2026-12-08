@@ -3,7 +3,7 @@
 
 Use when designing or reviewing a chat, assistant, bot, voice or messaging interface: conversational copy, bot replies, suggestion chips, intents and fallbacks, repair of failed or misunderstood input, context across turns, handoff to a human, bot personality and tone, or the interface around an AI chat (typing, streaming, stop, retry, uncertainty). Also for measuring where conversations fail.
 
-[![Claude: Code full, app full](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%9C%94-brightgreen)](../../../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT full](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%9C%94-brightgreen)](../../../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../../../README.md#compatibility)
+[Compatibility](../../../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
 
 Part of the [design-suite](../../README.md) pack.
 

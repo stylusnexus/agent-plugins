@@ -3,7 +3,7 @@
 
 Measure and reduce what a product pays for LLM calls - reconcile tracked cost with the provider's bill, check each call site's model tier, find prompt-caching and batch candidates, check that bring-your-own-key paths stay user-paid, and set budget alerts. Ends in a savings table with the cost-per-call arithmetic shown. Use for "audit our AI spend", "why is our model API bill high", "reduce LLM costs", or as a periodic cost-hygiene pass.
 
-[![Claude: Code full, app partial](https://img.shields.io/badge/Claude-Code%20%E2%9C%94%20%C2%B7%20app%20%E2%97%90-brightgreen)](../../../../README.md#compatibility) [![Codex / ChatGPT: Codex full, ChatGPT partial](https://img.shields.io/badge/Codex%20%2F%20ChatGPT-Codex%20%E2%9C%94%20%C2%B7%20ChatGPT%20%E2%97%90-brightgreen)](../../../../README.md#compatibility) [![Other agents: full](https://img.shields.io/badge/Other%20agents-%E2%9C%94-brightgreen)](../../../../README.md#compatibility)
+[Compatibility](../../../../README.md#compatibility) · Claude Code full · Claude app partial · Codex full · ChatGPT partial · Other agents full
 
 > **Limits.** Claude app and ChatGPT: Works on uploaded bills, usage exports and pasted call sites; no search across the repo.
 

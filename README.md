@@ -395,22 +395,20 @@ plain writing, and everyday engineering. Add it the same way:
 
 ## Compatibility
 
-Each skill's example in its pack README starts with three badges, and each pack README opens its
-examples with a **Compatibility at a glance** table. The data behind both is
-[`compatibility.json`](./compatibility.json), and `scripts/check-compat.py` keeps them in step.
+Each skill example starts with a compatibility line that gives the support level for each host.
+Each pack README also has a **Compatibility at a glance** table. Both use
+[`compatibility.json`](./compatibility.json), and `scripts/check-compat.py` checks that they match it.
 
-| Host | Badge | What it covers |
-| --- | --- | --- |
-| **Claude Code** | Claude: Code | CLI, desktop and IDE extensions, with the pack installed as a plugin |
-| **Claude app** | Claude: app | claude.ai on the web, desktop and mobile, with the skill uploaded |
-| **Codex** | Codex / ChatGPT: Codex | Codex CLI, app and IDE extension, with the pack installed as a plugin |
-| **ChatGPT** | Codex / ChatGPT: ChatGPT | ChatGPT Chat and Work |
-| **Other agents** | Other agents | Agents that read SKILL.md folders and run shell commands, installed through the Skills CLI |
+| Host | What it covers |
+| --- | --- |
+| **Claude Code** | CLI, desktop and IDE extensions, with the pack installed as a plugin |
+| **Claude app** | claude.ai on the web, desktop and mobile, with the skill uploaded |
+| **Codex** | Codex CLI, app and IDE extension, with the pack installed as a plugin |
+| **ChatGPT** | ChatGPT Chat and Work |
+| **Other agents** | Agents that read SKILL.md folders and run shell commands, installed through the Skills CLI |
 
-✔ **full**: the skill does its whole job there. ◐ **partial**: it runs, but a named step is lost;
-the **Limits** line under the badges says which. ✖ **no**: it cannot do its core job there. Badge
-colour follows the agent on your machine (Claude Code, Codex, other agents): green for full, yellow
-for partial, grey for no.
+✔ **full** means the skill does its whole job there. ◐ **partial** means it runs with limits.
+See the **Limits** line for details. ✖ **no** means it cannot do its core job there.
 
 **"app" means a remote sandbox.** The Claude app and ChatGPT run skills in the cloud, with no access
 to your local files, repo or local shell (ChatGPT Work can run code and shell commands in its own
