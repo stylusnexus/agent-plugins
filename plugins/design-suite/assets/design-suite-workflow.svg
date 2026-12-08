@@ -32,8 +32,8 @@
 
 <rect x="72" y="552" width="768" height="104" rx="8" fill="#e7e3ef" stroke="#d3cde0"/>
 <text x="84" y="572" fill="#4c465e" font-size="9" letter-spacing="0.14em" font-family="ui-monospace, Menlo, Consolas, monospace">SCREENSHOT FEEDBACK</text>
-<path d="M 268 612 H 303" fill="none" stroke="#4c465e" stroke-width="1.2" marker-end="url(#arrow)"/>
-<path d="M 528 612 H 567" fill="none" stroke="#4c465e" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 268 612 H 303" fill="none" stroke="#4c465e" stroke-width="1.2" marker-end="url(#design-suite-workflow-arrow)"/>
+<path d="M 528 612 H 567" fill="none" stroke="#4c465e" stroke-width="1.2" marker-end="url(#design-suite-workflow-arrow)"/>
 <rect x="88" y="588" width="180" height="48" rx="6" fill="#fbfafd" stroke="#4c465e"/>
 <rect x="304" y="588" width="224" height="48" rx="6" fill="#fbfafd" stroke="#4c465e"/>
 <rect x="568" y="588" width="256" height="48" rx="6" fill="#ebe6f8" stroke="#5b3fd6"/>

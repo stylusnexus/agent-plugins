@@ -22,17 +22,17 @@ Not for: code review of the UI source (use `interface-polish`), contrast calcula
 - Do not judge what the image does not show. Write "Not visible".
 - Do not invent text. Mark unreadable text as "Not visible".
 - The design agents advise. The person decides.
-- Change no file before the person answers the question in step 5.
+- Keep project files and committed snapshots unchanged until the person approves specific findings. Permission to capture screenshots covers temporary test output only.
 
 ## Workflow
 
 1. **Collect.**
    1. Ask what the person tested and what they expected.
-   2. Offer the choice of how to get the screens. Use the host question tool (`AskUserQuestion` in Claude Code). Put option (a) first. If the host has no question tool, use a short numbered list.
+   2. When the person already supplied screenshots, use them and continue to step 2. Otherwise offer the choice of how to get the screens. Use the host question tool (`AskUserQuestion` in Claude Code). Put option (a) first. If the host has no question tool, use a short numbered list.
       - (a) The person tests by hand and sends screenshots one at a time. This is the visual test and validation path. It is the default for terminal boxes, desktop apps and anything the person must try themselves.
-      - (b) Automation. The `ux-review` skill from the `ship-pipeline` pack captures the screens, then this workflow continues at step 2.
+      - (b) Automation. Use the capture step of `ux-review --fresh` from the `ship-pipeline` pack, then continue to step 2.
    3. Offer (b) only when the surface is a web page. For a terminal or a native app, say that automation does not apply and use (a).
-   4. Never run automation without the person's yes. Read the repo's own `ux-review` first when it has one.
+   4. Run capture only with the person's permission. Read the repo's own `ux-review` first when it has one. Confirm that its visual tests can capture the requested page without modifying project files or updating snapshots. If safe capture is unavailable or fails, ask the person to send screenshots.
    5. Name each image, for example `shot-1-login-error`. Send the same name to the agents later.
 
 2. **Read.** Look at each image. Write down only what is visible: text, layout, alignment, spacing, contrast, truncation and colour. Mark anything unreadable as "Not visible".
