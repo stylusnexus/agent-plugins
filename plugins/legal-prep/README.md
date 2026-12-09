@@ -71,7 +71,7 @@ It will not tell you what the law is or whether you are compliant. It makes sure
 
 ## The flow
 
-![counsel-brief checks your documents and product, writes a brief and a founders summary, and hands them to your lawyer; patent-prep records dated evidence and your answers, writes a counsel update for patent counsel, runs a prior-art search only when you approve it, then checks the filing files that you submit yourself.](assets/legal-prep-workflow.svg)
+![counsel-brief checks your documents and product, writes a brief and a founders summary, and hands them to your lawyer; patent-prep records dated evidence and your answers, writes a counsel update for patent counsel, runs a prior-art search only when you approve it, then checks the filing files that you submit yourself; trademark-prep records labelled evidence and your answers, writes a counsel update and conflict table for trademark counsel, runs a clearance search only when you approve it, then lists the filing steps that you do yourself.](assets/legal-prep-workflow.svg)
 
 ## What you get
 
