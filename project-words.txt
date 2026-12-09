@@ -524,3 +524,6 @@ inventorship
 espacenet
 patentscope
 USPTO
+brindlewick
+pinecrest
+soffice

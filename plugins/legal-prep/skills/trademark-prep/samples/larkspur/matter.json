@@ -1,0 +1,164 @@
+{
+  "matter_id": "TM-001",
+  "title": "BRINDLEWICK (word mark)",
+  "decision": "Is the mark worth filing, in which classes, and on what basis?",
+  "mark": {
+    "text": "BRINDLEWICK",
+    "form": "words only",
+    "owner": {
+      "name": "Larkspur Lane Ceramics LLC",
+      "type": "limited liability company"
+    }
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "path": "owner-notes.md",
+      "type": "md",
+      "date": "unknown",
+      "sha256": "5eb6ad488277f98b4d43ac9a8fa50521e5ea57ccc159c6183f76353e06464992",
+      "status": "read",
+      "reason": ""
+    },
+    {
+      "id": "S2",
+      "path": "sales-log.md",
+      "type": "md",
+      "date": "unknown",
+      "sha256": "7d3a8c28ac8958139beca414f60ee80fe62950958c696db58d2b67aace15418e",
+      "status": "read",
+      "reason": ""
+    },
+    {
+      "id": "S3",
+      "path": "site-snapshot.md",
+      "type": "md",
+      "date": "unknown",
+      "sha256": "30c0150416101bb3a994263d811d2458e41ee9a3f2f44ff7171b4e38c948cd7a",
+      "status": "read",
+      "reason": ""
+    }
+  ],
+  "goods": [
+    {
+      "id": "G1",
+      "description": "Hand-glazed ceramic mugs and bowls",
+      "classes": [
+        21
+      ],
+      "label": "fact",
+      "source": "S1",
+      "locator": "paragraph 'We make'",
+      "in_use": true
+    },
+    {
+      "id": "G2",
+      "description": "A phone app that reminds customers how to care for their pottery (planned, not yet released)",
+      "classes": [
+        9
+      ],
+      "label": "owner",
+      "in_use": false
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "first-use-anywhere",
+      "statement": "Name used on a banner and price tags at the Spring Fair.",
+      "date": "2025-04-12",
+      "label": "fact",
+      "source": "S2",
+      "locator": "first row"
+    },
+    {
+      "id": "E2",
+      "kind": "first-use-commerce",
+      "statement": "First order shipped to a buyer in another state.",
+      "date": "2025-06-03",
+      "label": "fact",
+      "source": "S2",
+      "locator": "row W-0001"
+    },
+    {
+      "id": "E3",
+      "kind": "specimen",
+      "statement": "Saved product page with BRINDLEWICK in the header and an Add to basket button.",
+      "date": "2025-06-10",
+      "label": "fact",
+      "source": "S3",
+      "locator": "lines 3 to 4"
+    },
+    {
+      "id": "E4",
+      "kind": "domain",
+      "statement": "Domain brindlewick.example registered March 2025. No registrar record seen.",
+      "date": "2025-03",
+      "label": "owner"
+    },
+    {
+      "id": "E5",
+      "kind": "handle",
+      "statement": "Social handle @brindlewick_pots created April 2025. No account page seen.",
+      "date": "2025-04",
+      "label": "owner"
+    },
+    {
+      "id": "E6",
+      "kind": "state-filing",
+      "gap": true
+    },
+    {
+      "id": "E7",
+      "kind": "first-use-anywhere",
+      "statement": "Draft timeline from the notes: first public use probably April 2025, based on the fair date. Not checked against any record.",
+      "date": "unknown",
+      "label": "ai-draft"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "decision": "Does the 3 June 2025 shipped order count as first use in commerce for class 21?",
+      "evidence": [
+        "E2",
+        "E3"
+      ],
+      "priority": 1
+    },
+    {
+      "id": "Q2",
+      "decision": "The app is only planned. Should class 9 be filed on an intent-to-use basis, or left out?",
+      "evidence": [
+        "E7"
+      ],
+      "missing": "No app design or release date",
+      "priority": 2
+    },
+    {
+      "id": "Q3",
+      "decision": "No assumed-name filing exists. Does that matter for the owner's name rights?",
+      "evidence": [
+        "E6"
+      ],
+      "priority": 3
+    }
+  ],
+  "interview": {
+    "mark": {
+      "answer": "BRINDLEWICK, capital letters, words only.",
+      "source": "S1",
+      "locator": "line 4"
+    },
+    "owner": {
+      "answer": "Larkspur Lane Ceramics LLC.",
+      "source": "S1",
+      "locator": "line 3"
+    },
+    "first-use": {
+      "answer": "Fair banner 2025-04-12. First shipped order 2025-06-03.",
+      "source": "S2",
+      "locator": "rows 1 and 2"
+    }
+  }
+}

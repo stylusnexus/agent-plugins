@@ -28,6 +28,20 @@ The only network traffic is `gh` talking to GitHub, using your existing `gh` log
 or `exec`; programs are started with an argument list, so item numbers and
 search words are never run as commands.
 
+## trademark-prep
+
+The scripts are in [`skills/trademark-prep/scripts/`](skills/trademark-prep/scripts/). They make no network requests.
+
+| Command | Reads | Writes | Runs other programs |
+| --- | --- | --- | --- |
+| `inventory`, `validate`, `next-question`, `is-approved` | The matter folder or approvals file | Nothing | `pdftotext` for PDF sources |
+| `render`, `hits`, `filing` | The matter folder | New numbered Word files in the folder you name | `soffice` and `pdfinfo`, only to check the page count |
+| `approve-query` | The approvals file | The same file | None |
+
+The search is not run by a script. The `trademark-searcher` agent fetches public pages, and only for a query and destination that match an entry in the approvals file. Approving a query needs a person typing `yes` in a terminal. It guards against mistakes, not against a program that can already edit your files. `hits` and `render` refuse a run that has no matching approval.
+
+An unregistered mark and its plans are sensitive. Your model provider receives what the agent reads, and the search sites see each query you approve. Approve that host before you use a real matter.
+
 ## patent-prep
 
 The scripts are in [`skills/patent-prep/scripts/`](skills/patent-prep/scripts/). They make no network requests.

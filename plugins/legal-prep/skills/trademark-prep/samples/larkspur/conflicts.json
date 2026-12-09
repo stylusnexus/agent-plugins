@@ -1,0 +1,29 @@
+[
+  {
+    "id": "C1",
+    "hit": "H1",
+    "sound": "high",
+    "look": "high",
+    "meaning": "medium",
+    "goods": "related",
+    "question": "Candles and mugs are often sold together as gifts. Does counsel see the goods as related? Is the split word a meaningful difference?"
+  },
+  {
+    "id": "C2",
+    "hit": "H2",
+    "sound": "medium",
+    "look": "medium",
+    "meaning": "unknown",
+    "goods": "related",
+    "question": "The planned app is in class 9, the same class as this pending mark. Should the app be searched again before any intent-to-use filing?"
+  },
+  {
+    "id": "C3",
+    "hit": "H3",
+    "sound": "high",
+    "look": "high",
+    "meaning": "unknown",
+    "goods": "different",
+    "question": "This hit is UNVERIFIED. Should it be fetched and checked before counsel spends time on it?"
+  }
+]

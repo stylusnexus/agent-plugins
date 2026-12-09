@@ -10,7 +10,7 @@
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-7C3AED)
 ![Codex](https://img.shields.io/badge/Codex-plugin-10A37F)
 
-A plugin marketplace for AI coding agents — **12 plugins, 99 skills**. Installs natively into **Claude
+A plugin marketplace for AI coding agents — **12 plugins, 100 skills**. Installs natively into **Claude
 Code** and **OpenAI Codex**, and installs into roughly 77 more agents' skill folders through the
 Skills CLI. Documented skill support has been checked for only a few of those: Gemini CLI/Antigravity
 CLI, Cursor, GitHub Copilot, Windsurf, opencode and Cline. See [Compatibility](#compatibility).
@@ -47,7 +47,7 @@ Nine packs, grouped by the job rather than the technology. Each pack's README ca
 | [**product-strategy**](./plugins/product-strategy) | 15 | Deciding what to build and why — vision, strategy, value, objectives, roadmaps, discovery and pricing, taught as it goes. | `product-manager` `pm-vision` `pm-strategy` `pm-strategy-fit` `pm-canvas` `pm-value-proposition` `pm-objectives` `pm-roadmap` `pm-discovery` `pm-growth` `pm-market-analysis` `pm-capabilities` `pm-teams` `pm-visuals` `pricing-review` |
 | [**go-to-market**](./plugins/go-to-market) | 12 | Getting a product noticed on a small team's hours — positioning, copy, launches, community, outreach, email and measurement. | `marketing-lead` `mk-positioning` `mk-audience` `mk-copy` `mk-brand-kit` `mk-search` `mk-launch` `mk-community` `mk-founder-content` `mk-outreach` `mk-lifecycle` `mk-measurement` |
 | [**design-suite**](./plugins/design-suite) | 12 | Brainstorming unusual concepts and reviewing and shaping UI and UX work — flows and states, interface polish, art direction, accessibility against WCAG 2.2, dashboards, mobile, Apple and Android platform conventions, information architecture, chat and assistant interfaces, and screenshot feedback. | `ui-ux` `interface-polish` `art-direction` `accessibility-review` `dashboard-design` `mobile-design` `apple-platform-design` `android-platform-design` `information-architecture` `conversation-design` `creative-partner` `screenshot-feedback` |
-| [**legal-prep**](./plugins/legal-prep) | 2 | Getting a product ready for a lawyer — `counsel-brief` builds a two-tier package of Word files (a cover, a counsel brief and a founders summary first, then the full-detail files), led by a legal assistant that coordinates ten read-only checking and review roles. `patent-prep` readies an invention for patent counsel. Not legal advice. | `counsel-brief` `patent-prep` |
+| [**legal-prep**](./plugins/legal-prep) | 3 | Getting a product ready for a lawyer — `counsel-brief` builds a two-tier package of Word files (a cover, a counsel brief and a founders summary first, then the full-detail files), led by a legal assistant that coordinates ten read-only checking and review roles. `patent-prep` readies an invention for patent counsel. `trademark-prep` readies a mark for trademark counsel. Not legal advice. | `counsel-brief` `patent-prep` `trademark-prep` |
 | [**codebase-intel**](./plugins/codebase-intel) | 5 | Building an accurate picture of a codebase, and the libraries it leans on, before changing it. | `codebase-health` `codebase-architecture-scanner` `grill-with-docs` `read-the-damn-docs` `teach-code-to-mastery` |
 
 #### Every skill, by pack
@@ -232,14 +232,15 @@ Agents (Claude Code): `accessibility-expert` `android-design-expert` `apple-desi
 </details>
 
 <details>
-<summary><b>legal-prep</b> · 2 skills · 11 agents</summary>
+<summary><b>legal-prep</b> · 3 skills · 14 agents</summary>
 
 | Skill | What it covers |
 |---|---|
 | `counsel-brief` | You are preparing for a lawyer consult, a launch, or a partner or funding review, and need every legal question laid out with the question, the open sub-questions, the decisions made and by whom, what is live or not live, and the linked issues and their status. It works for any product or service and assumes no tracker, repo or website. |
 | `patent-prep` | You have an invention and want patent counsel's time spent on judgment: dated evidence, open questions, a safe prior-art search and a filing checklist. |
+| `trademark-prep` | You have a name or logo and want trademark counsel's time spent on judgment: dated first use, specimens, a search you approve, similar marks as questions and a filing checklist. |
 
-Agents (Claude Code): `contract-reviewer` `facts-checker` `fix-confirmer` `general-counsel-reviewer` `ip-reviewer` `legal-assistant` `legal-consultant-reviewer` `patent-reviewer` `privacy-redactor` `software-license-reviewer` `stale-statement-auditor`
+Agents (Claude Code): `contract-reviewer` `facts-checker` `fix-confirmer` `general-counsel-reviewer` `ip-reviewer` `legal-assistant` `legal-consultant-reviewer` `patent-reviewer` `privacy-redactor` `software-license-reviewer` `specimen-checker` `stale-statement-auditor` `trademark-conflict-analyst` `trademark-searcher`
 
 [Pack README →](./plugins/legal-prep)
 
@@ -358,6 +359,7 @@ Agents (Claude Code): `contract-reviewer` `facts-checker` `fix-confirmer` `gener
 | `teach-code-to-mastery` | [codebase-intel](./plugins/codebase-intel) |
 | `the-waiting` | [release-ops](./plugins/release-ops) |
 | `threat-model` | [hardening](./plugins/hardening) |
+| `trademark-prep` | [legal-prep](./plugins/legal-prep) |
 | `ui-ux` | [design-suite](./plugins/design-suite) |
 | `ux-review` | [ship-pipeline](./plugins/ship-pipeline) |
 | `version-check` | [release-ops](./plugins/release-ops) |
@@ -449,7 +451,7 @@ brief in its own `references/` folder and runs that step inline when the agent i
 ## Install
 
 Two steps: **add the marketplace once**, then **install whichever packs you want**. Skipping to
-"install everything" is a valid choice — it's 99 skills, all inert until their trigger matches.
+"install everything" is a valid choice — it's 100 skills, all inert until their trigger matches.
 
 Pick your tool, copy the command, then open its section below for the rest.
 
@@ -526,7 +528,7 @@ writes to each one's skills directory. No marketplace step — one command does 
 
 ```bash
 npx skills add stylusnexus/agent-plugins                    # choose interactively
-npx skills add stylusnexus/agent-plugins --skill '*'        # all 99 skills
+npx skills add stylusnexus/agent-plugins --skill '*'        # all 100 skills
 ```
 
 Skills install without a pack prefix. How you call one depends on the agent: `/prove-it` in Cursor,

@@ -90,6 +90,10 @@ Each statement below can be checked in this repository or its GitHub settings.
   `pdfinfo` for PDFs). They read the matter folder you name and write only to it and the
   output folder you name. They make no network requests. `search` opens an approved
   query URL in your browser.
+- `legal-prep`'s `trademark-prep` scripts (Python, standard library; `pdftotext` and
+  `pdfinfo` for PDFs). They read the matter folder you name and write only to it and the
+  output folder you name. They make no network requests. The `trademark-searcher` agent
+  fetches public search pages, only for queries you approved by typing `yes` in a terminal.
 - No script sends telemetry. Data leaves the machine only through a step the skill
   names: `git push`, PRs and merges through `gh`, `npm publish`, GitHub API reads,
   `exposure-scan refresh` (downloads catalogs), and `spec-review` (sends the spec and

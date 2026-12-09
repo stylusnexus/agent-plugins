@@ -2,7 +2,7 @@
 
 Get a small-business product ready for a lawyer. One skill builds a counsel brief and a plain-words founders summary from the same facts, and a lead agent coordinates ten read-only roles that check, compare and review it.
 
-A second skill, `patent-prep`, does the same kind of homework for an invention before you see patent counsel.
+A second skill, `patent-prep`, does the same kind of homework for an invention before you see patent counsel. A third, `trademark-prep`, does it for a name or logo before you see trademark counsel.
 
 > [!IMPORTANT]
 > **What this is, and what it is not.**
@@ -25,6 +25,7 @@ A lawyer's hour is expensive, and most of it goes on finding out what is true. T
 | Use case | What you get |
 | --- | --- |
 | **You built something you may want to patent** | `patent-prep`: a dated evidence table, a one-page update for patent counsel, a prior-art search you approve, and a filing checklist. |
+| **You want to use or register a name or logo** | `trademark-prep`: a dated evidence table of first use and specimens, a clearance search you approve, a table of similar marks written as questions, a one-page update for trademark counsel, and a filing checklist. |
 | **A lawyer consult is coming** | Every open legal question in one register: what is asked, what you decided, what is live, and the evidence. Counsel starts at the questions, not at "what is the situation?" |
 | **You changed the product since you last wrote it down** | A list of statements in your Terms, Privacy page, notes and emails that are now out of date, with the old wording, the new fact and the source. |
 | **A launch, a funding round or a partner review is coming** | A brief you can hand over, and a founders summary in plain words, built from the same facts. |
@@ -43,8 +44,11 @@ It will not tell you what the law is or whether you are compliant. It makes sure
 | --- | --- |
 | `counsel-brief` | You are preparing for a lawyer consult, a launch, or a partner or funding review, and need every legal question laid out with the question, the open sub-questions, the decisions made and by whom, what is live or not live, and the linked issues and their status. It works for any product or service and assumes no tracker, repo or website. |
 | `patent-prep` | You have an invention and want patent counsel's time spent on judgment: dated evidence, open questions, a safe prior-art search and a filing checklist. |
+| `trademark-prep` | You have a name or logo and want trademark counsel's time spent on judgment: dated first use, specimens, a search you approve, similar marks as questions and a filing checklist. |
 
 `patent-prep` runs by itself. It uses none of the agents below, and its scripts are in `skills/patent-prep/scripts/`.
+
+`trademark-prep` uses three of the agents below (`trademark-searcher`, `trademark-conflict-analyst` and `specimen-checker`), and its scripts are in `skills/trademark-prep/scripts/`. Without helper agents it still works: you run the approved queries by hand.
 
 ## The agents
 
@@ -58,17 +62,22 @@ It will not tell you what the law is or whether you are compliant. It makes sure
 | `software-license-reviewer` | Software, SaaS and open-source license terms, entitlements and end-of-support dates. | Optional, if the folder has licenses |
 | `ip-reviewer` | Copyright, takedowns, trademarks, open licenses, ownership of user and generated content. | Optional, if the folder has IP material |
 | `patent-reviewer` | Possible inventions and public disclosures, as questions for a patent attorney. | Optional, if there are possible inventions |
+| `trademark-searcher` | Runs the clearance queries the owner approved and returns hits with a URL and a fetch date. Anything from memory is UNVERIFIED. | `trademark-prep`, after you approve the queries |
+| `trademark-conflict-analyst` | Ranks similar marks by sound, look, meaning and closeness of goods, each with an open question for counsel. | `trademark-prep` |
+| `specimen-checker` | Checks that each claimed use of the mark has a dated, sourced specimen. | `trademark-prep`, before the filing checklist |
 | `privacy-redactor` | Personal details, secrets and unfixed security findings, before anything is shared. | Optional second look after the free privacy scan |
 | `legal-consultant-reviewer` | An independent cold read for gaps, over-claiming and consistency. | Optional cold review, recommended |
 | `general-counsel-reviewer` | A business-level ranking of risks, what the founders decide, and the order to ask outside counsel. | Optional, on request |
 
 ## The flow
 
-![counsel-brief checks your documents and product, writes a brief and a founders summary, and hands them to your lawyer; patent-prep records dated evidence and your answers, writes a counsel update for patent counsel, runs a prior-art search only when you approve it, then checks the filing files that you submit yourself.](assets/legal-prep-workflow.svg)
+![counsel-brief checks your documents and product, writes a brief and a founders summary, and hands them to your lawyer; patent-prep records dated evidence and your answers, writes a counsel update for patent counsel, runs a prior-art search only when you approve it, then checks the filing files that you submit yourself; trademark-prep records labelled evidence and your answers, writes a counsel update and conflict table for trademark counsel, runs a clearance search only when you approve it, then lists the filing steps that you do yourself.](assets/legal-prep-workflow.svg)
 
 ## What you get
 
 **From `patent-prep`:** a one-page counsel update and an evidence table as numbered Word files, plus a prior-art leads file or filing checklist when you ask. A finished example is in [`samples/greenhouse/drafts/`](skills/patent-prep/samples/greenhouse/drafts).
+
+**From `trademark-prep`:** a one-page counsel update, an evidence table and a conflict table as numbered Word files, plus a search report and a filing checklist when you ask. A finished example, built from an invented studio and mark, is in [`samples/larkspur/drafts/`](skills/trademark-prep/samples/larkspur/drafts).
 
 **From `counsel-brief`:**
 
@@ -303,6 +312,15 @@ Two kinds of work, kept apart because they cost very differently. **Scripts are 
 
 It starts no helper agents. The cost figures below are for `counsel-brief` only.
 
+### trademark-prep
+
+1. Hashes the files you select. It reads nothing else in the matter.
+2. Builds evidence rows labeled fact, owner's word, AI research or AI draft, for first use, specimens, domains, handles and state filings.
+3. Asks you five questions about the mark, one at a time.
+4. On request, a helper agent runs the search queries you approved, one by one, and records each hit with its URL and fetch date.
+5. Ranks similar marks as questions for counsel. It never says whether they would be confused.
+6. Writes the counsel update, evidence table and conflict table, and checks a U.S. filing checklist. You or counsel sign, pay and submit. Fees and dates print as [VERIFY] unless fetched from the official site in the run.
+
 ## What a run costs
 
 Measured on test runs on December 2, 2026. Tokens are the total across the lead and its helpers. Your figures depend on the model, the size of the material and how much of the tracker and code a run opens, so treat these as a guide.
@@ -336,6 +354,7 @@ Writing both documents and any optional check (fix-confirmer, cold review, speci
 | --- | --- | --- | --- | --- | --- |
 | counsel-brief | ✔ | ◐ | ✔ | ◐ | ✔ |
 | patent-prep | ✔ | ◐ | ✔ | ◐ | ✔ |
+| trademark-prep | ✔ | ◐ | ✔ | ◐ | ✔ |
 
 </details>
 
@@ -405,6 +424,33 @@ Priority questions
 1. Which of these differences should be searched first? (Evidence: E1, E5, E6, E7)
 2. Does the March demo affect filing options? Missing: demo date and content (Evidence: X3)
 3. What contribution record do you need? (Evidence: E8)
+```
+
+</details>
+
+<details>
+<summary><code>trademark-prep</code>: dated first use, a search you approve and open questions for trademark counsel</summary>
+
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app partial · Codex full · ChatGPT partial · Other agents full
+
+> **Limits.** Claude app and ChatGPT: Works from files you upload. The checks, the Word export and the search approval need a local machine, and the search needs web access.
+
+**Use it when:** You have a name or logo and are about to talk to a trademark attorney.
+
+**Try:** `Prepare the Larkspur sample matter for trademark counsel.`
+
+**Skip it when:** You want to know whether a name is safe to use or will register. Ask a trademark attorney.
+
+Example output, invented data. This is AI preparation, not legal advice.
+
+```text
+COUNSEL UPDATE: BRINDLEWICK
+Search so far: 3 similar marks recorded, 1 of them UNVERIFIED. This search cannot show that the mark is clear.
+Priority questions
+1. Does the 3 June 2025 shipped order count as first use in commerce for class 21? (Evidence: E2, E3)
+2. The app is only planned. Should class 9 be filed on an intent-to-use basis, or left out? (Evidence: E7)
+Closest marks to read first
+C1 BRINDLE WICK: Candles and mugs are often sold together as gifts. Does counsel see the goods as related?
 ```
 
 </details>
