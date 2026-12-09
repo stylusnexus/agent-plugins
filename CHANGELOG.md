@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.6.12
+
+### Added
+
+- trademark-prep skill in Legal Prep, with three read-only helper agents: trademark-searcher, trademark-conflict-analyst and specimen-checker. It prepares a mark for trademark counsel and is not legal advice. See [#240](https://github.com/stylusnexus/agent-plugins/issues/240).
+
+### Changed
+
+- Added trademark-prep to the Legal Prep workflow diagram and README.
+
 ## 1.6.11
 
 ### Added
