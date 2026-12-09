@@ -1,0 +1,23 @@
+[
+  {
+    "destination": "uspto",
+    "query": "BRINDLEWICK",
+    "operator": "XX",
+    "date": "2026-11-18",
+    "sha256": "3ecc4c521bfca1b0f1c96e1877412ff8436d81b51e0a53cf51124167a44f316a"
+  },
+  {
+    "destination": "web",
+    "query": "BRINDLEWICK mugs",
+    "operator": "XX",
+    "date": "2026-11-18",
+    "sha256": "9635b4a0d37b80cfee11e51e8ce5437469405529da60fb67baf8a2391ea461d1"
+  },
+  {
+    "destination": "app-stores",
+    "query": "BRINDLEWICK app",
+    "operator": "XX",
+    "date": "2026-11-18",
+    "sha256": "b5f465c18394308ea92cf60f236107d6ef6f66e27d59973b3b52ffedda4dd1cb"
+  }
+]

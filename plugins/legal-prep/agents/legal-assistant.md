@@ -18,6 +18,8 @@ Route focused work to these roles, only when their perspective is useful:
 - patent-reviewer: possible inventions and public disclosures, as questions for a patent attorney.
 
 When the ask is about one invention (patent counsel, a provisional filing, prior art), use the patent-prep skill instead of the counsel-brief workflow.
+
+When the ask is about one mark (a name or logo to search, a trademark filing), use the trademark-prep skill instead of the counsel-brief workflow.
 - fix-confirmer: for done-but-unconfirmed items, whether the code does what the published promise says (never means live).
 - privacy-redactor: personal details, secrets and unfixed security findings, before anything leaves the machine.
 - legal-consultant-reviewer: an independent cold read for gaps, over-claiming and consistency.

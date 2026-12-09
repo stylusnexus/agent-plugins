@@ -1,0 +1,63 @@
+[
+  {
+    "destination": "uspto",
+    "query": "BRINDLEWICK",
+    "operator": "XX",
+    "date": "2026-11-18",
+    "hits": [
+      {
+        "id": "H1",
+        "mark": "BRINDLE WICK",
+        "owner": "Example Candle Works (invented)",
+        "status": "registered",
+        "classes": [
+          4
+        ],
+        "goods": "Candles",
+        "origin": "fetched",
+        "url": "https://example.invalid/sample/uspto/brindle-wick",
+        "fetched": "2026-11-18"
+      },
+      {
+        "id": "H2",
+        "mark": "BRYNDLEWIK",
+        "owner": "Example Games Ltd (invented)",
+        "status": "pending",
+        "classes": [
+          9
+        ],
+        "goods": "Mobile game software",
+        "origin": "fetched",
+        "url": "https://example.invalid/sample/uspto/bryndlewik",
+        "fetched": "2026-11-18"
+      }
+    ]
+  },
+  {
+    "destination": "web",
+    "query": "BRINDLEWICK mugs",
+    "operator": "XX",
+    "date": "2026-11-18",
+    "hits": [
+      {
+        "id": "H3",
+        "mark": "Brindlewick Farm",
+        "owner": "Not found",
+        "status": "unknown",
+        "classes": [],
+        "goods": "Eggs, from a recalled web page",
+        "origin": "memory"
+      }
+    ]
+  },
+  {
+    "destination": "app-stores",
+    "query": "BRINDLEWICK app",
+    "operator": "XX",
+    "date": "2026-11-18",
+    "no_hits": true,
+    "hits": [],
+    "url": "https://example.invalid/sample/app-store-search",
+    "fetched": "2026-11-18"
+  }
+]

@@ -894,6 +894,31 @@
         "note": "The scripts need Python 3.9 or later. PDF input needs pdftotext."
       }
     },
+    "trademark-prep": {
+      "pack": "legal-prep",
+      "claude": {
+        "code": {
+          "level": "full"
+        },
+        "app": {
+          "level": "partial",
+          "note": "Works from files you upload. The checks, the Word export and the search approval need a local machine, and the search needs web access."
+        }
+      },
+      "codex_chatgpt": {
+        "codex": {
+          "level": "full"
+        },
+        "chatgpt": {
+          "level": "partial",
+          "note": "Works from files you upload. The checks, the Word export and the search approval need a local machine, and the search needs web access."
+        }
+      },
+      "other": {
+        "level": "full",
+        "note": "The scripts need Python 3.9 or later. PDF input needs pdftotext."
+      }
+    },
     "llm-app-security": {
       "pack": "hardening",
       "claude": {

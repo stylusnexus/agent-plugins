@@ -1,0 +1,34 @@
+{
+  "matter_id": "TM-001",
+  "basis": "use-in-commerce",
+  "specimen": "E3",
+  "classes": [
+    9,
+    21
+  ],
+  "identification": [
+    {
+      "class": 21,
+      "wording": "Hand-glazed ceramic mugs and bowls",
+      "label": "ai-draft"
+    },
+    {
+      "class": 9,
+      "wording": "Downloadable mobile application for pottery care reminders",
+      "label": "ai-draft"
+    }
+  ],
+  "owner": {
+    "name": "Larkspur Lane Ceramics LLC",
+    "entity_type": "limited liability company",
+    "address": "1 Sample Lane, Pinecrest Hollow (invented)"
+  },
+  "state_registration": "undecided",
+  "watch_service": "undecided",
+  "fees": [
+    {
+      "item": "Federal application fee per class"
+    }
+  ],
+  "dates": []
+}
