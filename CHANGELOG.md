@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.13
+
+### Added
+
+- Not-proven and checker rules in the prove-it and review-merge-pipeline skills of Ship Pipeline. Completion reports now list what is proven and what is not. See [#238](https://github.com/stylusnexus/agent-plugins/issues/238).
+
 ## 1.6.12
 
 ### Added
