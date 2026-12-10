@@ -173,6 +173,8 @@ Launch a code-review agent for all uncommitted changes (or all commits on the br
 
 Pass the agent a clear description of what changed and why, plus `git diff` output. Give every reviewer the same brief: the snapshot (repo, `$BASE@$BASE_OID`, the head commit under review), the full diff range (`$BASE_OID..HEAD` plus any uncommitted changes), the acceptance criteria the change must meet, and what should stop the merge.
 
+**A reviewer reads the evidence, not the author's summary.** For the high-risk class below, give the reviewer only the original request, the diff, and the evidence files. Do not pass the author's description of what the change does or what it proves.
+
 Before invoking any reviewer, read its installed options from its own `--help` or configuration rather than from memory. If the user named a reviewer model, use that one.
 
 **Keep each review's full record.** Save each reviewer's complete output to a file; never cut it with `head`, `tail`, or another truncating buffer. Record, per review: the command run, the tool and model, the commits it reviewed, where the output file is, its findings, and what happened to each. While a reviewer runs, don't switch branches, rebase, or change the worktree it is reading.
@@ -270,6 +272,8 @@ cat > "$BODY_FILE" <<'EOF'
 - Verification: <prove-it table or static gates, and the commit they ran against; anything --no-prove left out>
 - Review: <per reviewer: tool and model, commits reviewed, output file, findings and what happened to each; any unmet different-vendor review>
 - Migrations: <db-truth evidence and backup, or N/A>
+- Not proven: <each item, why it is not proven, and what would prove it, or none>
+- Undo path: <how to revert this change in production, or N/A>
 - UNVERIFIED: <each item and its reason, or none>
 
 <host agent's standard attribution trailer, if it has one — e.g. Claude Code's

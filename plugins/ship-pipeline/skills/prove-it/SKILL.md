@@ -64,8 +64,11 @@ The table is the deliverable:
 
 UNVERIFIED rows get one line of why and what it would take. Never promote UNVERIFIED to PASS by rewording.
 
+End the report with two short lists. **What's proven:** each item names its command or `file:line`. **What's not:** each item says why it is not proven and what would prove it. When the change reaches production, add the undo path.
+
 ## Stop conditions
 
 - A verification fails twice after a reasonable fix → stop, report commands + output + best hypothesis. Don't loop a third time; don't weaken the check to pass it.
 - Verification reveals the feature works differently than specified → surface before shipping.
 - A step can't run (no local stack, no browser) → mark UNVERIFIED, don't simulate it.
+- "Hard to set up" is not a valid reason to skip a check. If a check cannot run, list it under "What's not" with the real blocker. Do not call the change verified.
