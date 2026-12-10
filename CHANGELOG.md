@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6.14
+
+### Fixed
+
+- The auth-hardening skill in Hardening no longer tells Next.js apps to rotate with numbered `AUTH_SECRET` variables, which drops every session. See [#247](https://github.com/stylusnexus/agent-plugins/issues/247).
+- The webhook-reliability example treats only a collision on the event table as a duplicate. See [#247](https://github.com/stylusnexus/agent-plugins/issues/247).
+
 ## 1.6.13
 
 ### Added
