@@ -34,7 +34,7 @@ stripe-billing, auth-hardening and privacy-audit assume a Next.js/TypeScript sta
 
 ### Skill packs
 
-Nine packs, grouped by the job rather than the technology. Each pack's README carries a
+Ten packs, grouped by the job rather than the technology. Each pack's README carries a
 **rule-ownership table** so the skills inside it don't compete for the same trigger.
 
 | Pack | # | What it's for | Skills |
@@ -689,7 +689,7 @@ npx skills remove prove-it                           # Skills CLI
 
 ## Compatibility at a glance
 
-The **nine skill packs** are plain markdown, so the Skills CLI can install them into every agent it
+The **ten skill packs** are plain markdown, so the Skills CLI can install them into every agent it
 supports; how well each skill runs there is under [Compatibility](#compatibility).
 **work-plan** and **defect-scan** ship executable code and install from their own repositories.
 
