@@ -6,3 +6,4 @@ __pycache__/
 
 # Local design specs and plans
 /docs/
+plugins/*/evals/results/

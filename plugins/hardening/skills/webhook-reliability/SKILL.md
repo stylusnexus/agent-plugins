@@ -50,10 +50,12 @@ Webhooks fail silently by nature — there's no user staring at a spinner when o
        await applyEvent(tx, event); // or enqueue the job inside the same transaction
      });
    } catch (e) {
-     if (isUniqueConstraintError(e)) return new Response('Already processed', { status: 200 });
+     if (isDuplicateWebhookEvent(e)) return new Response('Already processed', { status: 200 });
      throw e; // non-2xx, so the provider can retry
    }
    ```
+
+   `isDuplicateWebhookEvent` must match only the unique constraint on the event table. A unique violation from the work itself is a failure, and answering 200 stops the retry.
 
    Write the idempotency record only together with successful processing (same transaction), or after it — never before. If the id is committed first and the handler then fails, the retry looks like a duplicate, gets skipped, and the event is lost.
 

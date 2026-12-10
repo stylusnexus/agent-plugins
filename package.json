@@ -33,6 +33,7 @@
   "files": [
     "bin/",
     "plugins/",
+    "!plugins/*/evals/",
     ".claude-plugin/",
     ".agents/",
     "scripts/check-skills.py",
