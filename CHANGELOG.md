@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.13
+
+### Added
+
+- Not-proven rules in the prove-it and review-merge-pipeline skills of Ship Pipeline. See [#238](https://github.com/stylusnexus/agent-plugins/issues/238).
+
 ## 1.6.12
 
 ### Added
