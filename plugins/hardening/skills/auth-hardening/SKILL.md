@@ -1,6 +1,6 @@
 ---
 name: auth-hardening
-description: NextAuth v5 security audit and hardening checklist — session/cookie config, CSRF, OAuth scopes, per-route role checks, password-reset/OTP rate limits, secret rotation, session invalidation on privilege change. Use when adding auth to a new product, auditing an existing NextAuth v5 app, or reviewing any PR that touches session/role/permission code.
+description: NextAuth v5 security audit and hardening checklist — session/cookie config, CSRF, OAuth scopes, per-route role checks, password-reset/OTP rate limits, secret rotation, session invalidation on privilege change. Use when adding auth to a new product, auditing an existing NextAuth v5 app, rotating AUTH_SECRET or answering how rotation works, or reviewing any PR that touches session/role/permission code.
 ---
 
 # Auth Hardening
@@ -54,7 +54,13 @@ NextAuth v5 (Auth.js) gets the cookie/CSRF/session-signing basics right by defau
 
 6. **Password reset / OTP rate limits** — these endpoints are a favorite target for enumeration and brute force. Confirm a limiter is applied (see [[rate-limit-audit]] for defaults) — at minimum: rate-limit by IP *and* by the target email/phone, and return the same response whether or not the account exists (don't leak account existence via response differences or timing).
 
-7. **Secret rotation** — replacing `AUTH_SECRET` (formerly `NEXTAUTH_SECRET`) outright invalidates all existing JWT sessions immediately (users get logged out) — that's the right move after a suspected leak. For a *planned* rotation, keep the old secret alongside the new one: Auth.js accepts `secret` as an array, uses the first secret that decrypts a token, and its docs say the newer secret goes at the start of the array, where it's used for all new sessions ([Auth.js reference: `secret`](https://authjs.dev/reference/core#secret)). From env, Auth.js builds that array from `AUTH_SECRET` plus `AUTH_SECRET_1` to `AUTH_SECRET_3`, placing the numbered ones first with the highest number at the front (`setEnvDefaults` in the Auth.js source). So the new secret goes in the highest-numbered `AUTH_SECRET_N` you use: the first secret in the array encrypts every new token (`encode` in Auth.js's `jwt.ts` uses `secrets[0]`), and the secrets after it only decrypt existing ones. Putting the new value in `AUTH_SECRET` and the old one in `AUTH_SECRET_1` gets this backwards — the old secret keeps encrypting new sessions. Drop the old secret once existing sessions have expired. Rotate provider client secrets (GitHub/Google OAuth app secrets) independently on their own suspected-compromise timeline.
+7. **Secret rotation** — replacing `AUTH_SECRET` (formerly `NEXTAUTH_SECRET`) outright invalidates all existing JWT sessions immediately (users get logged out) — that's the right move after a suspected leak. For a *planned* rotation, pass both secrets in code, new one first. Auth.js uses the first secret for all new sessions and the rest only to decrypt existing ones ([Auth.js reference: `secret`](https://authjs.dev/reference/core#secret)):
+
+   ```ts
+   secret: [process.env.AUTH_SECRET_NEW!, process.env.AUTH_SECRET_OLD!],
+   ```
+
+   Do not rely on the numbered `AUTH_SECRET_1` to `AUTH_SECRET_3` variables in Next.js. As of `next-auth` 5.0.0-beta.32, its `setEnvDefaults` (`next-auth/lib/env.js`) sets `secret` to `AUTH_SECRET` before `@auth/core` runs, so core never reads the numbered ones and every session that used the old secret is dropped. Drop the old secret once existing sessions have expired. Rotate provider client secrets (GitHub/Google OAuth app secrets) independently on their own suspected-compromise timeline.
 
 8. **Session invalidation on privilege change** — when a user's role changes (promoted to admin, downgraded, banned), a JWT-strategy session keeps its old role claim until the token naturally expires or refreshes. Mitigate by either: keeping JWT `maxAge` short (e.g., 1 hour) with refresh, or checking current role from the database on sensitive actions rather than trusting the JWT claim verbatim, or switching that specific check to a DB lookup:
 
