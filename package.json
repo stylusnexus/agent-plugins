@@ -1,7 +1,7 @@
 {
   "name": "@stylusnexus/agent-plugins",
-  "version": "1.6.14",
-  "description": "Agent skill packs for Claude Code and Codex, also installable into ~77 other coding agents through the Skills CLI — 9 packs, 100 skills covering the ship loop, reporting, second opinions, hardening, releases, codebase intelligence, product strategy, go-to-market, and design including Apple and Android platform guidance.",
+  "version": "1.6.15",
+  "description": "Agent skill packs for Claude Code and Codex, also installable into ~77 other coding agents through the Skills CLI — 10 packs, 100 skills covering the ship loop, reporting, second opinions, hardening, releases, codebase intelligence, product strategy, go-to-market, and design including Apple and Android platform guidance.",
   "keywords": [
     "claude-code",
     "codex",
