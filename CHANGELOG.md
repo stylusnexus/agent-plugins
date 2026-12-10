@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.15
+
+### Fixed
+
+- The README, the npm description and the CLI help give the correct count of ten skill packs. See [#253](https://github.com/stylusnexus/agent-plugins/issues/253).
+
 ## 1.6.14
 
 ### Fixed
