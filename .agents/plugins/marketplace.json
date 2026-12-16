@@ -88,7 +88,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/stylusnexus/work-plan-toolkit.git",
-        "ref": "v2026.12.16-7424a30"
+        "ref": "v2026.12.16-07a6442"
       },
       "policy": {
         "installation": "AVAILABLE",
