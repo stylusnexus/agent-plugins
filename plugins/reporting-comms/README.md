@@ -332,7 +332,7 @@ Example lines, invented data (fictional project). One of these is the last line 
 
 **Use it when:** Someone wants to know what happened in a project over a week, month or quarter.
 
-**Try:** `/repo-status-report monthly`
+**Try:** `/repo-status-report monthly --markdown`
 
 **Skip it when:** You only want what is open right now.
 
