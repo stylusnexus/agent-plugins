@@ -2031,7 +2031,7 @@
       },
       "other": {
         "level": "partial",
-          "note": "Requires image input. Without specialist agents, the host reviews from the four perspectives itself."
+        "note": "Requires image input. Without specialist agents, the host reviews from the four perspectives itself."
       }
     },
     "scrub-ai-tells": {
@@ -2448,6 +2448,31 @@
         },
         "chatgpt": {
           "level": "full"
+        }
+      },
+      "other": {
+        "level": "full"
+      }
+    },
+    "repo-status-report": {
+      "pack": "reporting-comms",
+      "claude": {
+        "code": {
+          "level": "full"
+        },
+        "app": {
+          "level": "partial",
+          "note": "Writes the report from what you paste; cannot read your repo with git or gh."
+        }
+      },
+      "codex_chatgpt": {
+        "codex": {
+          "level": "full",
+          "note": "Reading GitHub with `gh` needs network approval; without it, only local git history is read."
+        },
+        "chatgpt": {
+          "level": "partial",
+          "note": "Writes the report from what you paste; cannot read your repo with git or gh."
         }
       },
       "other": {

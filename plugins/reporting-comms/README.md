@@ -1,10 +1,10 @@
 # Reporting & Comms
 
-Nine skills for the last mile: turning what an agent produced into something a person actually wants to read — and getting their judgment back.
+Ten skills for the last mile: turning what an agent produced into something a person actually wants to read — and getting their judgment back.
 
 Agents are good at generating volume and bad at presentation. These skills cover both halves of the problem — the *format* (a self-contained HTML artifact, an interactive plan, a comparison table) and the *prose* (removing AI tells, corporate register, and padding).
 
-Eight of them run agent→human. `redline` runs the other direction: the human marks the artifact up in a browser and the agent applies what comes back.
+Nine of them run agent→human. `redline` runs the other direction: the human marks the artifact up in a browser and the agent applies what comes back.
 
 ---
 
@@ -20,13 +20,14 @@ Eight of them run agent→human. `redline` runs the other direction: the human m
 | `table` | Someone wants information as a table: options compared, items that share attributes, findings across cases, or prose that repeats the same fields. |
 | `scrub-ai-tells` | Text is about to be published and may carry invisible Unicode, em dashes, curly quotes or ellipsis glyphs. A bundled Python script reports them, and rewrites only with `--write`. |
 | `handoff` | A session is ending and a fresh one has to pick up the work. Produces one prompt to paste in. |
+| `repo-status-report` | You need a weekly, monthly or quarterly report of what a repository shipped and what needs attention, with a link for each claim. |
 | `quick-recap` | A reply that finishes work should end with one green, yellow or red status line. Can also add that habit to `AGENTS.md` or `CLAUDE.md`. |
 
 ---
 
 ## Rule ownership
 
-Each concern has one owner, so nine skills don't all fire on the same prompt.
+Each concern has one owner, so ten skills don't all fire on the same prompt.
 
 | Skill | Owns |
 | --- | --- |
@@ -39,10 +40,11 @@ Each concern has one owner, so nine skills don't all fire on the same prompt.
 | `scrub-ai-tells` | Characters only: invisible Unicode and tell-tale punctuation. Rewriting sentences belongs to `human-writing` |
 | `handoff` | A prompt that lets a fresh session resume the current work |
 | `quick-recap` | The one-line status at the end of a reply |
+| `repo-status-report` | A period report on one repository, from its GitHub history |
 
 The pairing worth keeping straight: **`writing-clearly-and-concisely` decides what to cut; `human-writing` decides how what remains should sound.** Run them in that order — tightening after a voice pass usually undoes it.
 
-`redline` splits from all eight on **direction**, not subject. The others end when a person starts reading; `redline` starts there. It chains after any of them: render with `html`, mark up with `redline`, apply, repeat.
+`redline` splits from all nine on **direction**, not subject. The others end when a person starts reading; `redline` starts there. It chains after any of them: render with `html`, mark up with `redline`, apply, repeat.
 
 One rule crosses the pack and is worth stating once: **wording a human typed into a redline is final.** Neither prose skill may rewrite it, and no later editing pass may reflow it away. A skill that "improves" a human's own sentence has overruled the person the review existed to serve.
 
@@ -61,6 +63,7 @@ One rule crosses the pack and is worth stating once: **wording a human typed int
 | quick-recap | ✔ | ◐ | ✔ | ◐ | ✔ |
 | recap-table | ✔ | ✔ | ✔ | ✔ | ✔ |
 | redline | ✔ | ✖ | ✔ | ✖ | ✔ |
+| repo-status-report | ✔ | ◐ | ✔ | ◐ | ✔ |
 | scrub-ai-tells | ✔ | ◐ | ✔ | ◐ | ✔ |
 | table | ✔ | ✔ | ✔ | ✔ | ✔ |
 | writing-clearly-and-concisely | ✔ | ✔ | ✔ | ✔ | ✔ |
@@ -320,6 +323,39 @@ Example lines, invented data (fictional project). One of these is the last line 
 
 </details>
 
+<details>
+<summary><code>repo-status-report</code>: what a repository shipped this period</summary>
+
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app partial · Codex full · ChatGPT partial · Other agents full
+
+> **Limits.** Claude app and ChatGPT: Writes the report from what you paste; cannot read your repo with git or gh.
+
+**Use it when:** Someone wants to know what happened in a project over a week, month or quarter.
+
+**Try:** `/repo-status-report monthly --markdown`
+
+**Skip it when:** You only want what is open right now.
+
+Example output, invented data (fictional project). Shortened.
+
+```text
+# Plant Ledger status, monthly, 1 to 30 June
+
+Summary. Reminders now pause while you travel. One automated check
+has failed on the main branch since 27 June.
+
+What shipped
+- Pause reminders for a trip (#41)
+
+Risks
+- Main branch checks are failing (run 88)
+
+Not checked
+- Security alerts: no access.
+```
+
+</details>
+
 ---
 
 ## Install
@@ -345,7 +381,7 @@ In Codex, type `$` and a skill name to use it (`$reporting-comms:html`; Codex pr
 ### Everything else — Cursor, Copilot, Gemini CLI, Windsurf, Zed, opencode, Cline, Continue, Hermes, and ~60 more
 
 ```bash
-npx skills add stylusnexus/agent-plugins --skill html human-writing recap-table redline writing-clearly-and-concisely table scrub-ai-tells handoff quick-recap
+npx skills add stylusnexus/agent-plugins --skill html human-writing recap-table redline writing-clearly-and-concisely table scrub-ai-tells handoff quick-recap repo-status-report
 ```
 
 Skills arrive un-namespaced on this path, so most agents invoke them as `/html`, `/redline`; Windsurf uses `@html`, opencode shows `/html` only when the skill sets an opencode-specific metadata field, and Gemini CLI activates a skill itself after you approve it.
