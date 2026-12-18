@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.16
+
+### Added
+
+- The repo-status-report skill in Reporting Comms writes a weekly, monthly or quarterly status report for a repository, with what is live in production and what blocks what. See [#259](https://github.com/stylusnexus/agent-plugins/issues/259) and [#261](https://github.com/stylusnexus/agent-plugins/issues/261).
+
 ## 1.6.15
 
 ### Fixed
