@@ -1,7 +1,7 @@
 <!-- skill-readme:begin -->
 # repo-status-report
 
-Use when the user asks for a weekly, monthly or quarterly status report, progress update or "what shipped" summary based on a code repository. Not for a list of what is open right now, and not for a one-line status at the end of a reply.
+Use when the user asks for a weekly, monthly or quarterly status report, progress update or "what shipped" summary based on a code repository, including what is live in production and what is blocked in the backlog. Not for a list of what is open right now, and not for a one-line status at the end of a reply.
 
 [Compatibility](../../../../README.md#compatibility) · Claude Code full · Claude app partial · Codex full · ChatGPT partial · Other agents full
 
