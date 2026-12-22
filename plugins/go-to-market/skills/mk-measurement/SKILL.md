@@ -1,6 +1,6 @@
 ---
 name: mk-measurement
-description: "This skill should be used when the user asks what to measure, whether marketing is working, how to set up a channel experiment, what belongs on a marketing dashboard, or how to read the results of a launch or campaign."
+description: "This skill should be used when the user asks what to measure, whether marketing is working, how to set up a channel experiment, what belongs on a marketing dashboard, or how to read an experiment. For a recap of existing results, use mk-performance."
 ---
 
 ## Purpose
@@ -9,7 +9,7 @@ description: "This skill should be used when the user asks what to measure, whet
 
 ## When to use
 
-What to measure, whether marketing is working, setting up a channel experiment, what belongs on a dashboard, or reading the results of a launch or campaign.
+What to measure, whether marketing is working, setting up a channel experiment, what belongs on a dashboard, or reading an experiment. For a recap of existing results, use `mk-performance`.
 
 ## Workflow
 

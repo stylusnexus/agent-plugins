@@ -10,7 +10,7 @@
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-7C3AED)
 ![Codex](https://img.shields.io/badge/Codex-plugin-10A37F)
 
-A plugin marketplace for AI coding agents — **12 plugins, 102 skills**. Installs natively into **Claude
+A plugin marketplace for AI coding agents — **12 plugins, 119 skills**. Installs natively into **Claude
 Code** and **OpenAI Codex**, and installs into roughly 77 more agents' skill folders through the
 Skills CLI. Documented skill support has been checked for only a few of those: Gemini CLI/Antigravity
 CLI, Cursor, GitHub Copilot, Windsurf, opencode and Cline. See [Compatibility](#compatibility).
@@ -44,10 +44,10 @@ Ten packs, grouped by the job rather than the technology. Each pack's README car
 | [**second-opinion**](./plugins/second-opinion) | 6 | One premise: one confident answer is not evidence. Independent passes, arbitration and checks against the code; llm-council's advisors are the same model, and spec-review calls a different one. | `llm-council` `plan-arbiter` `spec-review` `agent-watchdog` `debug-feedback-loop` `efficient-frontier-routing` |
 | [**hardening**](./plugins/hardening) | 12 | The unglamorous pre-launch gates — a missing rate limit, an unsigned webhook, a compromised dependency — one read-only launch-readiness verdict, design-time and agent-era audits, and draft legal documents for a lawyer to review. | `rate-limit-audit` `exposure-scan` `auth-hardening` `webhook-reliability` `privacy-audit` `readiness-review` `threat-model` `security-headers` `secrets-leak-audit` `agent-tooling-review` `llm-app-security` `legal-docs` |
 | [**release-ops**](./plugins/release-ops) | 10 | Deciding the version, waiting on CI, publishing, keeping dependencies current, watching production, handling incidents and support tickets, and auditing model API spend. | `version-check` `pr-wait` `the-waiting` `npm-publish` `dependency-upgrade` `observability-setup` `incident-response` `customer-support-triage` `llm-cost-audit` `vscode-marketplace-publish` |
-| [**product-strategy**](./plugins/product-strategy) | 15 | Deciding what to build and why — vision, strategy, value, objectives, roadmaps, discovery and pricing, taught as it goes. | `product-manager` `pm-vision` `pm-strategy` `pm-strategy-fit` `pm-canvas` `pm-value-proposition` `pm-objectives` `pm-roadmap` `pm-discovery` `pm-growth` `pm-market-analysis` `pm-capabilities` `pm-teams` `pm-visuals` `pricing-review` |
-| [**go-to-market**](./plugins/go-to-market) | 12 | Getting a product noticed on a small team's hours — positioning, copy, launches, community, outreach, email and measurement. | `marketing-lead` `mk-positioning` `mk-audience` `mk-copy` `mk-brand-kit` `mk-search` `mk-launch` `mk-community` `mk-founder-content` `mk-outreach` `mk-lifecycle` `mk-measurement` |
-| [**design-suite**](./plugins/design-suite) | 12 | Brainstorming unusual concepts and reviewing and shaping UI and UX work — flows and states, interface polish, art direction, accessibility against WCAG 2.2, dashboards, mobile, Apple and Android platform conventions, information architecture, chat and assistant interfaces, and screenshot feedback. | `ui-ux` `interface-polish` `art-direction` `accessibility-review` `dashboard-design` `mobile-design` `apple-platform-design` `android-platform-design` `information-architecture` `conversation-design` `creative-partner` `screenshot-feedback` |
-| [**legal-prep**](./plugins/legal-prep) | 3 | Getting a product ready for a lawyer — `counsel-brief` builds a two-tier package of Word files (a cover, a counsel brief and a founders summary first, then the full-detail files), led by a legal assistant that coordinates ten read-only checking and review roles. `patent-prep` readies an invention for patent counsel. `trademark-prep` readies a mark for trademark counsel. Not legal advice. | `counsel-brief` `patent-prep` `trademark-prep` |
+| [**product-strategy**](./plugins/product-strategy) | 19 | Deciding what to build and why — vision, strategy, value, objectives, roadmaps, discovery, pricing, specs, sprints, metrics and updates, taught as it goes. | `product-manager` `pm-vision` `pm-strategy` `pm-strategy-fit` `pm-canvas` `pm-value-proposition` `pm-objectives` `pm-roadmap` `pm-discovery` `pm-growth` `pm-market-analysis` `pm-capabilities` `pm-teams` `pm-visuals` `pricing-review` `pm-spec` `pm-sprint` `pm-metrics` `pm-update` |
+| [**go-to-market**](./plugins/go-to-market) | 14 | Getting a product noticed on a small team's hours — positioning, copy, launches, community, outreach, email, measurement, reporting and brand review. | `marketing-lead` `mk-positioning` `mk-audience` `mk-copy` `mk-brand-kit` `mk-search` `mk-launch` `mk-community` `mk-founder-content` `mk-outreach` `mk-lifecycle` `mk-measurement` `mk-performance` `mk-brand-review` |
+| [**design-suite**](./plugins/design-suite) | 14 | Brainstorming unusual concepts and reviewing and shaping UI and UX work — flows and states, interface polish, art direction, accessibility against WCAG 2.2, dashboards, mobile, Apple and Android platform conventions, information architecture, chat and assistant interfaces, screenshot feedback, user research and developer handoff. | `ui-ux` `interface-polish` `art-direction` `accessibility-review` `dashboard-design` `mobile-design` `apple-platform-design` `android-platform-design` `information-architecture` `conversation-design` `creative-partner` `screenshot-feedback` `user-research` `design-handoff` |
+| [**legal-prep**](./plugins/legal-prep) | 12 | Getting a product ready for a lawyer — `counsel-brief` builds a two-tier package of Word files (a cover, a counsel brief and a founders summary first, then the full-detail files), led by a legal assistant that coordinates ten read-only checking and review roles. `patent-prep` readies an invention for patent counsel. `trademark-prep` readies a mark for trademark counsel. Nine shorter skills cover contracts, NDAs, replies, risk, compliance, vendors, meetings, signatures and briefings. Not legal advice. | `counsel-brief` `patent-prep` `trademark-prep` `brief` `compliance-check` `legal-response` `legal-risk-assessment` `meeting-briefing` `review-contract` `signature-request` `triage-nda` `vendor-check` |
 | [**codebase-intel**](./plugins/codebase-intel) | 5 | Building an accurate picture of a codebase, and the libraries it leans on, before changing it. | `codebase-health` `codebase-architecture-scanner` `grill-with-docs` `read-the-damn-docs` `teach-code-to-mastery` |
 
 #### Every skill, by pack
@@ -159,7 +159,7 @@ Ten packs, grouped by the job rather than the technology. Each pack's README car
 </details>
 
 <details>
-<summary><b>product-strategy</b> · 15 skills · 2 agents</summary>
+<summary><b>product-strategy</b> · 19 skills · 2 agents</summary>
 
 | Skill | What it covers |
 |---|---|
@@ -168,11 +168,15 @@ Ten packs, grouped by the job rather than the technology. Each pack's README car
 | `pm-discovery` | Planning interviews, testing assumptions, Kano surveys, journey maps, or A/B tests. |
 | `pm-growth` | Acquisition, activation, retention, referral loops, and monetization. |
 | `pm-market-analysis` | Five Forces, PESTLE, SWOT, and other views of the market around you. |
+| `pm-metrics` | Reviewing product metrics and trends, and deciding what to do about them. |
 | `pm-objectives` | Setting OKRs, key metrics, or a North Star metric. Includes a 40-entry metric catalog. |
-| `pm-roadmap` | Building an outcome roadmap, prioritizing, or writing a PRD or user stories. |
+| `pm-roadmap` | Building an outcome roadmap, prioritizing, or splitting an initiative into user stories. To write a feature spec or PRD, use `pm-spec`. |
+| `pm-spec` | Writing a feature spec or PRD from a problem or idea: scope, edge cases, and testable requirements. |
+| `pm-sprint` | Scoping a sprint against capacity, and naming what gets cut. |
 | `pm-strategy` | Choosing where to play and how to win, and the trade-offs that come with it. |
 | `pm-strategy-fit` | Checking that strategic choices reinforce each other and are hard to copy. |
 | `pm-teams` | Setting up empowered product teams and team-level objectives. |
+| `pm-update` | Writing a status update fitted to its audience. Drafts only; you send it. |
 | `pm-value-proposition` | Working out customer value, alternatives, and a value curve. |
 | `pm-vision` | Defining a mission, vision, or winning aspiration: what success should mean. |
 | `pm-visuals` | Turning any of the above into a diagram (Mermaid by default) or an HTML page. |
@@ -186,13 +190,14 @@ Agents (Claude Code): `business-capability-modeler` `product-manager`
 </details>
 
 <details>
-<summary><b>go-to-market</b> · 12 skills · 2 agents</summary>
+<summary><b>go-to-market</b> · 14 skills · 2 agents</summary>
 
 | Skill | What it covers |
 |---|---|
 | `marketing-lead` | You want a marketing plan, or don't know why nobody is using the product. Routes to the skills below and teaches as it goes. |
 | `mk-audience` | Choosing the first customer, writing an ideal customer profile, and finding who influences the buyer. |
 | `mk-brand-kit` | Settling a product's voice, palette, fonts, and logo use, and picking a design tool. |
+| `mk-brand-review` | Checking a draft against the product's voice, style guide, and messaging, with before and after fixes. |
 | `mk-community` | Taking part in Discord servers, subreddits, forums, and open-source communities without spamming them. |
 | `mk-copy` | Writing or editing a landing page, README opening, store listing, or announcement. |
 | `mk-founder-content` | Founder posts, building in public, newsletters, and finding the stories worth telling. |
@@ -200,6 +205,7 @@ Agents (Claude Code): `business-capability-modeler` `product-manager`
 | `mk-lifecycle` | Waitlist, onboarding, activation, upgrade, and win-back email sequences. |
 | `mk-measurement` | Choosing what to measure, reading whether a channel worked, and running trustworthy experiments. |
 | `mk-outreach` | Cold email, press and podcast pitches, design partners, and warm introductions. |
+| `mk-performance` | Reporting on results you already have: metrics, trends, what worked, and what to change. |
 | `mk-positioning` | Working out who the product is for, what it beats, and how to say it in one line. Built on April Dunford's positioning method. |
 | `mk-search` | Getting found in search and cited by AI assistants: citable pages, `llms.txt`, test-question panels. |
 
@@ -210,7 +216,7 @@ Agents (Claude Code): `audience-scout` `marketing-lead`
 </details>
 
 <details>
-<summary><b>design-suite</b> · 12 skills · 12 agents</summary>
+<summary><b>design-suite</b> · 14 skills · 12 agents</summary>
 
 | Skill | What it covers |
 |---|---|
@@ -221,11 +227,13 @@ Agents (Claude Code): `audience-scout` `marketing-lead`
 | `conversation-design` | You are designing or reviewing a chat, assistant or bot: replies and openers, what happens when input fails, escape routes to a person, context across turns, tone, and the chat screen itself (typing, streaming, stop, retry). |
 | `creative-partner` | Explore three increasingly daring ideas, then develop one or a combination through conversation. |
 | `dashboard-design` | You are designing or fixing a dashboard, console, status view, or data-heavy screen, including stale, missing and partial data. |
+| `design-handoff` | A settled design needs a developer spec: layout, tokens, components, states, interactions, breakpoints and accessibility. |
 | `information-architecture` | You are organising navigation, labels, taxonomy, URLs or content types, or chasing a "people cannot find X" report. |
 | `interface-polish` | A screen works but looks uneven: spacing, radii, shadows, type, colour, dark mode, motion, or missing hover, focus, loading, empty and error states. |
 | `mobile-design` | A flow must work on phones and small windows: touch targets, navigation, mobile forms, slow or offline networks, and web-versus-native questions. |
 | `screenshot-feedback` | You tested a terminal box, a web page or an app screen and sent screenshots. It reads only what is visible, asks several design agents in parallel, ranks the findings, and applies only the items you approve. |
 | `ui-ux` | You are designing or reviewing a flow, screen, form, or state, or want a design brief or an implementation handoff. The entry point: it frames the user task, then routes to the skills below. |
+| `user-research` | You are planning research (an interview guide, usability test or survey) or turning notes, responses or feedback into themes with evidence. |
 
 Agents (Claude Code): `accessibility-expert` `android-design-expert` `apple-design-expert` `dashboard-designer` `design-system-auditor` `design-ui-engineer` `direction-reviewer` `ethics-reviewer` `information-architect` `mobile-design-expert` `ui-ux-lead` `ux-designer`
 
@@ -234,13 +242,22 @@ Agents (Claude Code): `accessibility-expert` `android-design-expert` `apple-desi
 </details>
 
 <details>
-<summary><b>legal-prep</b> · 3 skills · 14 agents</summary>
+<summary><b>legal-prep</b> · 12 skills · 14 agents</summary>
 
 | Skill | What it covers |
 |---|---|
+| `brief` | You want to know what needs legal attention today, where you stand on one subject, or what to do after an incident. |
+| `compliance-check` | You are planning a campaign, feature or process and want to know what to check first. |
 | `counsel-brief` | You are preparing for a lawyer consult, a launch, or a partner or funding review, and need every legal question laid out with the question, the open sub-questions, the decisions made and by whom, what is live or not live, and the linked issues and their status. It works for any product or service and assumes no tracker, repo or website. |
+| `legal-response` | You got a data request, complaint, demand, takedown or vendor notice and need a reply drafted. |
+| `legal-risk-assessment` | You have several legal worries and need to know which to take to a lawyer first. |
+| `meeting-briefing` | You have a negotiation, dispute or other meeting with legal stakes coming up, or just had one. |
 | `patent-prep` | You have an invention and want patent counsel's time spent on judgment: dated evidence, open questions, a safe prior-art search and a filing checklist. |
+| `review-contract` | You are about to sign, renew or end a contract. |
+| `signature-request` | A document is ready to send for signature, or one arrived for you to sign. |
 | `trademark-prep` | You have a name or logo and want trademark counsel's time spent on judgment: dated first use, specimens, a search you approve, similar marks as questions and a filing checklist. |
+| `triage-nda` | An NDA arrived and you want to know if it needs attention. |
+| `vendor-check` | You are about to renew, leave or share data with a vendor. |
 
 Agents (Claude Code): `contract-reviewer` `facts-checker` `fix-confirmer` `general-counsel-reviewer` `ip-reviewer` `legal-assistant` `legal-consultant-reviewer` `patent-reviewer` `privacy-redactor` `software-license-reviewer` `specimen-checker` `stale-statement-auditor` `trademark-conflict-analyst` `trademark-searcher`
 
@@ -278,10 +295,12 @@ Agents (Claude Code): `contract-reviewer` `facts-checker` `fix-confirmer` `gener
 | `art-direction` | [design-suite](./plugins/design-suite) |
 | `auth-hardening` | [hardening](./plugins/hardening) |
 | `backup-verify` | [ship-pipeline](./plugins/ship-pipeline) |
+| `brief` | [legal-prep](./plugins/legal-prep) |
 | `build-ready` | [ship-pipeline](./plugins/ship-pipeline) |
 | `cdf` | [ship-pipeline](./plugins/ship-pipeline) |
 | `codebase-architecture-scanner` | [codebase-intel](./plugins/codebase-intel) |
 | `codebase-health` | [codebase-intel](./plugins/codebase-intel) |
+| `compliance-check` | [legal-prep](./plugins/legal-prep) |
 | `conversation-design` | [design-suite](./plugins/design-suite) |
 | `counsel-brief` | [legal-prep](./plugins/legal-prep) |
 | `creative-partner` | [design-suite](./plugins/design-suite) |
@@ -293,6 +312,7 @@ Agents (Claude Code): `contract-reviewer` `facts-checker` `fix-confirmer` `gener
 | `dependency-upgrade` | [release-ops](./plugins/release-ops) |
 | `deploy` | [ship-pipeline](./plugins/ship-pipeline) |
 | `deploy-state` | [ship-pipeline](./plugins/ship-pipeline) |
+| `design-handoff` | [design-suite](./plugins/design-suite) |
 | `efficient-frontier-routing` | [second-opinion](./plugins/second-opinion) |
 | `exposure-scan` | [hardening](./plugins/hardening) |
 | `feature-flags` | [ship-pipeline](./plugins/ship-pipeline) |
@@ -304,12 +324,16 @@ Agents (Claude Code): `contract-reviewer` `facts-checker` `fix-confirmer` `gener
 | `information-architecture` | [design-suite](./plugins/design-suite) |
 | `interface-polish` | [design-suite](./plugins/design-suite) |
 | `legal-docs` | [hardening](./plugins/hardening) |
+| `legal-response` | [legal-prep](./plugins/legal-prep) |
+| `legal-risk-assessment` | [legal-prep](./plugins/legal-prep) |
 | `llm-app-security` | [hardening](./plugins/hardening) |
 | `llm-cost-audit` | [release-ops](./plugins/release-ops) |
 | `llm-council` | [second-opinion](./plugins/second-opinion) |
 | `marketing-lead` | [go-to-market](./plugins/go-to-market) |
+| `meeting-briefing` | [legal-prep](./plugins/legal-prep) |
 | `mk-audience` | [go-to-market](./plugins/go-to-market) |
 | `mk-brand-kit` | [go-to-market](./plugins/go-to-market) |
+| `mk-brand-review` | [go-to-market](./plugins/go-to-market) |
 | `mk-community` | [go-to-market](./plugins/go-to-market) |
 | `mk-copy` | [go-to-market](./plugins/go-to-market) |
 | `mk-founder-content` | [go-to-market](./plugins/go-to-market) |
@@ -317,6 +341,7 @@ Agents (Claude Code): `contract-reviewer` `facts-checker` `fix-confirmer` `gener
 | `mk-lifecycle` | [go-to-market](./plugins/go-to-market) |
 | `mk-measurement` | [go-to-market](./plugins/go-to-market) |
 | `mk-outreach` | [go-to-market](./plugins/go-to-market) |
+| `mk-performance` | [go-to-market](./plugins/go-to-market) |
 | `mk-positioning` | [go-to-market](./plugins/go-to-market) |
 | `mk-search` | [go-to-market](./plugins/go-to-market) |
 | `mobile-design` | [design-suite](./plugins/design-suite) |
@@ -329,11 +354,15 @@ Agents (Claude Code): `contract-reviewer` `facts-checker` `fix-confirmer` `gener
 | `pm-discovery` | [product-strategy](./plugins/product-strategy) |
 | `pm-growth` | [product-strategy](./plugins/product-strategy) |
 | `pm-market-analysis` | [product-strategy](./plugins/product-strategy) |
+| `pm-metrics` | [product-strategy](./plugins/product-strategy) |
 | `pm-objectives` | [product-strategy](./plugins/product-strategy) |
 | `pm-roadmap` | [product-strategy](./plugins/product-strategy) |
+| `pm-spec` | [product-strategy](./plugins/product-strategy) |
+| `pm-sprint` | [product-strategy](./plugins/product-strategy) |
 | `pm-strategy` | [product-strategy](./plugins/product-strategy) |
 | `pm-strategy-fit` | [product-strategy](./plugins/product-strategy) |
 | `pm-teams` | [product-strategy](./plugins/product-strategy) |
+| `pm-update` | [product-strategy](./plugins/product-strategy) |
 | `pm-value-proposition` | [product-strategy](./plugins/product-strategy) |
 | `pm-vision` | [product-strategy](./plugins/product-strategy) |
 | `pm-visuals` | [product-strategy](./plugins/product-strategy) |
@@ -349,6 +378,7 @@ Agents (Claude Code): `contract-reviewer` `facts-checker` `fix-confirmer` `gener
 | `recap-table` | [reporting-comms](./plugins/reporting-comms) |
 | `redline` | [reporting-comms](./plugins/reporting-comms) |
 | `repo-status-report` | [reporting-comms](./plugins/reporting-comms) |
+| `review-contract` | [legal-prep](./plugins/legal-prep) |
 | `review-merge-pipeline` | [ship-pipeline](./plugins/ship-pipeline) |
 | `review-slop` | [ship-pipeline](./plugins/ship-pipeline) |
 | `screenshot-feedback` | [design-suite](./plugins/design-suite) |
@@ -356,6 +386,7 @@ Agents (Claude Code): `contract-reviewer` `facts-checker` `fix-confirmer` `gener
 | `secrets-leak-audit` | [hardening](./plugins/hardening) |
 | `security-headers` | [hardening](./plugins/hardening) |
 | `ship-issues` | [ship-pipeline](./plugins/ship-pipeline) |
+| `signature-request` | [legal-prep](./plugins/legal-prep) |
 | `spec-review` | [second-opinion](./plugins/second-opinion) |
 | `start-issue` | [ship-pipeline](./plugins/ship-pipeline) |
 | `stripe-billing` | [ship-pipeline](./plugins/ship-pipeline) |
@@ -364,8 +395,11 @@ Agents (Claude Code): `contract-reviewer` `facts-checker` `fix-confirmer` `gener
 | `the-waiting` | [release-ops](./plugins/release-ops) |
 | `threat-model` | [hardening](./plugins/hardening) |
 | `trademark-prep` | [legal-prep](./plugins/legal-prep) |
+| `triage-nda` | [legal-prep](./plugins/legal-prep) |
 | `ui-ux` | [design-suite](./plugins/design-suite) |
+| `user-research` | [design-suite](./plugins/design-suite) |
 | `ux-review` | [ship-pipeline](./plugins/ship-pipeline) |
+| `vendor-check` | [legal-prep](./plugins/legal-prep) |
 | `version-check` | [release-ops](./plugins/release-ops) |
 | `vscode-marketplace-publish` | [release-ops](./plugins/release-ops) |
 | `webhook-reliability` | [hardening](./plugins/hardening) |
@@ -455,7 +489,7 @@ brief in its own `references/` folder and runs that step inline when the agent i
 ## Install
 
 Two steps: **add the marketplace once**, then **install whichever packs you want**. Skipping to
-"install everything" is a valid choice — it's 102 skills, all inert until their trigger matches.
+"install everything" is a valid choice — it's 119 skills, all inert until their trigger matches.
 
 Pick your tool, copy the command, then open its section below for the rest.
 
@@ -532,7 +566,7 @@ writes to each one's skills directory. No marketplace step — one command does 
 
 ```bash
 npx skills add stylusnexus/agent-plugins                    # choose interactively
-npx skills add stylusnexus/agent-plugins --skill '*'        # all 102 skills
+npx skills add stylusnexus/agent-plugins --skill '*'        # all 119 skills
 ```
 
 Skills install without a pack prefix. How you call one depends on the agent: `/prove-it` in Cursor,

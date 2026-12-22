@@ -1,7 +1,7 @@
 <!-- skill-readme:begin -->
 # mk-measurement
 
-This skill should be used when the user asks what to measure, whether marketing is working, how to set up a channel experiment, what belongs on a marketing dashboard, or how to read the results of a launch or campaign.
+This skill should be used when the user asks what to measure, whether marketing is working, how to set up a channel experiment, what belongs on a marketing dashboard, or how to read an experiment. For a recap of existing results, use mk-performance.
 
 [Compatibility](../../../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
 
@@ -44,7 +44,7 @@ claude plugin marketplace add stylusnexus/agent-plugins
 claude plugin install go-to-market@stylus-nexus
 ```
 
-Inside a session, `/plugin marketplace add stylusnexus/agent-plugins` and `/plugin install go-to-market@stylus-nexus` do the same. This installs the whole go-to-market pack, so marketing-lead, mk-audience, mk-brand-kit, mk-community, mk-copy, mk-founder-content, mk-launch, mk-lifecycle, mk-outreach, mk-positioning and mk-search come with it.
+Inside a session, `/plugin marketplace add stylusnexus/agent-plugins` and `/plugin install go-to-market@stylus-nexus` do the same. This installs the whole go-to-market pack, so marketing-lead, mk-audience, mk-brand-kit, mk-brand-review, mk-community, mk-copy, mk-founder-content, mk-launch, mk-lifecycle, mk-outreach, mk-performance, mk-positioning and mk-search come with it.
 
 Call it as `/go-to-market:mk-measurement`, or let it start on its own when your request matches.
 
@@ -67,7 +67,7 @@ codex plugin marketplace add stylusnexus/agent-plugins
 codex plugin add go-to-market@stylus-nexus
 ```
 
-This installs the whole go-to-market pack, so marketing-lead, mk-audience, mk-brand-kit, mk-community, mk-copy, mk-founder-content, mk-launch, mk-lifecycle, mk-outreach, mk-positioning and mk-search come with it. In Codex, type `$` and the skill name (`$go-to-market:mk-measurement`), or run `/skills` to pick it.
+This installs the whole go-to-market pack, so marketing-lead, mk-audience, mk-brand-kit, mk-brand-review, mk-community, mk-copy, mk-founder-content, mk-launch, mk-lifecycle, mk-outreach, mk-performance, mk-positioning and mk-search come with it. In Codex, type `$` and the skill name (`$go-to-market:mk-measurement`), or run `/skills` to pick it.
 
 </details>
 

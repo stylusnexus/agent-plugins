@@ -41,7 +41,7 @@ Use the [Kano workflow](../pm-discovery/references/kano.md) when assessing expec
 
 ## Discovery, risk and handoff connections
 
-For a PRD, read [PRD lifecycle](references/prd-lifecycle.md) and use the [initiative brief](templates/initiative-prd.md). Link [risk decisions](../pm-discovery/references/product-risks.md) rather than treating delivery readiness as certainty.
+For an initiative brief, read [PRD lifecycle](references/prd-lifecycle.md) and use the [initiative brief](templates/initiative-prd.md); for one feature's spec or PRD, use `pm-spec`. Link [risk decisions](../pm-discovery/references/product-risks.md) rather than treating delivery readiness as certainty.
 
 ## Stories and slices
 

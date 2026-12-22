@@ -8,6 +8,8 @@ The design lead is the entry point. Bring in only the specialists the problem ne
 | --- | --- | --- | --- |
 | Wild ideas or a strange seed | Creative Partner (/creative-partner) | Brief or seed and the constraints the user gave | The user’s chosen direction, open questions and any prototype. Resume here when the user wants interface design. |
 | Navigation, menus, labels, grouping, "can't find X" | Information architect (/information-architecture) | Task list, current structure, content inventory | Sitemap or hierarchy, taxonomy, task paths |
+| Interview guide, usability test, survey, or research results to synthesize | /user-research | The decision it informs, existing notes or data | A plan, or themes with evidence |
+| Developer spec from a settled design | /design-handoff | Design files or screenshots, token and component paths | Spec with layout, tokens, states, breakpoints, accessibility |
 | Dashboard, console, metrics, status summary | Dashboard designer (/dashboard-design) | Decisions supported, data sources with owners | Layout by decision, state and freshness design |
 | Phone, touch, responsive, offline, forms on small screens | Mobile design expert (/mobile-design) | Target devices if known, flows, current breakpoints | Mobile states, responsive rules |
 | iOS, iPadOS, macOS or watchOS screens that should follow Apple conventions | Apple design expert (/apple-platform-design) | Platforms, minimum OS, UI framework, screens or code | Findings by guideline area, fixes, checks not performed |
