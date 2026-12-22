@@ -1,6 +1,6 @@
 # Ship Pipeline
 
-Sixteen repo-agnostic skills for the ship half of the development loop — from reading the issue to promoting to production, with evidence at every gate.
+Seventeen repo-agnostic skills for the ship half of the development loop — from reading the issue to promoting to production, with evidence at every gate.
 
 Every skill detects the repository's own conventions rather than assuming a house style. The shipping-loop skills (`start-issue` through `ship-issues` in the table below) **defer to a repo-local version of themselves** when the project defines one (`.claude/skills/<name>/`), and `deploy` defers to a repo-local release runbook. Install it globally; override it per-repo where a project has stronger rules.
 
@@ -18,6 +18,7 @@ Every skill detects the repository's own conventions rather than assuming a hous
 | **Promote** | `deploy` | Integration branch → production as one authorized batch, with the repo's own merge strategy inferred from its history. Freezes the source commit, proves the live artifact matches it, records smoke and rollback evidence, and closes only issues proved shipped. |
 | **Preview** | `deploy-state` | What is lined up for the next deployment: merged but not live, open pull requests, local work and planned work you asked for, checked live and compared with a saved lineup. Reads the release-size and order rules, proposes a batch when there is none, and saves it only when you agree. |
 | **Batch** | `ship-issues` | Carries a set of issues through the loop above in one run: grounds and groups them, reports status before any edit, then calls `start-issue`, `prove-it` and `review-merge-pipeline` per group. For a ship/deploy/release request it also runs `deploy` once for the whole batch and validates against production; for an "implement and merge" request it stops after the merges. |
+| **Queue** | `build-ready` | Picks the open issues labeled `agent-ready`, skips any that need a decision, builds the rest through `ship-issues` and stops at open pull requests. Never merges or deploys. |
 | **Schema** | `db-migration-safety` | Expand-contract migrations, idempotent SQL, batched backfills. |
 | **Schema** | `backup-verify` | Confirms backups exist **and actually restore** — into a scratch branch, with smoke queries and timestamped evidence. |
 | **Build** | `api-design` | REST conventions for Next.js route handlers — resource naming, versioning, cursor pagination, one error envelope, Zod validation, and OpenAPI generated from Zod. |
@@ -55,6 +56,7 @@ Each concern lives in exactly one skill. When a task crosses domains, the owner 
 | `feature-flags` | Flag lifecycle — naming, rollout versus kill switch, rollout stages, kill-switch alerts, testing both paths, and stale-flag cleanup |
 | `analytics-instrumentation` | PostHog event taxonomy — `object_verb` naming, property schemas, identify/reset/group calls, PII exclusion, LLM usage events, and the starter dashboards |
 | `ux-review` | Visual UX review of screenshots — the checklist, per-screenshot ratings and severities, and opt-in issue filing that follows the repo's own labels and templates |
+| `build-ready` | Picking and screening labeled issues for an unattended run that ends at open pull requests |
 | `cdf` | Output format for issue lists — one comma-separated line of numbers, nothing added |
 | `ship-issues` | Batch orchestration — per-issue status, grouping into branches, consult-before-asking, post-deploy validation, the batch report. Owns no step the skills above own. |
 
@@ -78,6 +80,7 @@ The three database skills are the pairing most worth keeping straight: **`db-tru
 | analytics-instrumentation | ✔ | ◐ | ✔ | ◐ | ✔ |
 | api-design | ✔ | ◐ | ✔ | ◐ | ✔ |
 | backup-verify | ✔ | ✖ | ✔ | ✖ | ✔ |
+| build-ready | ✔ | ✖ | ✔ | ✖ | ✔ |
 | cdf | ✔ | ◐ | ✔ | ◐ | ✔ |
 | db-migration-safety | ✔ | ◐ | ✔ | ◐ | ✔ |
 | db-truth | ✔ | ✖ | ✔ | ✖ | ✔ |
@@ -348,6 +351,31 @@ Goes live on merge? no — the host deploys from main only (render.yaml)
 Groups: export → #412, #415 → fix/412-export-limits
 Dependencies / blocked: none
 Decisions needing consultation: should the page limit be per plan?
+```
+
+</details>
+
+<details>
+<summary><code>build-ready</code>: build the labeled queue</summary>
+
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app no · Codex full · ChatGPT no · Other agents full
+
+> **Limits.** Claude app: Runs in a remote sandbox without your local repo, git remotes or credentials. ChatGPT: No access to your local repo or git and gh credentials by default.
+
+**Use it when:** You have labeled small, clear issues and want pull requests waiting for review.
+
+**Try:** `/build-ready`
+
+**Skip it when:** You want to choose the issues or merge in the same run. Run ship-issues.
+
+Example output, invented data.
+
+```text
+| Issue | Result    | Pull request or reason                  |
+| #101  | opened    | #130                                    |
+| #102  | skipped   | refund rule is undecided                |
+Decisions you owe: should partial runs be refunded?
+Nothing was merged or deployed.
 ```
 
 </details>
@@ -660,7 +688,7 @@ In Codex, type `$` and a skill name to use it (`$ship-pipeline:prove-it`; Codex 
 
 ```bash
 npx skills add stylusnexus/agent-plugins            # pick interactively
-npx skills add stylusnexus/agent-plugins --skill analytics-instrumentation api-design backup-verify cdf db-migration-safety db-truth deploy deploy-state feature-flags prove-it review-merge-pipeline review-slop ship-issues start-issue stripe-billing ux-review  # this pack
+npx skills add stylusnexus/agent-plugins --skill analytics-instrumentation api-design backup-verify build-ready cdf db-migration-safety db-truth deploy deploy-state feature-flags prove-it review-merge-pipeline review-slop ship-issues start-issue stripe-billing ux-review  # this pack
 ```
 
 The [Skills CLI](https://github.com/vercel-labs/skills) detects which agents you have installed and writes to each one's skills directory. Skills arrive un-namespaced here, so most agents invoke them as `/prove-it` rather than `/ship-pipeline:prove-it`; Windsurf uses `@prove-it`, opencode shows `/prove-it` only when the skill sets an opencode-specific metadata field, and Gemini CLI activates a skill itself after you approve it.
