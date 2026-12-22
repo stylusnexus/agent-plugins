@@ -11,9 +11,9 @@ Part of the [ship-pipeline](../../README.md) pack.
 
 ## When and how to use it
 
-**Use it when:** You have labeled small, clear issues and want pull requests waiting for review.
+**Use it when:** You want help picking issues that are safe to build, or want pull requests waiting for review on the ones you labeled.
 
-**Try:** `/build-ready`
+**Try:** `/build-ready suggest`, then `/build-ready`
 
 **Skip it when:** You want to choose the issues or merge in the same run. Run ship-issues.
 

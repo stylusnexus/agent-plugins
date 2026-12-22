@@ -14,11 +14,11 @@ Every skill detects the repository's own conventions rather than assuming a hous
 | **Ground** | `db-truth` | Verifies schema claims against the live database before you design against them, and confirms migrations actually landed after you apply them. |
 | **Verify** | `prove-it` | End-of-work evidence protocol. Discovers what CI *actually* gates, runs both static gates, checks threaded values at their terminus, does one real round-trip, and emits a claim→command→result table. |
 | **Inspect** | `review-slop` | Reports needless complexity, validation gaps, misleading test coverage, and prose problems with evidence and acceptance criteria. Makes no edits. |
-| **Ship** | `review-merge-pipeline` | One shot: verify → review → fix → commit → push → PR → merge. Detects the merge target instead of assuming one, ties test and review evidence to the exact head commit, and merges only on real required checks with your authorization. |
-| **Promote** | `deploy` | Integration branch → production as one authorized batch, with the repo's own merge strategy inferred from its history. Freezes the source commit, proves the live artifact matches it, records smoke and rollback evidence, and closes only issues proved shipped. |
+| **Ship** | `review-merge-pipeline` | One shot: verify → review → fix → commit → push → PR → merge. Detects the merge target instead of assuming one, writes `Ships #N` when that target is not production, ties test and review evidence to the exact head commit, and merges only on real required checks with your authorization. |
+| **Promote** | `deploy` | Integration branch → production as one authorized batch, with the repo's own merge strategy inferred from its history. Freezes the source commit, proves the live artifact matches it, records smoke and rollback evidence, and closes only issues proved shipped, including those marked `Ships #N`. |
 | **Preview** | `deploy-state` | What is lined up for the next deployment: merged but not live, open pull requests, local work and planned work you asked for, checked live and compared with a saved lineup. Reads the release-size and order rules, proposes a batch when there is none, and saves it only when you agree. |
 | **Batch** | `ship-issues` | Carries a set of issues through the loop above in one run: grounds and groups them, reports status before any edit, then calls `start-issue`, `prove-it` and `review-merge-pipeline` per group. For a ship/deploy/release request it also runs `deploy` once for the whole batch and validates against production; for an "implement and merge" request it stops after the merges. |
-| **Queue** | `build-ready` | Picks the open issues labeled `agent-ready`, skips any that need a decision, builds the rest through `ship-issues` and stops at open pull requests. Never merges or deploys. |
+| **Queue** | `build-ready` | With `suggest`, proposes issues that are ready and labels the ones you pick. Otherwise builds the open issues labeled `agent-ready` through `ship-issues`, skips any that need a decision, and stops at open pull requests. Never merges or deploys. |
 | **Schema** | `db-migration-safety` | Expand-contract migrations, idempotent SQL, batched backfills. |
 | **Schema** | `backup-verify` | Confirms backups exist **and actually restore** — into a scratch branch, with smoke queries and timestamped evidence. |
 | **Build** | `api-design` | REST conventions for Next.js route handlers — resource naming, versioning, cursor pagination, one error envelope, Zod validation, and OpenAPI generated from Zod. |
@@ -101,7 +101,7 @@ The three database skills are the pairing most worth keeping straight: **`db-tru
 
 How the shipping skills chain for one issue. `ship-issues` runs the same loop for a batch.
 
-![ship-issues runs the loop for each group of issues: start-issue, a database check when needed, implement, prove-it, an optional review-slop and review-merge-pipeline; deploy runs once per batch and only when asked, with a backup check first when there are migrations.](assets/ship-pipeline-workflow.svg)
+![build-ready picks labeled issues and stops at open pull requests; ship-issues runs the loop for each group of issues: start-issue, a database check when needed, implement, prove-it, an optional review-slop and review-merge-pipeline; deploy runs once per batch and only when asked, with a backup check first when there are migrations.](assets/ship-pipeline-workflow.svg)
 
 Open a skill below to see a short sample of what it produces. Every sample is invented: the repos, issue numbers, files and figures are made up.
 
@@ -362,9 +362,9 @@ Decisions needing consultation: should the page limit be per plan?
 
 > **Limits.** Claude app: Runs in a remote sandbox without your local repo, git remotes or credentials. ChatGPT: No access to your local repo or git and gh credentials by default.
 
-**Use it when:** You have labeled small, clear issues and want pull requests waiting for review.
+**Use it when:** You want help picking issues that are safe to build, or want pull requests waiting for review on the ones you labeled.
 
-**Try:** `/build-ready`
+**Try:** `/build-ready suggest`, then `/build-ready`
 
 **Skip it when:** You want to choose the issues or merge in the same run. Run ship-issues.
 

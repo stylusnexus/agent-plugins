@@ -507,7 +507,7 @@ codex plugin add ship-pipeline@stylus-nexus
 ```
 
 In the Codex CLI and IDE extension, type `$` and a skill name (`$ship-pipeline:prove-it`) or run
-`/skills` to pick one. In ChatGPT, type `@` and the skill name; the 21 skills listed under
+`/skills` to pick one. In ChatGPT, type `@` and the skill name; the 22 skills listed under
 [Compatibility](#compatibility) can't run there, because they need your local repo, git or a browser,
 or (efficient-frontier-routing) subagents with a choice of model.
 
@@ -636,7 +636,7 @@ Where a skill came from decides its name:
 | Installed via | Invoke as | Why |
 | --- | --- | --- |
 | Claude Code plugin | `/ship-pipeline:prove-it` | Plugins namespace their skills, so two packs can share a skill name without colliding |
-| Codex plugin | `$ship-pipeline:prove-it`, or `/skills` to pick | Codex also prefixes plugin skills with the pack name, and mentions them with `$` (ChatGPT uses `@`, and the 21 skills listed under [Compatibility](#compatibility) can't run there) |
+| Codex plugin | `$ship-pipeline:prove-it`, or `/skills` to pick | Codex also prefixes plugin skills with the pack name, and mentions them with `$` (ChatGPT uses `@`, and the 22 skills listed under [Compatibility](#compatibility) can't run there) |
 | Skills CLI / npm | `/prove-it` in most agents, `@prove-it` in Windsurf | Installed as plain skills, no namespace; opencode shows `/prove-it` only when the skill sets an opencode-specific metadata field, and Gemini CLI activates a skill itself after you approve it |
 
 Most skills are **model-invoked** — you don't type them at all. `prove-it` fires when you're
