@@ -1,8 +1,10 @@
 # Legal Prep
 
-Get a small-business product ready for a lawyer. One skill builds a counsel brief and a plain-words founders summary from the same facts, and a lead agent coordinates ten read-only roles that check, compare and review it.
+Get a small-business product ready for a lawyer. One skill builds a counsel brief and a plain-words founders summary from the same facts, and a lead agent coordinates ten read-only roles that check, compare and review it. That is `counsel-brief`.
 
 A second skill, `patent-prep`, does the same kind of homework for an invention before you see patent counsel. A third, `trademark-prep`, does it for a name or logo before you see trademark counsel.
+
+Nine shorter skills handle everyday legal moments, such as reading a contract, sorting an NDA or drafting a reply. They work from what you give them and prepare questions; they give no legal advice and send or sign nothing.
 
 > [!IMPORTANT]
 > **What this is, and what it is not.**
@@ -12,7 +14,7 @@ A second skill, `patent-prep`, does the same kind of homework for an invention b
 > **It is not** legal advice or a replacement for a lawyer. It is not a compliance check, a certification, or a guarantee that nothing was missed (our best test run still missed 3 of 17 known facts). It flags a disagreement but never says whether it is unlawful. It never decides, files, sends or publishes anything. Every legal reading comes out as a question for counsel.
 
 > [!WARNING]
-> **This skill uses a lot of tokens.** A run on a large pack (about 65 documents' worth of text and a tracker with hundreds of items) cost about 800,000 tokens at the Middle setting and 1.3 to 1.6 million at Full. Each helper agent costs about 100,000 tokens before it reads anything. A small pack (under about 100,000 characters) costs about 170,000 to 300,000. On a metered plan that is real money; on a subscription it can use up a large share of your usage limit. The skill asks for your token limit first and stops at it, and it asks before it starts the optional checks. See [What a run costs](#what-a-run-costs).
+> **`counsel-brief` uses a lot of tokens.** A run on a large pack (about 65 documents' worth of text and a tracker with hundreds of items) cost about 800,000 tokens at the Middle setting and 1.3 to 1.6 million at Full. Each helper agent costs about 100,000 tokens before it reads anything. A small pack (under about 100,000 characters) costs about 170,000 to 300,000. On a metered plan that is real money; on a subscription it can use up a large share of your usage limit. The skill asks for your token limit first and stops at it, and it asks before it starts the optional checks. See [What a run costs](#what-a-run-costs).
 
 These are AI preparation roles. They are not a lawyer, they give no legal advice, and every output states legal readings as questions for counsel.
 
@@ -45,6 +47,17 @@ It will not tell you what the law is or whether you are compliant. It makes sure
 | `counsel-brief` | You are preparing for a lawyer consult, a launch, or a partner or funding review, and need every legal question laid out with the question, the open sub-questions, the decisions made and by whom, what is live or not live, and the linked issues and their status. It works for any product or service and assumes no tracker, repo or website. |
 | `patent-prep` | You have an invention and want patent counsel's time spent on judgment: dated evidence, open questions, a safe prior-art search and a filing checklist. |
 | `trademark-prep` | You have a name or logo and want trademark counsel's time spent on judgment: dated first use, specimens, a search you approve, similar marks as questions and a filing checklist. |
+| `brief` | You want to know what needs legal attention today, where you stand on one subject, or what to do after an incident. |
+| `compliance-check` | You are planning a campaign, feature or process and want to know what to check first. |
+| `legal-response` | You got a data request, complaint, demand, takedown or vendor notice and need a reply drafted. |
+| `legal-risk-assessment` | You have several legal worries and need to know which to take to a lawyer first. |
+| `meeting-briefing` | You have a negotiation, dispute or other meeting with legal stakes coming up, or just had one. |
+| `review-contract` | You are about to sign, renew or end a contract. |
+| `signature-request` | A document is ready to send for signature, or one arrived for you to sign. |
+| `triage-nda` | An NDA arrived and you want to know if it needs attention. |
+| `vendor-check` | You are about to renew, leave or share data with a vendor. |
+
+The nine everyday skills, `brief` through `vendor-check` in the table, ship no scripts.
 
 `patent-prep` runs by itself. It uses none of the agents below, and its scripts are in `skills/patent-prep/scripts/`.
 
@@ -352,13 +365,22 @@ Writing both documents and any optional check (fix-confirmer, cold review, speci
 
 | Skill | Claude Code | Claude app | Codex | ChatGPT | Other agents |
 | --- | --- | --- | --- | --- | --- |
+| brief | ✔ | ✔ | ✔ | ✔ | ✔ |
+| compliance-check | ✔ | ✔ | ✔ | ✔ | ✔ |
 | counsel-brief | ✔ | ◐ | ✔ | ◐ | ✔ |
+| legal-response | ✔ | ✔ | ✔ | ✔ | ✔ |
+| legal-risk-assessment | ✔ | ✔ | ✔ | ✔ | ✔ |
+| meeting-briefing | ✔ | ✔ | ✔ | ✔ | ✔ |
 | patent-prep | ✔ | ◐ | ✔ | ◐ | ✔ |
+| review-contract | ✔ | ✔ | ✔ | ✔ | ✔ |
+| signature-request | ✔ | ✔ | ✔ | ✔ | ✔ |
 | trademark-prep | ✔ | ◐ | ✔ | ◐ | ✔ |
+| triage-nda | ✔ | ✔ | ✔ | ✔ | ✔ |
+| vendor-check | ✔ | ✔ | ✔ | ✔ | ✔ |
 
 </details>
 
-The example below is a short sample of the skill's output. It uses one invented business, **Hartwell Bakery**. The contracts, dates and findings are made up. The skill sends, posts and shares nothing; the package is a draft for you and your lawyer.
+The examples below are short samples of each skill's output, with invented data. The `counsel-brief` example uses one invented business, **Hartwell Bakery**. No skill here sends, posts, signs or shares anything on its own; every output is a draft for you and your lawyer.
 
 <details>
 <summary><code>counsel-brief</code>: a five-column register a lawyer can read in one pass</summary>
@@ -451,6 +473,203 @@ Priority questions
 2. The app is only planned. Should class 9 be filed on an intent-to-use basis, or left out? (Evidence: E7)
 Closest marks to read first
 C1 BRINDLE WICK: Candles and mugs are often sold together as gifts. Does counsel see the goods as related?
+```
+
+</details>
+
+<details>
+<summary><code>brief</code>: today's, one topic's or one incident's legal picture on a page</summary>
+
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
+
+**Use it when:** You want to know what needs legal attention today, where you stand on one subject, or what to do after an incident.
+
+**Try:** `Brief me: anything legal due in the next 30 days in my contracts folder?`
+
+**Skip it when:** You need the full package for a lawyer consult. Use `counsel-brief`.
+
+Example output, invented data. This is AI preparation, not legal advice.
+
+```text
+Act now
+- Hosting agreement: notice needed by 2027-01-30 (section 9.2).
+For a lawyer
+- A customer wrote "my attorney will be in touch". What should we keep and not say?
+Not found
+- Signed copy of the design contractor agreement.
+```
+
+</details>
+
+<details>
+<summary><code>compliance-check</code>: spot the issues in a plan before you act</summary>
+
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
+
+**Use it when:** You are planning a campaign, feature or process and want to know what to check first.
+
+**Try:** `Compliance check: we want to text past customers a holiday discount.`
+
+**Skip it when:** You need a ruling that something is legal. Ask a lawyer.
+
+Example output, invented data. This is AI preparation, not legal advice.
+
+```text
+Lawyer before you start
+- Did these customers agree to texts? The signup form asks for email only.
+Fix or confirm first
+- Add opt-out wording to the message.
+Not found
+- Where the customers live.
+```
+
+</details>
+
+<details>
+<summary><code>legal-response</code>: a draft reply to a message with legal weight</summary>
+
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
+
+**Use it when:** You got a data request, complaint, demand, takedown or vendor notice and need a reply drafted.
+
+**Try:** `A customer emailed asking us to delete their data. Draft the reply.`
+
+**Skip it when:** You were served court papers. Call a lawyer and your insurer.
+
+Example output, invented data. This is AI preparation, not legal advice.
+
+```text
+DRAFT - not sent
+Hi [NAME], we received your request on 2026-12-18. To protect your account,
+please reply from the email address on your orders.
+Before you send: confirm which vendors hold this person's data (Not found).
+```
+
+</details>
+
+<details>
+<summary><code>legal-risk-assessment</code>: rank legal worries and pick what to handle first</summary>
+
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
+
+**Use it when:** You have several legal worries and need to know which to take to a lawyer first.
+
+**Try:** `Rank these: no contractor agreement, old privacy policy, a late-paying client.`
+
+**Skip it when:** You want odds of winning a dispute. Ask a lawyer.
+
+Example output, invented data. This is AI preparation, not legal advice.
+
+```text
+Risk: If the freelance developer disputes ownership, we may not own our app code.
+Evidence: invoices only; no written assignment found.
+Likelihood: Unknown. Impact: High. Next: Lawyer soon.
+```
+
+</details>
+
+<details>
+<summary><code>meeting-briefing</code>: walk into a meeting with legal stakes prepared</summary>
+
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
+
+**Use it when:** You have a negotiation, dispute or other meeting with legal stakes coming up, or just had one.
+
+**Try:** `Brief me for Wednesday's lease call with our landlord.`
+
+**Skip it when:** A lawyer is running the meeting and has prepared you.
+
+Example output, invented data. This is AI preparation, not legal advice.
+
+```text
+Call with landlord, 2027-01-06
+Where things stand: renewal notice due 2027-01-31 (lease s.3).
+They want: Not found.
+Do not agree to: any change to the personal guarantee without a lawyer.
+```
+
+</details>
+
+<details>
+<summary><code>review-contract</code>: flagged clauses and questions before you sign</summary>
+
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
+
+**Use it when:** You are about to sign, renew or end a contract.
+
+**Try:** `Review this vendor agreement. We are the customer.`
+
+**Skip it when:** You want the contract redlined or negotiated for you. Ask a lawyer.
+
+Example output, invented data. This is AI preparation, not legal advice.
+
+```text
+s.7 "Customer's liability shall be unlimited" - Ask a lawyer.
+You have no cap; s.8 caps theirs at one month's fees.
+s.2 Renews yearly unless notice 60 days before 2027-12-31: send by 2027-11-01.
+```
+
+</details>
+
+<details>
+<summary><code>signature-request</code>: check a document, then ask before it goes out</summary>
+
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
+
+**Use it when:** A document is ready to send for signature, or one arrived for you to sign.
+
+**Try:** `Is this statement of work ready to send for signature?`
+
+**Skip it when:** The terms are still being negotiated.
+
+Example output, invented data. This is AI preparation, not legal advice.
+
+```text
+Not ready to send
+- Exhibit B is named in section 1 but Not found.
+- Client is "Bright Co"; legal name Not found.
+```
+
+</details>
+
+<details>
+<summary><code>triage-nda</code>: a fast sort of an NDA, never an approval</summary>
+
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
+
+**Use it when:** An NDA arrived and you want to know if it needs attention.
+
+**Try:** `Triage this NDA. We are sharing our product plans.`
+
+**Skip it when:** You want a clause-by-clause read of a larger agreement. Use `review-contract`.
+
+Example output, invented data. This is AI preparation, not legal advice.
+
+```text
+Get a lawyer before signing
+s.6 liability: "Recipient shall be liable for all damages" binds only you.
+s.4 renews yearly unless notice 30 days before the anniversary. Start date Not found.
+```
+
+</details>
+
+<details>
+<summary><code>vendor-check</code>: what you signed with a vendor and what is missing</summary>
+
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
+
+**Use it when:** You are about to renew, leave or share data with a vendor.
+
+**Try:** `Vendor check: our payroll provider.`
+
+**Skip it when:** You want a security audit of the vendor.
+
+Example output, invented data. This is AI preparation, not legal advice.
+
+```text
+Lawyer needed
+- Payroll vendor holds employee bank details. Data processing terms: Not found.
+- Renews 2027-06-01; notice 90 days: send by 2027-03-03.
 ```
 
 </details>

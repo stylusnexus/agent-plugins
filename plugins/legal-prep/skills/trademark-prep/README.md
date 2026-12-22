@@ -43,7 +43,7 @@ claude plugin marketplace add stylusnexus/agent-plugins
 claude plugin install legal-prep@stylus-nexus
 ```
 
-Inside a session, `/plugin marketplace add stylusnexus/agent-plugins` and `/plugin install legal-prep@stylus-nexus` do the same. This installs the whole legal-prep pack, so counsel-brief and patent-prep come with it.
+Inside a session, `/plugin marketplace add stylusnexus/agent-plugins` and `/plugin install legal-prep@stylus-nexus` do the same. This installs the whole legal-prep pack, so brief, compliance-check, counsel-brief, legal-response, legal-risk-assessment, meeting-briefing, patent-prep, review-contract, signature-request, triage-nda and vendor-check come with it.
 
 Call it as `/legal-prep:trademark-prep`, or let it start on its own when your request matches.
 
@@ -66,7 +66,7 @@ codex plugin marketplace add stylusnexus/agent-plugins
 codex plugin add legal-prep@stylus-nexus
 ```
 
-This installs the whole legal-prep pack, so counsel-brief and patent-prep come with it. In Codex, type `$` and the skill name (`$legal-prep:trademark-prep`), or run `/skills` to pick it.
+This installs the whole legal-prep pack, so brief, compliance-check, counsel-brief, legal-response, legal-risk-assessment, meeting-briefing, patent-prep, review-contract, signature-request, triage-nda and vendor-check come with it. In Codex, type `$` and the skill name (`$legal-prep:trademark-prep`), or run `/skills` to pick it.
 
 </details>
 

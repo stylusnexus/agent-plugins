@@ -35,7 +35,7 @@ claude plugin marketplace add stylusnexus/agent-plugins
 claude plugin install product-strategy@stylus-nexus
 ```
 
-Inside a session, `/plugin marketplace add stylusnexus/agent-plugins` and `/plugin install product-strategy@stylus-nexus` do the same. This installs the whole product-strategy pack, so pm-canvas, pm-discovery, pm-growth, pm-market-analysis, pm-objectives, pm-roadmap, pm-strategy, pm-strategy-fit, pm-teams, pm-value-proposition, pm-vision, pm-visuals, pricing-review and product-manager come with it.
+Inside a session, `/plugin marketplace add stylusnexus/agent-plugins` and `/plugin install product-strategy@stylus-nexus` do the same. This installs the whole product-strategy pack, so pm-canvas, pm-discovery, pm-growth, pm-market-analysis, pm-metrics, pm-objectives, pm-roadmap, pm-spec, pm-sprint, pm-strategy, pm-strategy-fit, pm-teams, pm-update, pm-value-proposition, pm-vision, pm-visuals, pricing-review and product-manager come with it.
 
 Call it as `/product-strategy:pm-capabilities`, or let it start on its own when your request matches.
 
@@ -58,7 +58,7 @@ codex plugin marketplace add stylusnexus/agent-plugins
 codex plugin add product-strategy@stylus-nexus
 ```
 
-This installs the whole product-strategy pack, so pm-canvas, pm-discovery, pm-growth, pm-market-analysis, pm-objectives, pm-roadmap, pm-strategy, pm-strategy-fit, pm-teams, pm-value-proposition, pm-vision, pm-visuals, pricing-review and product-manager come with it. In Codex, type `$` and the skill name (`$product-strategy:pm-capabilities`), or run `/skills` to pick it.
+This installs the whole product-strategy pack, so pm-canvas, pm-discovery, pm-growth, pm-market-analysis, pm-metrics, pm-objectives, pm-roadmap, pm-spec, pm-sprint, pm-strategy, pm-strategy-fit, pm-teams, pm-update, pm-value-proposition, pm-vision, pm-visuals, pricing-review and product-manager come with it. In Codex, type `$` and the skill name (`$product-strategy:pm-capabilities`), or run `/skills` to pick it.
 
 </details>
 

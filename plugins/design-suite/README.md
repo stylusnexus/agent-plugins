@@ -1,6 +1,6 @@
 # Design Suite
 
-A design lead plus eleven focused skills for creative exploration and UI/UX work: brainstorming unusual concepts, user flows and screen states, interface polish (spacing, type, colour, motion), art direction for websites and app screens, accessibility review against WCAG 2.2, dashboards, mobile and responsive design, Apple and Android platform conventions, information architecture, chat and assistant interfaces, and screenshot feedback.
+A design lead plus thirteen focused skills for creative exploration and UI/UX work: brainstorming unusual concepts, user flows and screen states, interface polish (spacing, type, colour, motion), art direction for websites and app screens, accessibility review against WCAG 2.2, dashboards, mobile and responsive design, Apple and Android platform conventions, information architecture, chat and assistant interfaces, screenshot feedback, user research and developer handoff.
 
 The creative partner develops ideas with you. For interface reviews, the design team inspects the available evidence, labels findings as expert review and identifies checks that still need real users, a browser or assistive technology.
 
@@ -22,6 +22,8 @@ The creative partner develops ideas with you. For interface reviews, the design 
 | `android-platform-design` | A screen ships on Android and must follow Material 3 and platform behaviour: navigation bar, rail and drawer by window size, edge-to-edge, predictive back, dynamic color, 48dp targets, TalkBack and font scaling. |
 | `screenshot-feedback` | You tested a terminal box, a web page or an app screen and sent screenshots. It reads only what is visible, asks several design agents in parallel, ranks the findings, and applies only the items you approve. |
 | `information-architecture` | You are organising navigation, labels, taxonomy, URLs or content types, or chasing a "people cannot find X" report. |
+| `user-research` | You are planning research (an interview guide, usability test or survey) or turning notes, responses or feedback into themes with evidence. |
+| `design-handoff` | A settled design needs a developer spec: layout, tokens, components, states, interactions, breakpoints and accessibility. |
 
 Twelve Claude Code agents ship alongside, each a bounded role that reads the matching skill first: `ui-ux-lead` (the design lead), `design-ui-engineer` (implements an approved design), `dashboard-designer`, `accessibility-expert`, `mobile-design-expert`, `apple-design-expert`, `android-design-expert`, `information-architect`, `ux-designer` (checks that users can find things, reviews changes for UX regressions, files issues), `ethics-reviewer` (read-only: manipulative patterns, consent, cancellation and data handling; design-level, not legal advice), `design-system-auditor` (read-only: duplicates, naming, intake rules and token discipline) and `direction-reviewer` (judges a built page from screenshots and the direction sheet only; pages, not app screens). They ship as Claude Code agents in `agents/` and as Codex agents in `codex-agents/` (generated from the Claude ones, with a test that keeps them in step). The Skills CLI installs skills, not agents. Every skill works without them. How the agents work together: `ui-ux-lead` routes to the specialists; a specialist never delegates. When a finding belongs to another role, it ends with `Out of scope: <role>, <reason>` and the caller (the lead, or you) decides whether to route it. This is a convention of this pack, written into each agent's instructions. Neither Claude Code nor Codex documents how a specialist treats such a line, so the agents follow it as an instruction rather than a platform feature. If you run a specialist directly, with no lead agent, you get the one-line `Out of scope` notes and start the named agent yourself.
 
@@ -47,6 +49,8 @@ The `ux-review` skill in the [`ship-pipeline`](../ship-pipeline) pack rates scre
 | `android-platform-design` | Android and Material 3 conventions: navigation bar, rail and drawer, window size classes, edge-to-edge, predictive back, dynamic color, snackbars and dialogs, and the design-level TalkBack and font-scale hooks |
 | `screenshot-feedback` | Reading screenshots without inventing text, the finding format, ranking to 7 items, and asking before any change. Hands screen capture to `ux-review` (ship-pipeline pack) when the person agrees. |
 | `information-architecture` | Hierarchy, navigation, labels, taxonomy, URLs and the content model, with a redirect plan for any move |
+| `user-research` | Research plans, instruments, and synthesis of supplied material into themes with sources. Never invents participants, quotes or counts, and does not contact anyone without your yes |
+| `design-handoff` | The developer spec from a settled design: values traced to their source, unknowns written "Not found" |
 
 Exact contrast ratios, target sizes and screen-reader behaviour belong to `accessibility-review`; `interface-polish` and the two platform skills point there rather than restating them. `mobile-design` keeps the rules that hold on any phone (touch, offline, forms); `apple-platform-design` and `android-platform-design` own what is specific to one platform, and each says which platform value (44 pt, 48 dp) it is quoting. Product strategy, pricing and priority stay with you.
 
@@ -82,14 +86,16 @@ The ethics and design-system checks also have read-only agents: `ethics-reviewer
 | android-platform-design | ✔ | ✔ | ✔ | ✔ | ✔ |
 | apple-platform-design | ✔ | ✔ | ✔ | ✔ | ✔ |
 | art-direction | ✔ | ◐ | ✔ | ◐ | ◐ |
-| dashboard-design | ✔ | ✔ | ✔ | ✔ | ✔ |
-| creative-partner | ✔ | ◐ | ✔ | ◐ | ◐ |
 | conversation-design | ✔ | ✔ | ✔ | ✔ | ✔ |
+| creative-partner | ✔ | ◐ | ✔ | ◐ | ◐ |
+| dashboard-design | ✔ | ✔ | ✔ | ✔ | ✔ |
+| design-handoff | ✔ | ✔ | ✔ | ✔ | ✔ |
 | information-architecture | ✔ | ✔ | ✔ | ✔ | ✔ |
 | interface-polish | ✔ | ◐ | ✔ | ◐ | ✔ |
 | mobile-design | ✔ | ✔ | ✔ | ✔ | ✔ |
 | screenshot-feedback | ✔ | ◐ | ✔ | ◐ | ◐ |
 | ui-ux | ✔ | ✔ | ✔ | ✔ | ✔ |
+| user-research | ✔ | ✔ | ✔ | ✔ | ✔ |
 
 ✔ full · ◐ partial · ✖ no. What each host means, and the limits behind each mark: [Compatibility](../../README.md#compatibility).
 
@@ -453,6 +459,57 @@ Needs real users: a 5-participant tree test of the new labels. Results: MISSING 
 
 </details>
 
+<details>
+<summary><code>user-research</code>: themes traced to sources, with what they do not show</summary>
+
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
+
+**Use it when:** You need an interview guide, usability test or survey, or have research material to turn into themes.
+
+**Try:** `Synthesize these four Quill invoicing interview notes into themes with evidence.`
+
+**Skip it when:** You want an expert review of a screen with no participants (use ui-ux).
+
+Example output, invented data (fictional product and participants).
+
+```text
+Sources: 4 interview notes (P1-P4)        Recordings: Not found
+Theme                                Evidence                         Support  Confidence
+Users check the total before sending P1 line 12, P3 line 4, P4 line 9 3 of 4   medium: one segment only
+Due date is often left at default    P2 line 7, P4 line 15            2 of 4   low
+Against                              P3 line 18: always edits the date
+Does not show   how common this is among all users; why P2 keeps the default
+Open question   do clients pay later when the default stays?
+```
+
+</details>
+
+<details>
+<summary><code>design-handoff</code>: a build spec that marks what the design does not say</summary>
+
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
+
+**Use it when:** A design is settled and a developer needs to build it.
+
+**Try:** `Write the developer handoff for the Quill send-invoice dialog from this mockup.`
+
+**Skip it when:** The design is still being decided (use ui-ux).
+
+Example output, invented data (fictional product).
+
+```text
+Screen: Send invoice dialog     Sources: 1 mockup image, src/components/Dialog.tsx
+Layout      single column; actions right-aligned; width estimated 480 px (mockup)
+Tokens      surface: --color-surface (tokens.css)   corner radius: Not found
+Components  Dialog (existing), Button primary (existing), recipient chip (new)
+States      default, sending, error; offline: not designed
+Keyboard    focus moves to recipient; Escape closes; focus returns to "Send"
+Breakpoints below 640 px (existing code) the dialog fills the screen
+Open        what happens to typed text on close? (product owner)
+```
+
+</details>
+
 ---
 
 ## Install
@@ -490,7 +547,7 @@ Codex agent files have no tool list, so the no-edit rule of the ux-designer, eth
 ### Everything else — Cursor, Copilot, Gemini CLI, Windsurf, Zed, opencode, Cline, Continue, Hermes, and ~60 more
 
 ```bash
-npx skills add stylusnexus/agent-plugins --skill accessibility-review android-platform-design apple-platform-design art-direction conversation-design creative-partner dashboard-design information-architecture interface-polish mobile-design screenshot-feedback ui-ux
+npx skills add stylusnexus/agent-plugins --skill accessibility-review android-platform-design apple-platform-design art-direction conversation-design creative-partner dashboard-design design-handoff information-architecture interface-polish mobile-design screenshot-feedback ui-ux user-research
 ```
 
 Skills arrive un-namespaced on this path, so most agents invoke them as `/ui-ux`; Windsurf uses `@ui-ux`, opencode shows `/ui-ux` only when the skill sets an opencode-specific metadata field, and Gemini CLI activates a skill itself after you approve it.

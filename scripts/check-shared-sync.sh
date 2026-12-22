@@ -6,7 +6,7 @@
 # still has everything the SKILL.md reads:
 #
 #   product-manager/references/principles.md  -> every pm-* skill's references/
-#   marketing-lead/references/principles.md   -> six mk-* skills' references/
+#   marketing-lead/references/principles.md   -> eight mk-* skills' references/
 #   agents/audience-scout.md (body only)      -> mk-audience/references/audience-scout-brief.md
 #
 # Edit the canonical file, then copy it over each listed copy (the brief keeps
@@ -29,12 +29,14 @@ same() {
 
 PM=plugins/product-strategy/skills/product-manager/references/principles.md
 for s in pm-canvas pm-capabilities pm-discovery pm-growth pm-market-analysis pm-objectives \
-         pm-roadmap pm-strategy pm-strategy-fit pm-teams pm-value-proposition pm-vision pm-visuals; do
+         pm-roadmap pm-strategy pm-strategy-fit pm-teams pm-value-proposition pm-vision pm-visuals \
+         pm-spec pm-sprint pm-metrics pm-update; do
   same "$PM" "plugins/product-strategy/skills/$s/references/principles.md"
 done
 
 MK=plugins/go-to-market/skills/marketing-lead/references/principles.md
-for s in mk-copy mk-founder-content mk-launch mk-lifecycle mk-outreach mk-search; do
+for s in mk-copy mk-founder-content mk-launch mk-lifecycle mk-outreach mk-search \
+         mk-brand-review mk-performance; do
   same "$MK" "plugins/go-to-market/skills/$s/references/principles.md"
 done
 

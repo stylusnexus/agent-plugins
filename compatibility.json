@@ -2502,6 +2502,392 @@
       "other": {
         "level": "full"
       }
+    },
+    "brief": {
+      "pack": "legal-prep",
+      "claude": {
+        "code": {
+          "level": "full"
+        },
+        "app": {
+          "level": "full"
+        }
+      },
+      "codex_chatgpt": {
+        "codex": {
+          "level": "full"
+        },
+        "chatgpt": {
+          "level": "full"
+        }
+      },
+      "other": {
+        "level": "full"
+      }
+    },
+    "compliance-check": {
+      "pack": "legal-prep",
+      "claude": {
+        "code": {
+          "level": "full"
+        },
+        "app": {
+          "level": "full"
+        }
+      },
+      "codex_chatgpt": {
+        "codex": {
+          "level": "full"
+        },
+        "chatgpt": {
+          "level": "full"
+        }
+      },
+      "other": {
+        "level": "full"
+      }
+    },
+    "legal-response": {
+      "pack": "legal-prep",
+      "claude": {
+        "code": {
+          "level": "full"
+        },
+        "app": {
+          "level": "full"
+        }
+      },
+      "codex_chatgpt": {
+        "codex": {
+          "level": "full"
+        },
+        "chatgpt": {
+          "level": "full"
+        }
+      },
+      "other": {
+        "level": "full"
+      }
+    },
+    "legal-risk-assessment": {
+      "pack": "legal-prep",
+      "claude": {
+        "code": {
+          "level": "full"
+        },
+        "app": {
+          "level": "full"
+        }
+      },
+      "codex_chatgpt": {
+        "codex": {
+          "level": "full"
+        },
+        "chatgpt": {
+          "level": "full"
+        }
+      },
+      "other": {
+        "level": "full"
+      }
+    },
+    "meeting-briefing": {
+      "pack": "legal-prep",
+      "claude": {
+        "code": {
+          "level": "full"
+        },
+        "app": {
+          "level": "full"
+        }
+      },
+      "codex_chatgpt": {
+        "codex": {
+          "level": "full"
+        },
+        "chatgpt": {
+          "level": "full"
+        }
+      },
+      "other": {
+        "level": "full"
+      }
+    },
+    "review-contract": {
+      "pack": "legal-prep",
+      "claude": {
+        "code": {
+          "level": "full"
+        },
+        "app": {
+          "level": "full"
+        }
+      },
+      "codex_chatgpt": {
+        "codex": {
+          "level": "full"
+        },
+        "chatgpt": {
+          "level": "full"
+        }
+      },
+      "other": {
+        "level": "full"
+      }
+    },
+    "signature-request": {
+      "pack": "legal-prep",
+      "claude": {
+        "code": {
+          "level": "full"
+        },
+        "app": {
+          "level": "full"
+        }
+      },
+      "codex_chatgpt": {
+        "codex": {
+          "level": "full"
+        },
+        "chatgpt": {
+          "level": "full"
+        }
+      },
+      "other": {
+        "level": "full"
+      }
+    },
+    "triage-nda": {
+      "pack": "legal-prep",
+      "claude": {
+        "code": {
+          "level": "full"
+        },
+        "app": {
+          "level": "full"
+        }
+      },
+      "codex_chatgpt": {
+        "codex": {
+          "level": "full"
+        },
+        "chatgpt": {
+          "level": "full"
+        }
+      },
+      "other": {
+        "level": "full"
+      }
+    },
+    "vendor-check": {
+      "pack": "legal-prep",
+      "claude": {
+        "code": {
+          "level": "full"
+        },
+        "app": {
+          "level": "full"
+        }
+      },
+      "codex_chatgpt": {
+        "codex": {
+          "level": "full"
+        },
+        "chatgpt": {
+          "level": "full"
+        }
+      },
+      "other": {
+        "level": "full"
+      }
+    },
+    "pm-spec": {
+      "pack": "product-strategy",
+      "claude": {
+        "code": {
+          "level": "full"
+        },
+        "app": {
+          "level": "full",
+          "note": "Optional cross-references to other pack skills need the whole pack."
+        }
+      },
+      "codex_chatgpt": {
+        "codex": {
+          "level": "full"
+        },
+        "chatgpt": {
+          "level": "full"
+        }
+      },
+      "other": {
+        "level": "full",
+        "note": "Optional cross-references to other pack skills need the whole pack."
+      }
+    },
+    "pm-sprint": {
+      "pack": "product-strategy",
+      "claude": {
+        "code": {
+          "level": "full"
+        },
+        "app": {
+          "level": "full",
+          "note": "Optional cross-references to other pack skills need the whole pack."
+        }
+      },
+      "codex_chatgpt": {
+        "codex": {
+          "level": "full"
+        },
+        "chatgpt": {
+          "level": "full"
+        }
+      },
+      "other": {
+        "level": "full",
+        "note": "Optional cross-references to other pack skills need the whole pack."
+      }
+    },
+    "pm-metrics": {
+      "pack": "product-strategy",
+      "claude": {
+        "code": {
+          "level": "full"
+        },
+        "app": {
+          "level": "full",
+          "note": "Optional cross-references to other pack skills need the whole pack."
+        }
+      },
+      "codex_chatgpt": {
+        "codex": {
+          "level": "full"
+        },
+        "chatgpt": {
+          "level": "full"
+        }
+      },
+      "other": {
+        "level": "full",
+        "note": "Optional cross-references to other pack skills need the whole pack."
+      }
+    },
+    "pm-update": {
+      "pack": "product-strategy",
+      "claude": {
+        "code": {
+          "level": "full"
+        },
+        "app": {
+          "level": "full",
+          "note": "Optional cross-references to other pack skills need the whole pack."
+        }
+      },
+      "codex_chatgpt": {
+        "codex": {
+          "level": "full"
+        },
+        "chatgpt": {
+          "level": "full"
+        }
+      },
+      "other": {
+        "level": "full",
+        "note": "Optional cross-references to other pack skills need the whole pack."
+      }
+    },
+    "user-research": {
+      "pack": "design-suite",
+      "claude": {
+        "code": {
+          "level": "full"
+        },
+        "app": {
+          "level": "full",
+          "note": "Optional cross-references to other pack skills need the whole pack."
+        }
+      },
+      "codex_chatgpt": {
+        "codex": {
+          "level": "full"
+        },
+        "chatgpt": {
+          "level": "full"
+        }
+      },
+      "other": {
+        "level": "full",
+        "note": "Optional cross-references to other pack skills need the whole pack."
+      }
+    },
+    "design-handoff": {
+      "pack": "design-suite",
+      "claude": {
+        "code": {
+          "level": "full"
+        },
+        "app": {
+          "level": "full",
+          "note": "Optional cross-references to other pack skills need the whole pack."
+        }
+      },
+      "codex_chatgpt": {
+        "codex": {
+          "level": "full"
+        },
+        "chatgpt": {
+          "level": "full"
+        }
+      },
+      "other": {
+        "level": "full",
+        "note": "Optional cross-references to other pack skills need the whole pack."
+      }
+    },
+    "mk-brand-review": {
+      "pack": "go-to-market",
+      "claude": {
+        "code": {
+          "level": "full"
+        },
+        "app": {
+          "level": "full"
+        }
+      },
+      "codex_chatgpt": {
+        "codex": {
+          "level": "full"
+        },
+        "chatgpt": {
+          "level": "full"
+        }
+      },
+      "other": {
+        "level": "full"
+      }
+    },
+    "mk-performance": {
+      "pack": "go-to-market",
+      "claude": {
+        "code": {
+          "level": "full"
+        },
+        "app": {
+          "level": "full"
+        }
+      },
+      "codex_chatgpt": {
+        "codex": {
+          "level": "full"
+        },
+        "chatgpt": {
+          "level": "full"
+        }
+      },
+      "other": {
+        "level": "full"
+      }
     }
   }
 }

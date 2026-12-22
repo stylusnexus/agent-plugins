@@ -32,6 +32,10 @@ Read the relevant skill file before applying it. These are reusable workflows, n
 | Objectives, OKRs, key metrics, North Star | [pm-objectives](../pm-objectives/SKILL.md) | Measurable outcomes and review decisions |
 | Sequencing, prioritization, roadmap, initiative brief | [pm-roadmap](../pm-roadmap/SKILL.md) | Outcome-based Now / Next / Later plan |
 | Research, assumptions, experiments, Kano model, pre-mortem | [pm-discovery](../pm-discovery/SKILL.md) | Evidence and a decision-changing test |
+| Feature spec or PRD for one feature | [pm-spec](../pm-spec/SKILL.md) | Problem, scope, and testable requirements |
+| Sprint scope against capacity | [pm-sprint](../pm-sprint/SKILL.md) | Goal, committed work, and what is deferred |
+| Reviewing metrics and trends | [pm-metrics](../pm-metrics/SKILL.md) | What changed, how sure, and what to do |
+| Stakeholder status update | [pm-update](../pm-update/SKILL.md) | A draft fitted to the audience |
 | Growth, adoption, distribution, retention, monetization | [pm-growth](../pm-growth/SKILL.md) | Growth choices tied to value and economics |
 | Step-by-step marketing plan (attract, then keep) | `marketing-lead` from the `go-to-market` plugin, when installed | Named channels, hours, signals |
 

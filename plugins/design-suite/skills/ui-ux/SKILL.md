@@ -16,7 +16,7 @@ For wild ideas or a strange seed, use `creative-partner` and follow its conversa
 - A "this feels confusing" signal that needs turning into a checkable review.
 - Deciding which specialist role to involve (see `handoff.md`).
 
-Not for: pure data displays (use dashboard-design), pure navigation or labels (information-architecture), small-screen specifics (mobile-design), Apple platform conventions (apple-platform-design), Android and Material conventions (android-platform-design), chat or assistant conversations (conversation-design). Involve them from here when needed.
+Not for: pure data displays (use dashboard-design), pure navigation or labels (information-architecture), small-screen specifics (mobile-design), Apple platform conventions (apple-platform-design), Android and Material conventions (android-platform-design), chat or assistant conversations (conversation-design), planning research or synthesizing its results (user-research), a developer spec from a settled design (design-handoff). Involve them from here when needed.
 
 ## Workflow
 

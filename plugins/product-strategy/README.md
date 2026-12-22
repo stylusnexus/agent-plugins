@@ -1,6 +1,6 @@
 # Product Strategy
 
-A chief product manager and teacher, fourteen focused skills and a business-capability specialist for deciding what to build and why. Built for product managers and for people with no product training: it starts from what you already know, labels evidence and assumptions, explains each choice, and leaves the decisions with you.
+A chief product manager and teacher, eighteen focused skills and a business-capability specialist for deciding what to build and why. Built for product managers and for people with no product training: it starts from what you already know, labels evidence and assumptions, explains each choice, and leaves the decisions with you.
 
 ---
 
@@ -15,8 +15,12 @@ A chief product manager and teacher, fourteen focused skills and a business-capa
 | `pm-canvas` | Filling in, teaching, or reviewing a one-page product strategy canvas. |
 | `pm-value-proposition` | Working out customer value, alternatives, and a value curve. |
 | `pm-objectives` | Setting OKRs, key metrics, or a North Star metric. Includes a 40-entry metric catalog. |
-| `pm-roadmap` | Building an outcome roadmap, prioritizing, or writing a PRD or user stories. |
+| `pm-roadmap` | Building an outcome roadmap, prioritizing, or splitting an initiative into user stories. To write a feature spec or PRD, use `pm-spec`. |
 | `pm-discovery` | Planning interviews, testing assumptions, Kano surveys, journey maps, or A/B tests. |
+| `pm-spec` | Writing a feature spec or PRD from a problem or idea: scope, edge cases, and testable requirements. |
+| `pm-sprint` | Scoping a sprint against capacity, and naming what gets cut. |
+| `pm-metrics` | Reviewing product metrics and trends, and deciding what to do about them. |
+| `pm-update` | Writing a status update fitted to its audience. Drafts only; you send it. |
 | `pm-growth` | Acquisition, activation, retention, referral loops, and monetization. |
 | `pricing-review` | Reviewing pricing and packaging, or before changing prices: value metric, tiers, willingness-to-pay evidence, a sourced competitor scan, and a grandfathering plan for existing customers. |
 | `pm-market-analysis` | Five Forces, PESTLE, SWOT, and other views of the market around you. |
@@ -30,7 +34,7 @@ Two Claude Code agents ship alongside: `product-manager` (the same chief PM, in 
 
 ## Rule ownership
 
-`product-manager` owns sequencing and teaching; each `pm-*` skill owns one artifact. When two could fire, the more specific skill wins: "draft our OKRs" goes to `pm-objectives`, "help me figure out what to do next with this product" goes to `product-manager`. `pm-visuals` never decides content; it draws what the other skills produced. `pricing-review` owns price points, tiers, and price-change migration; `pm-growth` owns monetization as part of the growth model and hands concrete pricing to it.
+`product-manager` owns sequencing and teaching; each `pm-*` skill owns one artifact. When two could fire, the more specific skill wins: "draft our OKRs" goes to `pm-objectives`, "help me figure out what to do next with this product" goes to `product-manager`. `pm-visuals` never decides content; it draws what the other skills produced. `pm-spec` owns the spec for one feature, `pm-sprint` the scope of one sprint, `pm-metrics` the reading of results and `pm-update` the status draft; `pm-roadmap` keeps sequencing across them. `pricing-review` owns price points, tiers, and price-change migration; `pm-growth` owns monetization as part of the growth model and hands concrete pricing to it.
 
 ---
 
@@ -46,11 +50,15 @@ Two Claude Code agents ship alongside: `product-manager` (the same chief PM, in 
 | pm-discovery | ✔ | ✔ | ✔ | ✔ | ✔ |
 | pm-growth | ✔ | ✔ | ✔ | ✔ | ✔ |
 | pm-market-analysis | ✔ | ✔ | ✔ | ✔ | ✔ |
+| pm-metrics | ✔ | ✔ | ✔ | ✔ | ✔ |
 | pm-objectives | ✔ | ✔ | ✔ | ✔ | ✔ |
 | pm-roadmap | ✔ | ✔ | ✔ | ✔ | ✔ |
+| pm-spec | ✔ | ✔ | ✔ | ✔ | ✔ |
+| pm-sprint | ✔ | ✔ | ✔ | ✔ | ✔ |
 | pm-strategy | ✔ | ✔ | ✔ | ✔ | ✔ |
 | pm-strategy-fit | ✔ | ✔ | ✔ | ✔ | ✔ |
 | pm-teams | ✔ | ✔ | ✔ | ✔ | ✔ |
+| pm-update | ✔ | ✔ | ✔ | ✔ | ✔ |
 | pm-value-proposition | ✔ | ✔ | ✔ | ✔ | ✔ |
 | pm-vision | ✔ | ✔ | ✔ | ✔ | ✔ |
 | pm-visuals | ✔ | ✔ | ✔ | ✔ | ✔ |
@@ -466,6 +474,101 @@ See the [templates](skills/pm-visuals/references/templates.md) for the diagram l
 
 </details>
 
+<details>
+<summary><code>pm-spec</code>: a feature spec or PRD</summary>
+
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
+
+**Use it when:** You have a problem or feature idea and need it specified before building.
+
+**Try:** `Write a spec for a travel mode in my plant tracker.`
+
+**Skip it when:** You are still ordering many requests. Use pm-roadmap for that.
+
+Example output, invented data (fictional product).
+
+```text
+Status        Draft. Owner: Not found
+Problem       collectors miss waterings while away (inference from 6 interviews)
+Goal          fewer missed waterings during trips. Baseline: Not found
+In scope      set trip dates; print or share a sitter checklist
+Out of scope  sitter accounts, payments
+Acceptance    given a 7-day trip, the checklist lists every plant due in those days
+Open          does the sitter need reminders? (owner: Not found)
+```
+
+</details>
+
+<details>
+<summary><code>pm-sprint</code>: a sprint scoped to capacity</summary>
+
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
+
+**Use it when:** You must decide what fits in the next sprint.
+
+**Try:** `Plan our two-week sprint from this backlog; we finished 18, 14 and 16 points lately.`
+
+**Skip it when:** You are planning quarters ahead. Use pm-roadmap for that.
+
+Example output, invented data (fictional product).
+
+```text
+Goal       new collectors can set up a second room
+Capacity   16 points (average of 18, 14, 16). Leave: Not found
+Committed  guided setup 8, reminder bug 3, carried-over import 3   = 14
+Buffer     2 points (proposed)
+Stretch    travel mode spike, size Not found
+Deferred   shop accounts: does not serve the goal
+```
+
+</details>
+
+<details>
+<summary><code>pm-metrics</code>: a metrics review with next steps</summary>
+
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
+
+**Use it when:** You have numbers and want to know what changed and what to do.
+
+**Try:** `Sign-ups went from 200 to 260 but second-room setup fell from 45% to 31%. What now?`
+
+**Skip it when:** You have not chosen what to measure. Use pm-objectives for that.
+
+Example output, invented data (fictional product).
+
+```text
+Bottom line   more sign-ups, weaker activation. Investigate before spending on reach
+Sign-ups      200 > 260 (+30%)        target: Not found
+Activation    45% > 31% (-14 points)  90 of 200, then 81 of 260
+Possible      new forum link brings a different audience (timing only)
+Next          split activation by sign-up source
+```
+
+</details>
+
+<details>
+<summary><code>pm-update</code>: a status update for one audience</summary>
+
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
+
+**Use it when:** You owe stakeholders a progress report.
+
+**Try:** `Write a monthly update for my co-founder. Guided setup shipped; travel mode slipped.`
+
+**Skip it when:** You need to decide the plan first. Use pm-roadmap or pm-sprint.
+
+Example output, invented data (fictional product).
+
+```text
+Guided setup is live. Travel mode is at risk.
+Shipped    guided setup. Effect on second-room rate: Not found (too early)
+At risk    travel mode: sharing took longer than planned. New date: Not found
+Need       cut sharing from the first version? Decides: you. By: Not found
+Next       measure setup for two weeks
+```
+
+</details>
+
 ---
 
 ## Install
@@ -491,7 +594,7 @@ In Codex, type `$` and a skill name to use it (`$product-strategy:product-manage
 ### Everything else — Cursor, Copilot, Gemini CLI, Windsurf, Zed, opencode, Cline, Continue, Hermes, and ~60 more
 
 ```bash
-npx skills add stylusnexus/agent-plugins --skill pm-canvas pm-capabilities pm-discovery pm-growth pm-market-analysis pm-objectives pm-roadmap pm-strategy pm-strategy-fit pm-teams pm-value-proposition pm-vision pm-visuals pricing-review product-manager
+npx skills add stylusnexus/agent-plugins --skill pm-canvas pm-capabilities pm-discovery pm-growth pm-market-analysis pm-metrics pm-objectives pm-roadmap pm-spec pm-sprint pm-strategy pm-strategy-fit pm-teams pm-update pm-value-proposition pm-vision pm-visuals pricing-review product-manager
 ```
 
 Skills arrive un-namespaced on this path, so most agents invoke them as `/product-manager`; Windsurf uses `@product-manager`, opencode shows `/product-manager` only when the skill sets an opencode-specific metadata field, and Gemini CLI activates a skill itself after you approve it.

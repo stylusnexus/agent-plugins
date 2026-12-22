@@ -122,7 +122,7 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Productivity",
-      "description": "A chief product manager and teacher, fourteen focused skills and a business-capability specialist for deciding what to build and why. Works through vision, strategy, value proposition, objectives and North Star metrics, roadmaps, discovery and experiments, growth, pricing and packaging, market analysis and team design, labelling evidence and assumptions as it goes and explaining each choice for people without product training."
+      "description": "A chief product manager and teacher, eighteen focused skills and a business-capability specialist for deciding what to build and why. Works through vision, strategy, value proposition, objectives and North Star metrics, roadmaps, discovery and experiments, growth, pricing and packaging, market analysis, team design, feature specs, sprint planning, metrics reviews and stakeholder updates, labelling evidence and assumptions as it goes and explaining each choice for people without product training."
     },
     {
       "name": "go-to-market",
@@ -135,7 +135,7 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Productivity",
-      "description": "A head of marketing and eleven focused skills for positioning, audience, copy, brand, search and answer-engine visibility, launches, community, founder-led content, outreach, lifecycle email and measurement. Built for small teams and solo builders: plans start from a goal and the hours you actually have, favour honest persuasion over tricks, and explain the marketing reasoning as they go."
+      "description": "A head of marketing and thirteen focused skills for positioning, audience, copy, brand, search and answer-engine visibility, launches, community, founder-led content, outreach, lifecycle email, measurement, performance reports and brand review. Built for small teams and solo builders: plans start from a goal and the hours you actually have, favour honest persuasion over tricks, and explain the marketing reasoning as they go."
     },
     {
       "name": "design-suite",
@@ -148,7 +148,7 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Design",
-      "description": "A design lead plus ten focused skills for creative exploration and UI/UX work: brainstorming unusual concepts, user flows and screen states, interface polish (spacing, type, colour, motion), art direction for websites and app screens, accessibility review against WCAG 2.2, dashboards, mobile and responsive design, Apple and Android platform conventions, information architecture, and chat and assistant interfaces. The creative partner develops ideas through conversation. Interface reviews give specific, checkable findings for validation with real users and assistive technology."
+      "description": "A design lead plus thirteen focused skills for creative exploration and UI/UX work: brainstorming unusual concepts, user flows and screen states, interface polish (spacing, type, colour, motion), art direction for websites and app screens, accessibility review against WCAG 2.2, dashboards, mobile and responsive design, Apple and Android platform conventions, information architecture, chat and assistant interfaces, screenshot feedback, user research and developer handoff. The creative partner develops ideas through conversation. Interface reviews give specific, checkable findings for validation with real users and assistive technology."
     },
     {
       "name": "legal-prep",
@@ -161,7 +161,7 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Legal",
-      "description": "Fourteen read-only roles and three skills for getting a small-business product ready for a lawyer. counsel-brief builds a two-tier package of Word files. Tier 1 comes first: a one-page cover with the lawyer's details, a counsel brief, and a plain-words founders summary. Tier 2 follows once the checks pass: full questions, suggested drafts, a status update, a partner summary, a sources and checks log, and research notes. For every legal question it shows the question, the open sub-questions, the decisions made and who made them, what is live or not live, and the linked issues with their status, and every row says whether it is a fact, the owner's word, AI research or an AI draft. A legal-assistant lead coordinates the roles: facts-checker, stale-statement-auditor, fix-confirmer, contract-reviewer, software-license-reviewer, ip-reviewer, patent-reviewer, privacy-redactor, legal-consultant-reviewer and general-counsel-reviewer. These are AI preparation roles. They are not a lawyer, give no legal advice, and state every legal reading as a question for counsel. patent-prep prepares an invention for patent counsel: a dated evidence table, a one-page update, an inventor interview, an approved-query prior-art search and a provisional filing checklist. trademark-prep prepares a mark for trademark counsel, with its own helper roles trademark-searcher, trademark-conflict-analyst and specimen-checker: an evidence table of first use and specimens, a clearance search the owner approves first, a conflict table of similar marks written as questions, a one-page update and a filing checklist."
+      "description": "Fourteen read-only roles and twelve skills for getting a small-business product ready for a lawyer. counsel-brief builds a two-tier package of Word files. Tier 1 comes first: a one-page cover with the lawyer's details, a counsel brief, and a plain-words founders summary. Tier 2 follows once the checks pass: full questions, suggested drafts, a status update, a partner summary, a sources and checks log, and research notes. For every legal question it shows the question, the open sub-questions, the decisions made and who made them, what is live or not live, and the linked issues with their status, and every row says whether it is a fact, the owner's word, AI research or an AI draft. A legal-assistant lead coordinates the roles: facts-checker, stale-statement-auditor, fix-confirmer, contract-reviewer, software-license-reviewer, ip-reviewer, patent-reviewer, privacy-redactor, legal-consultant-reviewer and general-counsel-reviewer. These are AI preparation roles. They are not a lawyer, give no legal advice, and state every legal reading as a question for counsel. patent-prep prepares an invention for patent counsel: a dated evidence table, a one-page update, an inventor interview, an approved-query prior-art search and a provisional filing checklist. trademark-prep prepares a mark for trademark counsel, with its own helper roles trademark-searcher, trademark-conflict-analyst and specimen-checker: an evidence table of first use and specimens, a clearance search the owner approves first, a conflict table of similar marks written as questions, a one-page update and a filing checklist. Nine shorter skills handle everyday legal moments without giving legal advice or sending or signing anything: brief, compliance-check, legal-response, legal-risk-assessment, meeting-briefing, review-contract, signature-request, triage-nda and vendor-check."
     }
   ]
 }

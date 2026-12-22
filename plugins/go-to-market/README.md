@@ -1,6 +1,6 @@
 # Go-to-Market
 
-A head of marketing and eleven focused skills for small teams and solo builders. Plans start from a goal and the hours you actually have, favour honest persuasion over tricks, keep evidence and assumptions separate, and explain the marketing reasoning as they go.
+A head of marketing and thirteen focused skills for small teams and solo builders. Plans start from a goal and the hours you actually have, favour honest persuasion over tricks, keep evidence and assumptions separate, and explain the marketing reasoning as they go.
 
 ---
 
@@ -20,6 +20,8 @@ A head of marketing and eleven focused skills for small teams and solo builders.
 | `mk-outreach` | Cold email, press and podcast pitches, design partners, and warm introductions. |
 | `mk-lifecycle` | Waitlist, onboarding, activation, upgrade, and win-back email sequences. |
 | `mk-measurement` | Choosing what to measure, reading whether a channel worked, and running trustworthy experiments. |
+| `mk-performance` | Reporting on results you already have: metrics, trends, what worked, and what to change. |
+| `mk-brand-review` | Checking a draft against the product's voice, style guide, and messaging, with before and after fixes. |
 
 Two Claude Code agents ship alongside: `marketing-lead` (the same head of marketing, in its own context) and `audience-scout`, which finds the real online places an audience gathers and verifies each by fetching the page. It only reads; it never posts, joins, or messages.
 
@@ -27,7 +29,7 @@ Two Claude Code agents ship alongside: `marketing-lead` (the same head of market
 
 ## Rule ownership
 
-`marketing-lead` owns the plan and the order of work; each `mk-*` skill owns one kind of output. Positioning comes before copy: `mk-copy` asks for a settled position from `mk-positioning` rather than inventing one. Product strategy is out of scope; when there is no clear customer or promise yet, the skills point to the [`product-strategy`](../product-strategy) plugin (`product-manager`, `pm-value-proposition`).
+`marketing-lead` owns the plan and the order of work; each `mk-*` skill owns one kind of output. `mk-measurement` owns what to measure and how to test it; `mk-performance` reports on results already in hand. `mk-brand-kit` settles the voice; `mk-brand-review` checks a draft against it. Positioning comes before copy: `mk-copy` asks for a settled position from `mk-positioning` rather than inventing one. Product strategy is out of scope; when there is no clear customer or promise yet, the skills point to the [`product-strategy`](../product-strategy) plugin (`product-manager`, `pm-value-proposition`).
 
 No skill posts, sends, or publishes anything on your behalf. Plans and drafts come back to you.
 
@@ -43,6 +45,7 @@ No skill posts, sends, or publishes anything on your behalf. Plans and drafts co
 | marketing-lead | ✔ | ✔ | ✔ | ✔ | ✔ |
 | mk-audience | ✔ | ✔ | ✔ | ✔ | ✔ |
 | mk-brand-kit | ✔ | ✔ | ✔ | ✔ | ✔ |
+| mk-brand-review | ✔ | ✔ | ✔ | ✔ | ✔ |
 | mk-community | ✔ | ✔ | ✔ | ✔ | ✔ |
 | mk-copy | ✔ | ✔ | ✔ | ✔ | ✔ |
 | mk-founder-content | ✔ | ✔ | ✔ | ✔ | ✔ |
@@ -50,6 +53,7 @@ No skill posts, sends, or publishes anything on your behalf. Plans and drafts co
 | mk-lifecycle | ✔ | ✔ | ✔ | ✔ | ✔ |
 | mk-measurement | ✔ | ✔ | ✔ | ✔ | ✔ |
 | mk-outreach | ✔ | ✔ | ✔ | ✔ | ✔ |
+| mk-performance | ✔ | ✔ | ✔ | ✔ | ✔ |
 | mk-positioning | ✔ | ✔ | ✔ | ✔ | ✔ |
 | mk-search | ✔ | ✔ | ✔ | ✔ | ✔ |
 
@@ -387,6 +391,53 @@ Checks            no early peeking; traffic split matches the 50/50 setting
 
 </details>
 
+<details>
+<summary><code>mk-performance</code>: a performance report with its gaps shown</summary>
+
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
+
+**Use it when:** You have a month of numbers and need to know what to change.
+
+**Try:** `Write last month's marketing report for Plant Ledger from these exports.`
+
+**Skip it when:** You have not chosen what to measure. Use mk-measurement.
+
+Example output, invented data (fictional product). A missing number reads Not found; it is never estimated.
+
+| Metric | This month | Last month | Change | Target | Source |
+| --- | --- | --- | --- | --- | --- |
+| Waitlist sign-ups | 48 | 31 | +17 | 60 | email tool export |
+| Sign-ups from the forum | 19 | Not found | not comparable | none set | source tag added this month |
+| Founder post clicks | Not found | Not found | not comparable | none set | no tracked link |
+
+```text
+Bottom line   sign-ups up 17, 12 short of target
+Change        add a tracked link to founder posts before judging that channel
+```
+
+</details>
+
+<details>
+<summary><code>mk-brand-review</code>: deviations by severity, with fixes</summary>
+
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app full · Codex full · ChatGPT full · Other agents full
+
+**Use it when:** You want a draft checked against your voice and messaging before you use it.
+
+**Try:** `Check this Plant Ledger landing page against our voice sheet.`
+
+**Skip it when:** You have no voice or brand rules yet. Use mk-brand-kit.
+
+Example output, invented data (fictional product). Standard used: voice sheet. Style guide: Not found.
+
+| Severity | Where | Rule | Before | After |
+| --- | --- | --- | --- | --- |
+| Blocker | subhead | claims need a source | "Trusted by thousands of collectors" | "MISSING INFORMATION: user count" |
+| Major | headline | never hype | "The revolutionary plant app" | "Watering schedules for large plant collections" |
+| Minor | step 2 | say rooms, not zones | "Add your first zone" | "Add your first room" |
+
+</details>
+
 ---
 
 ## Install
@@ -412,7 +463,7 @@ In Codex, type `$` and a skill name to use it (`$go-to-market:marketing-lead`; C
 ### Everything else — Cursor, Copilot, Gemini CLI, Windsurf, Zed, opencode, Cline, Continue, Hermes, and ~60 more
 
 ```bash
-npx skills add stylusnexus/agent-plugins --skill marketing-lead mk-audience mk-brand-kit mk-community mk-copy mk-founder-content mk-launch mk-lifecycle mk-measurement mk-outreach mk-positioning mk-search
+npx skills add stylusnexus/agent-plugins --skill marketing-lead mk-audience mk-brand-kit mk-brand-review mk-community mk-copy mk-founder-content mk-launch mk-lifecycle mk-measurement mk-outreach mk-performance mk-positioning mk-search
 ```
 
 Skills arrive un-namespaced on this path, so most agents invoke them as `/marketing-lead`; Windsurf uses `@marketing-lead`, opencode shows `/marketing-lead` only when the skill sets an opencode-specific metadata field, and Gemini CLI activates a skill itself after you approve it.

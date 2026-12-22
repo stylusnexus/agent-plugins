@@ -48,7 +48,7 @@ claude plugin marketplace add stylusnexus/agent-plugins
 claude plugin install product-strategy@stylus-nexus
 ```
 
-Inside a session, `/plugin marketplace add stylusnexus/agent-plugins` and `/plugin install product-strategy@stylus-nexus` do the same. This installs the whole product-strategy pack, so pm-canvas, pm-capabilities, pm-discovery, pm-growth, pm-market-analysis, pm-objectives, pm-roadmap, pm-strategy, pm-strategy-fit, pm-teams, pm-value-proposition, pm-vision, pm-visuals and pricing-review come with it.
+Inside a session, `/plugin marketplace add stylusnexus/agent-plugins` and `/plugin install product-strategy@stylus-nexus` do the same. This installs the whole product-strategy pack, so pm-canvas, pm-capabilities, pm-discovery, pm-growth, pm-market-analysis, pm-metrics, pm-objectives, pm-roadmap, pm-spec, pm-sprint, pm-strategy, pm-strategy-fit, pm-teams, pm-update, pm-value-proposition, pm-vision, pm-visuals and pricing-review come with it.
 
 Call it as `/product-strategy:product-manager`, or let it start on its own when your request matches.
 
@@ -71,7 +71,7 @@ codex plugin marketplace add stylusnexus/agent-plugins
 codex plugin add product-strategy@stylus-nexus
 ```
 
-This installs the whole product-strategy pack, so pm-canvas, pm-capabilities, pm-discovery, pm-growth, pm-market-analysis, pm-objectives, pm-roadmap, pm-strategy, pm-strategy-fit, pm-teams, pm-value-proposition, pm-vision, pm-visuals and pricing-review come with it. In Codex, type `$` and the skill name (`$product-strategy:product-manager`), or run `/skills` to pick it.
+This installs the whole product-strategy pack, so pm-canvas, pm-capabilities, pm-discovery, pm-growth, pm-market-analysis, pm-metrics, pm-objectives, pm-roadmap, pm-spec, pm-sprint, pm-strategy, pm-strategy-fit, pm-teams, pm-update, pm-value-proposition, pm-vision, pm-visuals and pricing-review come with it. In Codex, type `$` and the skill name (`$product-strategy:product-manager`), or run `/skills` to pick it.
 
 </details>
 
@@ -83,7 +83,7 @@ The [Skills CLI](https://github.com/vercel-labs/skills) finds the agents you hav
 This skill reads shared files in its sibling skills, so install every skill in the pack:
 
 ```bash
-npx skills add stylusnexus/agent-plugins --skill pm-canvas pm-capabilities pm-discovery pm-growth pm-market-analysis pm-objectives pm-roadmap pm-strategy pm-strategy-fit pm-teams pm-value-proposition pm-vision pm-visuals pricing-review product-manager
+npx skills add stylusnexus/agent-plugins --skill pm-canvas pm-capabilities pm-discovery pm-growth pm-market-analysis pm-metrics pm-objectives pm-roadmap pm-spec pm-sprint pm-strategy pm-strategy-fit pm-teams pm-update pm-value-proposition pm-vision pm-visuals pricing-review product-manager
 ```
 
 Skills arrive without a pack prefix: `/product-manager` in most agents and `@product-manager` in Windsurf. opencode shows `/product-manager` only when the skill sets an opencode-specific metadata field, and Gemini CLI starts a skill itself after you approve it.
