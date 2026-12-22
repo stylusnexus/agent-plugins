@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6.18
+
+### Added
+
+- Legal Prep adds nine skills for contract review, NDA triage, signature preparation and other everyday legal questions. They flag issues and never sign or send. See [#273](https://github.com/stylusnexus/agent-plugins/issues/273).
+- Product Strategy adds specs, sprint scoping, metrics reviews and status updates. Design Suite adds user research and developer handoff. Go To Market adds performance reports and brand reviews. See [#273](https://github.com/stylusnexus/agent-plugins/issues/273).
+
 ## 1.6.17
 
 ### Added
