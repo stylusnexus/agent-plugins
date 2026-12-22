@@ -285,7 +285,7 @@ gh pr create --base "$BASE" --title "<conventional commit title>" --body-file "$
 
 **If the project uses milestones:** Add `--milestone "<milestone name>"` if you can determine the right one from context (check CLAUDE.md or AGENTS.md, issue references, or memory).
 
-**If the PR closes an issue:** Include `Closes #<number>` in the body.
+**If the PR resolves an issue:** when the PR's base is the production branch, include `Closes #<number>` in the body. Otherwise write `Ships #<number>` on its own line, one per issue. GitHub ignores it, so the issue stays open until `deploy` proves the work is live. In that case keep `Closes`, `Fixes` and `Resolves` out of commit messages too.
 
 **Confirm the PR carries your commit:**
 

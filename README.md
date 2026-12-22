@@ -10,7 +10,7 @@
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-7C3AED)
 ![Codex](https://img.shields.io/badge/Codex-plugin-10A37F)
 
-A plugin marketplace for AI coding agents — **12 plugins, 101 skills**. Installs natively into **Claude
+A plugin marketplace for AI coding agents — **12 plugins, 102 skills**. Installs natively into **Claude
 Code** and **OpenAI Codex**, and installs into roughly 77 more agents' skill folders through the
 Skills CLI. Documented skill support has been checked for only a few of those: Gemini CLI/Antigravity
 CLI, Cursor, GitHub Copilot, Windsurf, opencode and Cline. See [Compatibility](#compatibility).
@@ -39,7 +39,7 @@ Ten packs, grouped by the job rather than the technology. Each pack's README car
 
 | Pack | # | What it's for | Skills |
 | --- | --- | --- | --- |
-| [**ship-pipeline**](./plugins/ship-pipeline) | 16 | The daily loop: read the issue, ground assumptions in the live database, prove it works, review, merge, promote — one issue or a batch. | `start-issue` `db-truth` `prove-it` `review-slop` `review-merge-pipeline` `deploy` `deploy-state` `ship-issues` `db-migration-safety` `backup-verify` `api-design` `stripe-billing` `analytics-instrumentation` `feature-flags` `ux-review` `cdf` |
+| [**ship-pipeline**](./plugins/ship-pipeline) | 17 | The daily loop: read the issue, ground assumptions in the live database, prove it works, review, merge, promote — one issue or a batch. | `start-issue` `db-truth` `prove-it` `review-slop` `review-merge-pipeline` `deploy` `deploy-state` `ship-issues` `build-ready` `db-migration-safety` `backup-verify` `api-design` `stripe-billing` `analytics-instrumentation` `feature-flags` `ux-review` `cdf` |
 | [**reporting-comms**](./plugins/reporting-comms) | 10 | The last mile — turning agent output into something a person wants to read, and getting their judgment back. | `html` `recap-table` `writing-clearly-and-concisely` `human-writing` `redline` `table` `scrub-ai-tells` `handoff` `quick-recap` `repo-status-report` |
 | [**second-opinion**](./plugins/second-opinion) | 6 | One premise: one confident answer is not evidence. Independent passes, arbitration and checks against the code; llm-council's advisors are the same model, and spec-review calls a different one. | `llm-council` `plan-arbiter` `spec-review` `agent-watchdog` `debug-feedback-loop` `efficient-frontier-routing` |
 | [**hardening**](./plugins/hardening) | 12 | The unglamorous pre-launch gates — a missing rate limit, an unsigned webhook, a compromised dependency — one read-only launch-readiness verdict, design-time and agent-era audits, and draft legal documents for a lawyer to review. | `rate-limit-audit` `exposure-scan` `auth-hardening` `webhook-reliability` `privacy-audit` `readiness-review` `threat-model` `security-headers` `secrets-leak-audit` `agent-tooling-review` `llm-app-security` `legal-docs` |
@@ -54,13 +54,14 @@ Ten packs, grouped by the job rather than the technology. Each pack's README car
 
 <!-- catalog:start -->
 <details>
-<summary><b>ship-pipeline</b> · 16 skills</summary>
+<summary><b>ship-pipeline</b> · 17 skills</summary>
 
 | Skill | What it covers |
 |---|---|
 | `analytics-instrumentation` | PostHog event taxonomy — `object_verb` naming, property schemas, identify/reset/group calls, PII exclusion, LLM usage events, and the starter dashboards |
 | `api-design` | Route handler conventions — resource naming, versioning, pagination, the error envelope, Zod request/response validation, status codes, generated OpenAPI, and response scrubbing |
 | `backup-verify` | Backup existence and restore-testing; the go/no-go before a risky mutation |
+| `build-ready` | Picking and screening labeled issues for an unattended run that ends at open pull requests |
 | `cdf` | Output format for issue lists — one comma-separated line of numbers, nothing added |
 | `db-migration-safety` | Writing schema change — expand-contract sequencing, idempotency, backfills |
 | `db-truth` | Reading schema truth — shape, relationships, permissions, and post-apply confirmation |
@@ -277,6 +278,7 @@ Agents (Claude Code): `contract-reviewer` `facts-checker` `fix-confirmer` `gener
 | `art-direction` | [design-suite](./plugins/design-suite) |
 | `auth-hardening` | [hardening](./plugins/hardening) |
 | `backup-verify` | [ship-pipeline](./plugins/ship-pipeline) |
+| `build-ready` | [ship-pipeline](./plugins/ship-pipeline) |
 | `cdf` | [ship-pipeline](./plugins/ship-pipeline) |
 | `codebase-architecture-scanner` | [codebase-intel](./plugins/codebase-intel) |
 | `codebase-health` | [codebase-intel](./plugins/codebase-intel) |
@@ -421,8 +423,8 @@ to your local files, repo or local shell (ChatGPT Work can run code and shell co
 managed, isolated environment). Pure-conversation skills work there. Skills that read code work on a
 repo archive you upload, with the live steps lost. Skills that need your live repo, git, `gh`, a live
 database or a local browser do not work, and neither does efficient-frontier-routing, because
-neither app offers subagents with a choice of model. These 21 can't run in ChatGPT or the Claude
-app: backup-verify, codebase-health,
+neither app offers subagents with a choice of model. These 22 can't run in ChatGPT or the Claude
+app: backup-verify, build-ready, codebase-health,
 db-truth, debug-feedback-loop, dependency-upgrade, deploy, efficient-frontier-routing,
 exposure-scan, npm-publish, pr-wait, prove-it, rate-limit-audit, readiness-review, redline,
 review-merge-pipeline, review-slop, secrets-leak-audit, ship-issues, spec-review, start-issue,
@@ -453,7 +455,7 @@ brief in its own `references/` folder and runs that step inline when the agent i
 ## Install
 
 Two steps: **add the marketplace once**, then **install whichever packs you want**. Skipping to
-"install everything" is a valid choice — it's 101 skills, all inert until their trigger matches.
+"install everything" is a valid choice — it's 102 skills, all inert until their trigger matches.
 
 Pick your tool, copy the command, then open its section below for the rest.
 
@@ -530,7 +532,7 @@ writes to each one's skills directory. No marketplace step — one command does 
 
 ```bash
 npx skills add stylusnexus/agent-plugins                    # choose interactively
-npx skills add stylusnexus/agent-plugins --skill '*'        # all 101 skills
+npx skills add stylusnexus/agent-plugins --skill '*'        # all 102 skills
 ```
 
 Skills install without a pack prefix. How you call one depends on the agent: `/prove-it` in Cursor,

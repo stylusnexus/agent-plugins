@@ -9,6 +9,7 @@
         "analytics-instrumentation",
         "api-design",
         "backup-verify",
+        "build-ready",
         "cdf",
         "db-migration-safety",
         "db-truth",
