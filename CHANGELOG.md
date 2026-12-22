@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.6.17
+
+### Added
+
+- The build-ready skill in Ship Pipeline suggests and builds issues labeled `agent-ready`, and stops at open pull requests. See [#267](https://github.com/stylusnexus/agent-plugins/issues/267).
+
+### Changed
+
+- `review-merge-pipeline` writes `Ships #N` when a pull request merges into a branch that is not production, and `deploy` closes those issues after the release. See [#267](https://github.com/stylusnexus/agent-plugins/issues/267).
+
 ## 1.6.16
 
 ### Added
