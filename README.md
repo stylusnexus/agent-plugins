@@ -68,11 +68,11 @@ Ten packs, grouped by the job rather than the technology. Each pack's README car
 | `deploy` | Production promotion, merge strategy, release-tooling compatibility, the frozen source commit, live-artifact match, smoke and rollback evidence, closing only issues proved shipped |
 | `deploy-state` | The next deployment's lineup — what is waiting, what blocks it, and the saved lineup file. Deploys nothing |
 | `feature-flags` | Flag lifecycle — naming, rollout versus kill switch, rollout stages, kill-switch alerts, testing both paths, and stale-flag cleanup |
+| `feature-map` | The per-project map of features: how to reach each one and what working looks like. `prove-it` still owns the evidence standard |
 | `prove-it` | Evidence standards, gate discovery, the evidence table, `UNVERIFIED` labeling |
 | `review-merge-pipeline` | Review orchestration, commit/push/PR mechanics, merge-target detection, evidence tied to the head commit, head-SHA, approval and required-check confirmation before merge |
 | `review-slop` | Report-only slop findings, severity calibration, and suggested repair criteria |
 | `ship-issues` | Batch orchestration — per-issue status, grouping into branches, consult-before-asking, post-deploy validation, the batch report. Owns no step the skills above own. |
-| `feature-map` | The per-project map of features: how to reach each one and what working looks like |
 | `start-issue` | Issue comprehension, prior-art checking, baseline capture, branch naming |
 | `stripe-billing` | Subscription billing code — Checkout Sessions, customer portal, plan changes and proration, trials, dunning, and the signed, idempotent Stripe webhook handler |
 | `ux-review` | Visual UX review of screenshots — the checklist, per-screenshot ratings and severities, and opt-in issue filing that follows the repo's own labels and templates |

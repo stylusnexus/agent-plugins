@@ -16,6 +16,7 @@
         "deploy",
         "deploy-state",
         "feature-flags",
+        "feature-map",
         "prove-it",
         "review-merge-pipeline",
         "review-slop",
