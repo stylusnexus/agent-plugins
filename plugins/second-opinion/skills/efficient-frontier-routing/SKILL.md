@@ -77,14 +77,23 @@ the work yourself.
 Use the cheapest tier that suits the work. It may sit above or below the
 main model.
 
-| Work | Tier | Claude example |
-| --- | --- | --- |
-| Discovery, summaries, fact checks | Fast extraction | Haiku |
-| Scoped implementation and tests | Reliable coding | Sonnet |
-| Architecture, deep debugging, risky review | Strongest reasoning | Opus, or Fable where available |
+| Work | Tier | Claude alias | Codex example |
+| --- | --- | --- | --- |
+| Discovery, summaries, fact checks | Fast extraction | `haiku` | `gpt-6-luna` |
+| Scoped implementation and tests | Reliable coding | `sonnet` | `gpt-6.2-sol` |
+| Architecture, deep debugging, risky review | Strongest reasoning | `opus`, or `fable` for the hardest and longest work | `gpt-6.3-astra` |
+
+Checked 2026-12-29. In Claude Code on the Anthropic API, `haiku` is Haiku 5.5,
+`sonnet` is Sonnet 5.6, `opus` is Opus 5.6 and `fable` is Fable 5.2. Pass the
+alias, not a version ID, so the choice follows new releases. Other providers can
+resolve an alias to an older model: `haiku` is Haiku 4.5 on Bedrock and Vertex.
+See [model aliases](https://code.claude.com/docs/en/model-config).
+
+The Codex names come from one Codex install and go out of date. Run
+`codex debug models` and pick from what it lists.
 
 On other hosts, choose the equivalent available model for each role.
-Claude names are not Codex model IDs. Never invent model IDs or assume a
+Claude aliases are not Codex model IDs. Never invent model IDs or assume a
 fixed mapping between vendors; use names the host actually lists.
 
 Stay with the current provider for ordinary routing. If the user requires a
