@@ -652,6 +652,30 @@
         "level": "full"
       }
     },
+    "feature-map": {
+      "pack": "ship-pipeline",
+      "claude": {
+        "code": {
+          "level": "full"
+        },
+        "app": {
+          "level": "no",
+          "note": "Runs in a remote sandbox without your local repo or a running copy of your app."
+        }
+      },
+      "codex_chatgpt": {
+        "codex": {
+          "level": "full"
+        },
+        "chatgpt": {
+          "level": "no",
+          "note": "No access to your local repo or a running copy of your app."
+        }
+      },
+      "other": {
+        "level": "full"
+      }
+    },
     "feature-flags": {
       "pack": "ship-pipeline",
       "claude": {

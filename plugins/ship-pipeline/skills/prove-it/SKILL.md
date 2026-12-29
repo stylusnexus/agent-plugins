@@ -41,6 +41,8 @@ If the feature persists anything: perform ONE real write **through the productio
 
 ## Step 5: Render-surface proof
 
+If the repo has `docs/feature-map/`, read the file for the feature first: it says how to start the product, how to reach the feature and what working looks like. Follow it, record the result under its "Last run", and update it if this change altered the path.
+
 For anything user-facing: load the **actual route** in a browser or a quick E2E spec — a component file existing is not proof it renders. Verify the route, the mode, and reachability; check the console. If the feature has multiple creation/entry surfaces that don't share code, verify each. Repeatable click-paths get formalized as a script; ad-hoc clicking is one-off sanity only.
 
 ## Step 6: Money audit (metered/billed paths only)
