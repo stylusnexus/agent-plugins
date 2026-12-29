@@ -10,7 +10,7 @@
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-7C3AED)
 ![Codex](https://img.shields.io/badge/Codex-plugin-10A37F)
 
-A plugin marketplace for AI coding agents — **12 plugins, 119 skills**. Installs natively into **Claude
+A plugin marketplace for AI coding agents — **12 plugins, 120 skills**. Installs natively into **Claude
 Code** and **OpenAI Codex**, and installs into roughly 77 more agents' skill folders through the
 Skills CLI. Documented skill support has been checked for only a few of those: Gemini CLI/Antigravity
 CLI, Cursor, GitHub Copilot, Windsurf, opencode and Cline. See [Compatibility](#compatibility).
@@ -39,7 +39,7 @@ Ten packs, grouped by the job rather than the technology. Each pack's README car
 
 | Pack | # | What it's for | Skills |
 | --- | --- | --- | --- |
-| [**ship-pipeline**](./plugins/ship-pipeline) | 17 | The daily loop: read the issue, ground assumptions in the live database, prove it works, review, merge, promote — one issue or a batch. | `start-issue` `db-truth` `prove-it` `review-slop` `review-merge-pipeline` `deploy` `deploy-state` `ship-issues` `build-ready` `db-migration-safety` `backup-verify` `api-design` `stripe-billing` `analytics-instrumentation` `feature-flags` `ux-review` `cdf` |
+| [**ship-pipeline**](./plugins/ship-pipeline) | 18 | The daily loop: read the issue, ground assumptions in the live database, prove it works, review, merge, promote — one issue or a batch. | `start-issue` `db-truth` `prove-it` `feature-map` `review-slop` `review-merge-pipeline` `deploy` `deploy-state` `ship-issues` `build-ready` `db-migration-safety` `backup-verify` `api-design` `stripe-billing` `analytics-instrumentation` `feature-flags` `ux-review` `cdf` |
 | [**reporting-comms**](./plugins/reporting-comms) | 10 | The last mile — turning agent output into something a person wants to read, and getting their judgment back. | `html` `recap-table` `writing-clearly-and-concisely` `human-writing` `redline` `table` `scrub-ai-tells` `handoff` `quick-recap` `repo-status-report` |
 | [**second-opinion**](./plugins/second-opinion) | 6 | One premise: one confident answer is not evidence. Independent passes, arbitration and checks against the code; llm-council's advisors are the same model, and spec-review calls a different one. | `llm-council` `plan-arbiter` `spec-review` `agent-watchdog` `debug-feedback-loop` `efficient-frontier-routing` |
 | [**hardening**](./plugins/hardening) | 12 | The unglamorous pre-launch gates — a missing rate limit, an unsigned webhook, a compromised dependency — one read-only launch-readiness verdict, design-time and agent-era audits, and draft legal documents for a lawyer to review. | `rate-limit-audit` `exposure-scan` `auth-hardening` `webhook-reliability` `privacy-audit` `readiness-review` `threat-model` `security-headers` `secrets-leak-audit` `agent-tooling-review` `llm-app-security` `legal-docs` |
@@ -54,7 +54,7 @@ Ten packs, grouped by the job rather than the technology. Each pack's README car
 
 <!-- catalog:start -->
 <details>
-<summary><b>ship-pipeline</b> · 17 skills</summary>
+<summary><b>ship-pipeline</b> · 18 skills</summary>
 
 | Skill | What it covers |
 |---|---|
@@ -68,6 +68,7 @@ Ten packs, grouped by the job rather than the technology. Each pack's README car
 | `deploy` | Production promotion, merge strategy, release-tooling compatibility, the frozen source commit, live-artifact match, smoke and rollback evidence, closing only issues proved shipped |
 | `deploy-state` | The next deployment's lineup — what is waiting, what blocks it, and the saved lineup file. Deploys nothing |
 | `feature-flags` | Flag lifecycle — naming, rollout versus kill switch, rollout stages, kill-switch alerts, testing both paths, and stale-flag cleanup |
+| `feature-map` | The per-project map of features: how to reach each one and what working looks like. `prove-it` still owns the evidence standard |
 | `prove-it` | Evidence standards, gate discovery, the evidence table, `UNVERIFIED` labeling |
 | `review-merge-pipeline` | Review orchestration, commit/push/PR mechanics, merge-target detection, evidence tied to the head commit, head-SHA, approval and required-check confirmation before merge |
 | `review-slop` | Report-only slop findings, severity calibration, and suggested repair criteria |
@@ -316,6 +317,7 @@ Agents (Claude Code): `contract-reviewer` `facts-checker` `fix-confirmer` `gener
 | `efficient-frontier-routing` | [second-opinion](./plugins/second-opinion) |
 | `exposure-scan` | [hardening](./plugins/hardening) |
 | `feature-flags` | [ship-pipeline](./plugins/ship-pipeline) |
+| `feature-map` | [ship-pipeline](./plugins/ship-pipeline) |
 | `grill-with-docs` | [codebase-intel](./plugins/codebase-intel) |
 | `handoff` | [reporting-comms](./plugins/reporting-comms) |
 | `html` | [reporting-comms](./plugins/reporting-comms) |

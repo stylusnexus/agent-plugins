@@ -1,6 +1,6 @@
 # Ship Pipeline
 
-Seventeen repo-agnostic skills for the ship half of the development loop — from reading the issue to promoting to production, with evidence at every gate.
+Eighteen repo-agnostic skills for the ship half of the development loop — from reading the issue to promoting to production, with evidence at every gate.
 
 Every skill detects the repository's own conventions rather than assuming a house style. The shipping-loop skills (`start-issue` through `ship-issues` in the table below) **defer to a repo-local version of themselves** when the project defines one (`.claude/skills/<name>/`), and `deploy` defers to a repo-local release runbook. Install it globally; override it per-repo where a project has stronger rules.
 
@@ -13,6 +13,7 @@ Every skill detects the repository's own conventions rather than assuming a hous
 | **Intake** | `start-issue` | Reads the full issue — body *and* comments, where scope changes hide. Checks whether the work already shipped, captures a baseline, branches off the detected integration branch. |
 | **Ground** | `db-truth` | Verifies schema claims against the live database before you design against them, and confirms migrations actually landed after you apply them. |
 | **Verify** | `prove-it` | End-of-work evidence protocol. Discovers what CI *actually* gates, runs both static gates, checks threaded values at their terminus, does one real round-trip, and emits a claim→command→result table. |
+| **Verify** | `feature-map` | Writes and keeps a short map of the product's main features: how to start it safely, how to reach each one and what working looks like. Uses the project's own `prove-it` or `verify` when there is one. |
 | **Inspect** | `review-slop` | Reports needless complexity, validation gaps, misleading test coverage, and prose problems with evidence and acceptance criteria. Makes no edits. |
 | **Ship** | `review-merge-pipeline` | One shot: verify → review → fix → commit → push → PR → merge. Detects the merge target instead of assuming one, writes `Ships #N` when that target is not production, ties test and review evidence to the exact head commit, and merges only on real required checks with your authorization. |
 | **Promote** | `deploy` | Integration branch → production as one authorized batch, with the repo's own merge strategy inferred from its history. Freezes the source commit, proves the live artifact matches it, records smoke and rollback evidence, and closes only issues proved shipped, including those marked `Ships #N`. |
@@ -38,7 +39,7 @@ Trust-but-verify presumes a claim is sound and spot-checks it. `prove-it` invert
 
 ## Rule ownership
 
-Each concern lives in exactly one skill. When a task crosses domains, the owner below keeps the rule and the others name only the handoff — this is what stops fifteen skills from firing on the same prompt.
+Each concern lives in exactly one skill. When a task crosses domains, the owner below keeps the rule and the others name only the handoff — this is what stops these skills from firing on the same prompt.
 
 | Skill | Owns |
 | --- | --- |
@@ -47,6 +48,7 @@ Each concern lives in exactly one skill. When a task crosses domains, the owner 
 | `db-migration-safety` | **Writing** schema change — expand-contract sequencing, idempotency, backfills |
 | `backup-verify` | Backup existence and restore-testing; the go/no-go before a risky mutation |
 | `prove-it` | Evidence standards, gate discovery, the evidence table, `UNVERIFIED` labeling |
+| `feature-map` | The per-project map of features: how to reach each one and what working looks like. `prove-it` still owns the evidence standard |
 | `review-slop` | Report-only slop findings, severity calibration, and suggested repair criteria |
 | `review-merge-pipeline` | Review orchestration, commit/push/PR mechanics, merge-target detection, evidence tied to the head commit, head-SHA, approval and required-check confirmation before merge |
 | `deploy` | Production promotion, merge strategy, release-tooling compatibility, the frozen source commit, live-artifact match, smoke and rollback evidence, closing only issues proved shipped |
@@ -87,6 +89,7 @@ The three database skills are the pairing most worth keeping straight: **`db-tru
 | deploy | ✔ | ✖ | ✔ | ✖ | ✔ |
 | deploy-state | ✔ | ✖ | ✔ | ✖ | ✔ |
 | feature-flags | ✔ | ◐ | ✔ | ◐ | ✔ |
+| feature-map | ✔ | ✖ | ✔ | ✖ | ✔ |
 | prove-it | ✔ | ✖ | ✔ | ✖ | ✔ |
 | review-merge-pipeline | ✔ | ✖ | ✔ | ✖ | ✔ |
 | review-slop | ✔ | ✖ | ✔ | ✖ | ✔ |
@@ -201,6 +204,37 @@ Running /prove-it verification.
 | 7 | Works in mobile Safari        | —                                      | UNVERIFIED  |
 
 7: no device available here; needs one run on a real phone.
+```
+
+</details>
+
+<details>
+<summary><code>feature-map</code>: a checked feature file</summary>
+
+[Compatibility](../../README.md#compatibility) · Claude Code full · Claude app no · Codex full · ChatGPT no · Other agents full
+
+> **Limits.** Claude app: Runs in a remote sandbox without your local repo or a running copy of your app. ChatGPT: No access to your local repo or a running copy of your app.
+
+**Use it when:** An agent should run your app to check its work, or a bug report does not say where the problem is.
+
+**Try:** `/feature-map`
+
+**Skip it when:** The project has nothing to run, such as a folder of documents.
+
+Example output, invented data.
+
+```text
+Using feature-map.
+
+Ranked by fixes in 90 days, then money, sign-in and saved data:
+| # | Feature        | Why                  | Result      |
+| 1 | Export to PDF  | 7 fixes              | FAIL step 3 |
+| 2 | Sign in        | sign-in              | PASS        |
+| 3 | Invite a member| saved data, 2 fixes  | NOT CHECKED |
+
+1: the Export button stays disabled after a title change (screenshot saved).
+3: sending the invite emails a real address; needs your yes.
+Wrote docs/feature-map/ (README and 3 feature files).
 ```
 
 </details>
@@ -688,7 +722,7 @@ In Codex, type `$` and a skill name to use it (`$ship-pipeline:prove-it`; Codex 
 
 ```bash
 npx skills add stylusnexus/agent-plugins            # pick interactively
-npx skills add stylusnexus/agent-plugins --skill analytics-instrumentation api-design backup-verify build-ready cdf db-migration-safety db-truth deploy deploy-state feature-flags prove-it review-merge-pipeline review-slop ship-issues start-issue stripe-billing ux-review  # this pack
+npx skills add stylusnexus/agent-plugins --skill analytics-instrumentation api-design backup-verify build-ready cdf db-migration-safety db-truth deploy deploy-state feature-flags feature-map prove-it review-merge-pipeline review-slop ship-issues start-issue stripe-billing ux-review  # this pack
 ```
 
 The [Skills CLI](https://github.com/vercel-labs/skills) detects which agents you have installed and writes to each one's skills directory. Skills arrive un-namespaced here, so most agents invoke them as `/prove-it` rather than `/ship-pipeline:prove-it`; Windsurf uses `@prove-it`, opencode shows `/prove-it` only when the skill sets an opencode-specific metadata field, and Gemini CLI activates a skill itself after you approve it.
