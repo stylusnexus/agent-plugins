@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.6.19
+
+### Added
+
+- The feature-map skill in Ship Pipeline writes `docs/feature-map/` in a project: how to start it safely, an index of every feature, tested steps for the main ones, and a warning when the index drifts. `prove-it` reads the map when there is one. See [#281](https://github.com/stylusnexus/agent-plugins/issues/281).
+
+### Changed
+
+- `efficient-frontier-routing` names the current models for each tier and gives a Codex example. See [#279](https://github.com/stylusnexus/agent-plugins/issues/279).
+
 ## 1.6.18
 
 ### Added
