@@ -9,6 +9,12 @@ Code review and unit tests do not tell an agent where a feature lives in the run
 
 **Announce at start:** "Using feature-map."
 
+## Projects with AI workflows
+
+Finish the feature map requested by the user. If discovery finds embedded AI, agents, or model-backed jobs, offer AI mapping as an optional follow-up. It produces a separate `docs/ai-map/` index and evidence pages.
+
+Use `ai-map` from App Governance Kit when the user chooses that follow-up. In Claude Code it's `/app-governance-kit:ai-map`; in hosts that install individual skills, invoke `ai-map` by name. If the skill is absent, point to its [standalone install instructions](../../README.md#ai-workflow-mapping). Wait for the user to choose the follow-up before starting detailed AI mapping.
+
 ## Pick the job
 
 | Situation | Job |

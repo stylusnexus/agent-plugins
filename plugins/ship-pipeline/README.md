@@ -747,3 +747,7 @@ The skills shell out to standard tooling; install what your workflow touches:
 ## License
 
 MIT © Stylus Nexus Holdings LLC — see the [repository LICENSE](../../LICENSE).
+
+## AI workflow mapping
+
+For projects with AI workflows, use the optional `ai-map` skill from App Governance Kit after feature mapping. Find the kit through [More skills](../../README.md#more-skills), then install App Governance Kit or copy the single `ai-map` skill from its repository.
